@@ -43,6 +43,11 @@ public static class StockExtensions
         => IsHttpUrl(settings.Address)
             && !string.IsNullOrWhiteSpace(settings.ServiceKey);
 
+    /// <summary>
+    /// Whether an address is an HTTP URL.
+    /// </summary>
+    /// <param name="address">Address</param>
+    /// <returns>True for http and https</returns>
     private static bool IsHttpUrl(string address)
         => Uri.TryCreate(address, UriKind.Absolute, out var uri)
             && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);

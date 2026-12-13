@@ -187,8 +187,18 @@ public sealed class ElasticProductSearch(
         return [.. conditions];
     }
 
+    /// <summary>
+    /// Name of the index of the current tenant.
+    /// </summary>
+    /// <returns>The name</returns>
     private string ToIndexName() => $"{settings.Value.IndexPrefix}-{currentTenant.Id?.ToString("N") ?? "host"}";
 
+    /// <summary>
+    /// Adds an exact filter when there is a value.
+    /// </summary>
+    /// <param name="conditions">Conditions</param>
+    /// <param name="field">Field</param>
+    /// <param name="value">Value</param>
     private static void AddTerm(
         List<Action<QueryDescriptor<ProductSearchDocument>>> conditions,
         string field,
@@ -198,6 +208,12 @@ public sealed class ElasticProductSearch(
             conditions.Add(query => query.Term(term => term.Field(field).Value(value)));
     }
 
+    /// <summary>
+    /// Widens a category to everything below it.
+    /// </summary>
+    /// <param name="categoryId">Category id</param>
+    /// <param name="categories">Categories</param>
+    /// <returns>A collection of ids</returns>
     private static List<Guid> WithDescendants(
         Guid categoryId,
         IReadOnlyList<Category> categories)

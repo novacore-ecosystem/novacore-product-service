@@ -129,8 +129,16 @@ public sealed class ProductVariant : BaseEntity<Guid>, IAuditable
         Currency = currency;
     }
 
+    /// <summary>
+    /// Sets whether this variant is shown first.
+    /// </summary>
+    /// <param name="isDefault">Is default</param>
     internal void MarkDefault(bool isDefault) => IsDefault = isDefault;
 
+    /// <summary>
+    /// Changes the position in the list.
+    /// </summary>
+    /// <param name="sortOrder">Sort order</param>
     internal void MoveTo(int sortOrder) => SortOrder = sortOrder;
 
     /// <summary>
@@ -179,6 +187,12 @@ public sealed class ProductVariant : BaseEntity<Guid>, IAuditable
 
     #endregion
 
+    /// <summary>
+    /// Cleans an optional identifier.
+    /// </summary>
+    /// <param name="value">Value</param>
+    /// <param name="name">Name</param>
+    /// <returns>The trimmed value</returns>
     private static string Identifier(
         string? value,
         string name)
@@ -187,5 +201,9 @@ public sealed class ProductVariant : BaseEntity<Guid>, IAuditable
             MaxIdentifierLength,
             name);
 
+    /// <summary>
+    /// Makes a code for a variant given none.
+    /// </summary>
+    /// <returns>The code</returns>
     private static string GenerateSku() => $"SKU-{Guid.NewGuid().ToString("N")[..12].ToUpperInvariant()}";
 }

@@ -498,6 +498,12 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
             throw ExceptionFactory.Duplicate("Another variant has the same choices.");
     }
 
+    /// <summary>
+    /// Whether two choices offer the same values.
+    /// </summary>
+    /// <param name="first">First</param>
+    /// <param name="second">Second</param>
+    /// <returns>True when equal</returns>
     private static bool HasSameValues(
         ProductVariant first,
         ProductVariant second)

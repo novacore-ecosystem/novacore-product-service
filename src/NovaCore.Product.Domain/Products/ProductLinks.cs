@@ -11,6 +11,12 @@ public sealed class ProductCategoryLink : BaseEntity<Guid>
     {
     }
 
+    /// <summary>
+    /// Creates a link of a product.
+    /// </summary>
+    /// <param name="productId">Product id</param>
+    /// <param name="categoryId">Category id</param>
+    /// <returns>The link</returns>
     internal static ProductCategoryLink Create(
         Guid productId,
         Guid categoryId)
@@ -33,6 +39,12 @@ public sealed class ProductTagLink : BaseEntity<Guid>
     {
     }
 
+    /// <summary>
+    /// Creates a link of a product.
+    /// </summary>
+    /// <param name="productId">Product id</param>
+    /// <param name="tagId">Tag id</param>
+    /// <returns>The link</returns>
     internal static ProductTagLink Create(
         Guid productId,
         Guid tagId)
@@ -55,6 +67,12 @@ public sealed class ProductCollectionLink : BaseEntity<Guid>
     {
     }
 
+    /// <summary>
+    /// Creates a link of a product.
+    /// </summary>
+    /// <param name="productId">Product id</param>
+    /// <param name="collectionId">Collection id</param>
+    /// <returns>The link</returns>
     internal static ProductCollectionLink Create(
         Guid productId,
         Guid collectionId)

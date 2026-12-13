@@ -120,6 +120,12 @@ public sealed class ProductReferences(
             throw new ConflictException("A bundle is made of it; change the bundle first.");
     }
 
+    /// <summary>
+    /// Whether the product offers every chosen value.
+    /// </summary>
+    /// <param name="definition">Definition</param>
+    /// <param name="valueIds">Value ids</param>
+    /// <returns>True when all are offered</returns>
     private static bool OffersAll(
         OptionDefinition definition,
         IReadOnlyList<Guid> valueIds)

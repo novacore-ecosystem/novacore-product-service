@@ -15,6 +15,14 @@ public sealed class ProductOption : BaseEntity<Guid>, IAuditable
     {
     }
 
+    /// <summary>
+    /// Creates an option of a product.
+    /// </summary>
+    /// <param name="productId">Product id</param>
+    /// <param name="optionDefinitionId">Option definition id</param>
+    /// <param name="valueIds">Value ids</param>
+    /// <param name="sortOrder">Sort order</param>
+    /// <returns>The option</returns>
     internal static ProductOption Create(
         Guid productId,
         Guid optionDefinitionId,

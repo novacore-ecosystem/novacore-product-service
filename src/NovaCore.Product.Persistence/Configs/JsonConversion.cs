@@ -27,7 +27,17 @@ internal static class JsonConversion
         return property;
     }
 
+    /// <summary>
+    /// Turns a value into JSON.
+    /// </summary>
+    /// <param name="value">Value</param>
+    /// <returns>The text</returns>
     private static string Write<TValue>(TValue value) => JsonSerializer.Serialize(value);
 
+    /// <summary>
+    /// Reads a value from JSON.
+    /// </summary>
+    /// <param name="json">Json</param>
+    /// <returns>The value</returns>
     private static TValue Read<TValue>(string json) => JsonSerializer.Deserialize<TValue>(json)!;
 }

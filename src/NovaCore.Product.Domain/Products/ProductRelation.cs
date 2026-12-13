@@ -17,6 +17,14 @@ public sealed class ProductRelation : BaseEntity<Guid>, IAuditable
     {
     }
 
+    /// <summary>
+    /// Creates a relation to another product.
+    /// </summary>
+    /// <param name="productId">Product id</param>
+    /// <param name="targetProductId">Target product id</param>
+    /// <param name="type">Type</param>
+    /// <param name="priority">Priority</param>
+    /// <returns>The relation</returns>
     internal static ProductRelation Create(
         Guid productId,
         Guid targetProductId,

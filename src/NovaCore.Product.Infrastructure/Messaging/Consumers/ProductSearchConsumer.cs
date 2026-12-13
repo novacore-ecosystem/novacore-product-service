@@ -38,8 +38,18 @@ public sealed class ProductSearchConsumer(ITenantRunner tenantRunner) : IIntegra
             ct);
     }
 
+    /// <summary>
+    /// Names the topic of an event of this service.
+    /// </summary>
+    /// <param name="eventName">Event name</param>
+    /// <returns>The topic</returns>
     private static string ToTopic(string eventName) => $"{ServiceNames.Self}.{eventName.ToLowerInvariant()}";
 
+    /// <summary>
+    /// Reads the tenant of a message.
+    /// </summary>
+    /// <param name="headers">Headers</param>
+    /// <returns>Tenant id, or null for the host</returns>
     private static Guid? ToTenantId(IReadOnlyDictionary<string, string> headers)
         => Guid.TryParse(headers.GetValueOrDefault(_tenantHeader), out var tenantId)
             ? tenantId

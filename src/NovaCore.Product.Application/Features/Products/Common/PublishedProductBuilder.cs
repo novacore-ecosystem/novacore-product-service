@@ -314,6 +314,12 @@ public sealed class PublishedProductBuilder(
         return related;
     }
 
+    /// <summary>
+    /// Picks the name in the language asked for.
+    /// </summary>
+    /// <param name="entry">Entry</param>
+    /// <param name="language">Language</param>
+    /// <returns>The name</returns>
     private static string Name(
         CatalogEntry entry,
         string? language)
@@ -323,6 +329,12 @@ public sealed class PublishedProductBuilder(
             entry.Name,
             x => x.Name);
 
+    /// <summary>
+    /// Shapes a warranty for shoppers.
+    /// </summary>
+    /// <param name="policy">Policy</param>
+    /// <param name="language">Language</param>
+    /// <returns>The warranty</returns>
     private static PublishedWarrantyDto ToWarranty(
         WarrantyPolicy policy,
         string? language)
@@ -337,6 +349,13 @@ public sealed class PublishedProductBuilder(
             policy.Duration,
             policy.DurationUnit);
 
+    /// <summary>
+    /// Shapes a chosen value for shoppers.
+    /// </summary>
+    /// <param name="definition">Definition</param>
+    /// <param name="offered">Offered</param>
+    /// <param name="language">Language</param>
+    /// <returns>The choice</returns>
     private static PublishedChoiceDto ToChoice(
         OptionDefinition definition,
         IReadOnlyList<Guid> offered,
@@ -355,6 +374,13 @@ public sealed class PublishedProductBuilder(
                         x.Name,
                         t => t.Name)))]);
 
+    /// <summary>
+    /// Names a part of a bundle.
+    /// </summary>
+    /// <param name="productName">Product name</param>
+    /// <param name="variant">Variant</param>
+    /// <param name="language">Language</param>
+    /// <returns>The name</returns>
     private static string ToContentName(
         string productName,
         ProductVariant variant,
@@ -371,6 +397,12 @@ public sealed class PublishedProductBuilder(
         return $"{productName} - {variantName}";
     }
 
+    /// <summary>
+    /// Shapes the parts of a bundle for shoppers.
+    /// </summary>
+    /// <param name="variant">Variant</param>
+    /// <param name="names">Names</param>
+    /// <returns>A collection of parts</returns>
     private static List<PublishedBundleItemDto> ToBundleItems(
         ProductVariant variant,
         Dictionary<Guid, string> names)

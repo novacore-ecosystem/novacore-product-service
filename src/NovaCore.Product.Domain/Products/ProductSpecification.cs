@@ -18,6 +18,14 @@ public sealed class ProductSpecification : BaseEntity<Guid>, IAuditable
     {
     }
 
+    /// <summary>
+    /// Creates a specification value.
+    /// </summary>
+    /// <param name="productId">Product id</param>
+    /// <param name="definitionId">Definition id</param>
+    /// <param name="value">Value</param>
+    /// <param name="sortOrder">Sort order</param>
+    /// <returns>The value</returns>
     internal static ProductSpecification Create(
         Guid productId,
         Guid definitionId,

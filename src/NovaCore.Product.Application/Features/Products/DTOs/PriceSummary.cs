@@ -37,6 +37,11 @@ public sealed record PriceSummary(
             picture is null ? string.Empty : ToThumbnail(picture));
     }
 
+    /// <summary>
+    /// Picks the picture shown in lists.
+    /// </summary>
+    /// <param name="media">Media</param>
+    /// <returns>Its address, or empty</returns>
     private static string ToThumbnail(ProductMedia media)
         => media.ThumbnailUrl.Length > 0 ? media.ThumbnailUrl : media.Url;
 }

@@ -272,10 +272,25 @@ public sealed class ProductChangePublisher(
         await eventOutbox.EnqueueAsync(integrationEvent, ct);
     }
 
+    /// <summary>
+    /// Says whether the variant is on sale, as events word it.
+    /// </summary>
+    /// <param name="variant">Variant</param>
+    /// <returns>Active or Inactive</returns>
     private static string ToStatus(ProductVariant variant) => variant.IsActive ? "Active" : "Inactive";
 
+    /// <summary>
+    /// Whether stock is counted for the variant itself.
+    /// </summary>
+    /// <param name="variant">Variant</param>
+    /// <returns>True when counted</returns>
     private static bool CountsStock(ProductVariant variant) => variant.TracksStock && !variant.IsBundle;
 
+    /// <summary>
+    /// Lists what a bundle is made of.
+    /// </summary>
+    /// <param name="variant">Variant</param>
+    /// <returns>A collection of parts</returns>
     private static VariantComponent[] ToComponents(ProductVariant variant)
         => [.. variant.BundleItems
             .OrderBy(x => x.SortOrder)
