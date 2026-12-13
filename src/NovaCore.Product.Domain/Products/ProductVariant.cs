@@ -133,6 +133,8 @@ public sealed class ProductVariant : BaseEntity<Guid>, IAuditable
 
     internal void MoveTo(int sortOrder) => SortOrder = sortOrder;
 
+    internal void ClearWarranty() => WarrantyPolicyId = null;
+
     #endregion
 
     #region Bundle

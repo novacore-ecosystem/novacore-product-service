@@ -203,6 +203,16 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
         if (IsDeleted) return;
 
         IsDeleted = true;
+        // A removed product must not keep catalog entries from being deleted
+        BrandId = null;
+        Categories.Clear();
+        Tags.Clear();
+        Collections.Clear();
+        Options.Clear();
+        Specifications.Clear();
+        Relations.Clear();
+        foreach (var variant in Variants)
+            variant.ClearWarranty();
         DeletedAt = DateTime.UtcNow;
     }
 
