@@ -1,6 +1,5 @@
 using NovaCore.Product.Application.Common.Permissions;
 using NovaCore.Product.Application.Features.Catalog.Commands.SetCatalogActive;
-using NovaCore.Product.Application.Features.Catalog.Common;
 
 namespace NovaCore.Product.API.Endpoints.Catalog;
 
@@ -9,13 +8,13 @@ public sealed class DeactivateCatalogEntryEndpoint : ICarterModule
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapPost("/catalog/{kind}/{id:guid}/deactivate", async (
-            [FromRoute] CatalogKind kind,
+            [FromRoute] string kind,
             [FromRoute] Guid id,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
             var command = new SetCatalogActiveCommand(
-                kind,
+                CatalogKindRoute.Read(kind),
                 id,
                 IsActive: false);
             await sender.Send(command, ct);
