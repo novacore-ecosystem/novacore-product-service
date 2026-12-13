@@ -1,0 +1,12 @@
+{
+  "added": [
+    { "key": "product-catalog:view", "group": "product-catalog", "providers": ["Role", "User"] },
+    { "key": "product-catalog:manage", "group": "product-catalog", "providers": ["Role", "User"] },
+    { "key": "product:view", "group": "product", "providers": ["Role", "User"] },
+    { "key": "product:manage", "group": "product", "providers": ["Role", "User"] },
+    { "key": "product:publish", "group": "product", "providers": ["Role", "User"] },
+    { "key": "product-dead-letter:view", "group": "product-dead-letter", "providers": ["Role", "User"] },
+    { "key": "product-dead-letter:manage", "group": "product-dead-letter", "providers": ["Role", "User"] }
+  ],
+  "removed": []
+}
