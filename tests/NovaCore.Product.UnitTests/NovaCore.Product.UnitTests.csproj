@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NovaCore.Product.Application\NovaCore.Product.Application.csproj" />
+    <ProjectReference Include="..\..\src\NovaCore.Product.Domain\NovaCore.Product.Domain.csproj" />
+    <ProjectReference Include="..\..\src\NovaCore.Product.DbMigrator\NovaCore.Product.DbMigrator.csproj" />
+    <ProjectReference Include="..\..\src\NovaCore.Product.Infrastructure\NovaCore.Product.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\NovaCore.Product.Persistence\NovaCore.Product.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NSubstitute" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
