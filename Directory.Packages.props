@@ -22,8 +22,8 @@
     <PackageVersion Include="NovaCore.BuildingBlock.BackgroundJobs" Version="0.1.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.BackgroundJobs.Mongo" Version="0.1.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Caching.Redis" Version="0.1.0" />
-    <PackageVersion Include="NovaCore.BuildingBlock.Contract" Version="0.6.0" />
-    <PackageVersion Include="NovaCore.BuildingBlock.Contract.Grpc" Version="0.1.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Contract" Version="0.8.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Contract.Grpc" Version="0.2.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Domain" Version="0.4.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Grpc" Version="0.3.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Infrastructure" Version="0.4.0" />
@@ -44,6 +44,7 @@
     <PackageVersion Include="NovaCore.BuildingBlock.Persistence.Ef" Version="0.4.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Persistence.Ef.AuditOutbox" Version="0.1.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Persistence.Ef.PostgreSql" Version="0.1.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Search" Version="0.2.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.SharedKernel" Version="0.4.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Vault" Version="0.1.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Web" Version="0.3.1" />
