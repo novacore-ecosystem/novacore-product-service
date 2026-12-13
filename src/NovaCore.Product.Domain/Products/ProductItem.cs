@@ -9,7 +9,7 @@ namespace NovaCore.Product.Domain.Products;
 /// <remarks>
 /// It always has at least one variant, which is what is priced and sold.
 /// </remarks>
-public sealed class ProductItem : AggregateRoot<Guid>, IAuditable
+public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEntity
 {
     /// <summary>Longest name.</summary>
     public const int MaxNameLength = 300;
@@ -48,6 +48,8 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable
     public string SeoDescription { get; private set; } = string.Empty;
     /// <summary>Whether it was removed.</summary>
     public bool IsDeleted { get; private set; }
+    /// <summary>When it was removed.</summary>
+    public DateTime? DeletedAt { get; private set; }
     /// <summary>Text of other languages.</summary>
     public Dictionary<string, Translation> Translations { get; private set; } = [];
     /// <summary>What can be bought.</summary>
@@ -196,7 +198,13 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable
     /// <summary>
     /// Removes the product from every list.
     /// </summary>
-    public void Delete() => IsDeleted = true;
+    public void MarkDeleted()
+    {
+        if (IsDeleted) return;
+
+        IsDeleted = true;
+        DeletedAt = DateTime.UtcNow;
+    }
 
     #endregion
 
