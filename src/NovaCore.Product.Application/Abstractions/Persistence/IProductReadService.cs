@@ -1,4 +1,3 @@
-using NovaCore.Product.Domain.Products;
 
 namespace NovaCore.Product.Application.Abstractions.Persistence;
 
