@@ -1,0 +1,42 @@
+# Only the REST routes are public; health and Swagger stay inside the cluster
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: product-service
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: ["product.dev.example.com"]
+      secretName: product-service-tls
+  rules:
+    - host: product.dev.example.com
+      http:
+        paths:
+          - path: /products
+            pathType: Prefix
+            backend:
+              service:
+                name: product-service
+                port:
+                  name: http
+          - path: /catalog
+            pathType: Prefix
+            backend:
+              service:
+                name: product-service
+                port:
+                  name: http
+          - path: /public
+            pathType: Prefix
+            backend:
+              service:
+                name: product-service
+                port:
+                  name: http
+          - path: /deadletters
+            pathType: Prefix
+            backend:
+              service:
+                name: product-service
+                port:
+                  name: http

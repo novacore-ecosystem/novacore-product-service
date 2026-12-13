@@ -1,0 +1,62 @@
+# Kubernetes deployment
+
+Kustomize manifests for the API and the database migrator. PostgreSQL, Kafka, MongoDB, Vault and an NGINX ingress controller must already exist. Needs Kubernetes 1.30 or later.
+
+```
+base/api          Deployment, Service, NetworkPolicy
+base/migrator     Job that migrates and publishes permissions
+overlays/<env>/   vault (where secrets are), api, migrator
+```
+
+## Before the first deployment
+
+1. Publish the building block versions listed in `Directory.Packages.props` to the package feed.
+2. Replace the example hosts, Vault address and image names in `overlays/<env>`.
+3. Build and push both images with an immutable tag.
+
+## Vault secrets
+
+Path `secret/novacore/<env>/product-service` (KV v2). Keys use `__` for nesting. A Vault value overrides an environment variable of the same name.
+
+Every `{{name}}` value of `appsettings.json` must be supplied, otherwise startup stops and lists the missing keys. Empty values belong to optional features and are only needed once the feature is on.
+
+| Key | Value |
+|---|---|
+| `ConnectionStrings__DefaultConnection` | PostgreSQL of the host |
+| `Mongo__ConnectionString` | Inbox and outbox |
+| `Kafka__BootstrapServers` | Brokers |
+| `Jwt__SecretKey`, `Jwt__Issuer`, `Jwt__Audience` | Access tokens (key of 32+ characters) |
+| `Logging__Seq__Url`, `Tracing__Endpoint` | Log and trace collectors |
+| `MultiTenancy__Enabled`, `MultiTenancy__TenantServiceAddress`, `MultiTenancy__ServiceKey` | A database per tenant, read from the tenant service |
+| `Encryption__DistributionKey` | Same value as the tenant service; needed with multi-tenancy |
+| `Cache__ConnectionString` | Optional Redis cache of tenant configuration |
+| `Inventory__Enabled`, `Inventory__Address`, `Inventory__ServiceKey` | Stock numbers from the inventory service, for example `http://inventory-service:5002` and its `ServiceAccess__ApiKey` |
+| `Search__Enabled`, `Search__Url`, `Search__Username`, `Search__Password` | Elasticsearch storefront search; off means the database is searched |
+
+## Deploy
+
+Once per environment (the namespace and the Vault token are never committed):
+
+```bash
+kubectl create namespace nova-dev
+kubectl -n nova-dev create secret generic product-service-vault-token --from-literal=token="$VAULT_TOKEN"
+kubectl -n nova-dev create secret tls product-service-tls --cert=tls.crt --key=tls.key
+```
+
+Every release, migrator first:
+
+```bash
+kubectl -n nova-dev delete job product-migrator --ignore-not-found
+kubectl apply -k deploy/k8s/overlays/dev/migrator
+kubectl -n nova-dev wait --for=condition=complete job/product-migrator --timeout=10m
+kubectl apply -k deploy/k8s/overlays/dev/api
+kubectl -n nova-dev rollout status deployment/product-service
+```
+
+If `wait` fails, read `kubectl -n nova-dev logs job/product-migrator` and do not roll out the API.
+
+## Known limits
+
+- Stock numbers are read per request and shown as unknown when the inventory service does not answer.
+- Outgoing traffic is not restricted, because dependency addresses differ per cluster.
+- The Vault token is a long-lived Secret; renew and rotate it.
