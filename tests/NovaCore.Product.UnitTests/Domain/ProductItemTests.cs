@@ -11,6 +11,20 @@ public class ProductItemTests
     private static readonly Pricing _pricing = new(100, "vnd");
 
     [Fact]
+    public void Removing_a_bundle_lets_go_of_what_it_was_made_of()
+    {
+        var product = CreateProduct();
+        var variant = product.Variants.Single();
+        product.SetBundleItems(
+            variant.Id,
+            [new BundleItemData(Guid.NewGuid(), Guid.NewGuid(), 1)]);
+
+        product.MarkDeleted();
+
+        variant.BundleItems.ShouldBeEmpty();
+    }
+
+    [Fact]
     public void A_new_product_is_a_draft_with_one_default_variant()
     {
         var product = CreateProduct();
