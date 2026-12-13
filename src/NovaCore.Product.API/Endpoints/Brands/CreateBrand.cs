@@ -1,0 +1,46 @@
+using NovaCore.Product.Application.Common.Permissions;
+using NovaCore.Product.Application.Features.Catalog.Commands.CreateBrand;
+using NovaCore.Product.Domain.ValueObjects;
+
+namespace NovaCore.Product.API.Endpoints.Brands;
+
+public sealed record CreateBrandRequest(
+    string Name,
+    string? Slug,
+    string? Description,
+    string? LogoUrl,
+    string? Website,
+    string? Country,
+    bool IsFeatured,
+    int SortOrder,
+    Dictionary<string, Translation>? Translations);
+
+public sealed class CreateBrandEndpoint : ICarterModule
+{
+    public void AddRoutes(IEndpointRouteBuilder app)
+    {
+        app.MapPost("/catalog/brands", async (
+            [FromBody] CreateBrandRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new CreateBrandCommand(
+                request.Name,
+                request.Slug,
+                request.Description,
+                request.LogoUrl,
+                request.Website,
+                request.Country,
+                request.IsFeatured,
+                request.SortOrder,
+                request.Translations);
+            var id = await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("Brands")
+        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .WithSummary("Product_CreateBrand")
+        .WithDisplayName("Create Brand API")
+        .Produces<ApiResponse<Guid>>();
+    }
+}

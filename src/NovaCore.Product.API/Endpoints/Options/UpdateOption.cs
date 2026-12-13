@@ -1,0 +1,38 @@
+using NovaCore.Product.Application.Common.Permissions;
+using NovaCore.Product.Application.Features.Catalog.Commands.UpdateOption;
+using NovaCore.Product.Domain.ValueObjects;
+
+namespace NovaCore.Product.API.Endpoints.Options;
+
+public sealed record UpdateOptionRequest(
+    string Name,
+    string? Description,
+    int SortOrder,
+    Dictionary<string, Translation>? Translations);
+
+public sealed class UpdateOptionEndpoint : ICarterModule
+{
+    public void AddRoutes(IEndpointRouteBuilder app)
+    {
+        app.MapPut("/catalog/options/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromBody] UpdateOptionRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new UpdateOptionCommand(
+                id,
+                request.Name,
+                request.Description,
+                request.SortOrder,
+                request.Translations);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Options")
+        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .WithSummary("Product_UpdateOption")
+        .WithDisplayName("Update Option API")
+        .Produces<ApiResponse<bool>>();
+    }
+}
