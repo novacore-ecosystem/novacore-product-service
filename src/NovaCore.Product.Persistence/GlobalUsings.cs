@@ -7,3 +7,7 @@ global using NovaCore.BuildingBlock.Persistence;
 global using NovaCore.BuildingBlock.Persistence.Ef.Configurations;
 global using NovaCore.BuildingBlock.Persistence.Repository;
 
+global using NovaCore.Product.Domain.Catalog;
+global using NovaCore.Product.Domain.Definitions;
+global using NovaCore.Product.Domain.Products;
+global using NovaCore.Product.Domain.ValueObjects;
