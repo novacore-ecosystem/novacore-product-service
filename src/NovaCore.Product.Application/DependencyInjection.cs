@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 using NovaCore.BuildingBlock.Application;
+using NovaCore.Product.Application.Common;
 
 namespace NovaCore.Product.Application;
 
@@ -19,6 +20,8 @@ public static class DependencyInjection
         services.AddValidatorsFromAssembly(assembly);
         services.AddApplicationBehaviors();
         services.TryAddSingleton(TimeProvider.System);
+        services.AddScoped<ProductReferences>();
+        services.AddScoped<ProductChangePublisher>();
 
         return services;
     }
