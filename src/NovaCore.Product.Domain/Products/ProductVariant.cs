@@ -133,7 +133,14 @@ public sealed class ProductVariant : BaseEntity<Guid>, IAuditable
 
     internal void MoveTo(int sortOrder) => SortOrder = sortOrder;
 
-    internal void ClearWarranty() => WarrantyPolicyId = null;
+    /// <summary>
+    /// Lets go of what the variant of a removed product points to.
+    /// </summary>
+    internal void Detach()
+    {
+        WarrantyPolicyId = null;
+        BundleItems.Clear();
+    }
 
     #endregion
 

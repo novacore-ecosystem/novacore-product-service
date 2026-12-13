@@ -212,7 +212,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
         Specifications.Clear();
         Relations.Clear();
         foreach (var variant in Variants)
-            variant.ClearWarranty();
+            variant.Detach();
         DeletedAt = DateTime.UtcNow;
     }
 
