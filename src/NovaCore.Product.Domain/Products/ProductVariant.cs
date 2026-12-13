@@ -119,7 +119,7 @@ public sealed class ProductVariant : BaseEntity<Guid>, IAuditable
         if (pricing.Price < 0 || pricing.CompareAtPrice < 0 || pricing.Cost < 0)
             throw ExceptionFactory.InvalidRange("Prices cannot be negative.");
 
-        var currency = pricing.Currency.Trim().ToUpperInvariant();
+        var currency = (pricing.Currency ?? string.Empty).Trim().ToUpperInvariant();
         if (currency.Length != CurrencyLength)
             throw ExceptionFactory.InvalidFormat("Currency must be a three letter code.");
 
