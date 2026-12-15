@@ -11,7 +11,8 @@ public sealed class RemoveOptionValueHandler(
     {
         var option = await catalogStore.FindAsync<OptionDefinition>(request.OptionId, ct)
             ?? throw new NotFoundException(nameof(OptionDefinition), request.OptionId);
-        if (await catalogStore.IsValueUsedAsync(request.ValueId, ct))
+        var isValueUsed = await catalogStore.IsValueUsedAsync(request.ValueId, ct);
+        if (isValueUsed)
             throw new ConflictException("A product offers this value.");
 
         option.RemoveValue(request.ValueId);

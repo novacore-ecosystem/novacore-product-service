@@ -17,7 +17,8 @@ public sealed class CreateProductHandler(
         CancellationToken ct = default)
     {
         var slug = SlugText.Choose(request.Slug, request.Product.Name);
-        if (await productReadService.IsSlugTakenAsync(slug, ct: ct))
+        var isSlugTaken = await productReadService.IsSlugTakenAsync(slug, ct: ct);
+        if (isSlugTaken)
         {
             if (!string.IsNullOrWhiteSpace(request.Slug))
                 throw new ConflictException($"The slug '{slug.Value}' is already used.");

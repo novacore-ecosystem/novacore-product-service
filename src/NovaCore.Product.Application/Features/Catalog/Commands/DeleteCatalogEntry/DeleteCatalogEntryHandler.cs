@@ -14,7 +14,8 @@ public sealed class DeleteCatalogEntryHandler(
             request.Kind,
             request.Id,
             ct);
-        if (await catalogStore.IsUsedAsync(entry, ct))
+        var isUsed = await catalogStore.IsUsedAsync(entry, ct);
+        if (isUsed)
             throw new ConflictException($"'{entry.Name}' is in use; deactivate it instead.");
 
         await catalogStore.RemoveAsync(entry, ct);

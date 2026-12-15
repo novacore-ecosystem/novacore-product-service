@@ -116,7 +116,8 @@ public sealed class ProductReferences(
         IReadOnlyCollection<Guid> variantIds,
         CancellationToken ct)
     {
-        if (await productReadService.IsInBundleAsync(variantIds, ct))
+        var isInBundle = await productReadService.IsInBundleAsync(variantIds, ct);
+        if (isInBundle)
             throw new ConflictException("A bundle is made of it; change the bundle first.");
     }
 
