@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 using NovaCore.BuildingBlock.Vault;
+using NovaCore.BuildingBlock.Vault.Configuration;
 using NovaCore.Product.Infrastructure.Messaging;
 using NovaCore.Product.Infrastructure.Tenancy;
 using NovaCore.Product.Persistence;
@@ -41,7 +42,8 @@ public static class ConfigurationEngine
                 optional: true,
                 reloadOnChange: false)
             .AddEnvironmentVariables();
-        await builder.AddVaultSecretsAsync();
+        var vault = builder.Build().GetSection("Vault").Get<VaultOptions>() ?? new();
+        await builder.AddVaultSecretsAsync(vault);
 
         return builder.Build();
     }
