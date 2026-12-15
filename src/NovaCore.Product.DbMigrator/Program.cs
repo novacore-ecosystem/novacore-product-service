@@ -8,7 +8,7 @@ using NovaCore.Product.Infrastructure.Tenancy;
 using NovaCore.Product.Persistence.Engine;
 
 var environmentName = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT") ?? "Production";
-var configuration = await ConfigurationEngine.BuildConfigurationAsync(environmentName);
+var configuration = ConfigurationEngine.BuildConfiguration(environmentName);
 var services = ConfigurationEngine.BuildServices(configuration);
 services.AddMigration(
     new ConfigurationMigrationSettings(configuration),
