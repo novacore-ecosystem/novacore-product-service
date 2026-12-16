@@ -17,25 +17,28 @@ public sealed class CreateProductEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/products", async (
-            [FromBody] CreateProductRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new CreateProductCommand(
-                request.Product,
-                request.Slug,
-                request.Price,
-                request.Currency,
-                request.TracksStock,
-                request.Variant);
-            var id = await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
-        .WithSummary("Product_CreateProduct")
-        .WithDisplayName("Create Product API")
-        .Produces<ApiResponse<Guid>>();
+        app
+            .MapPost(
+                "/admin/products",
+                async (
+                    [FromBody] CreateProductRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new CreateProductCommand(
+                        request.Product,
+                        request.Slug,
+                        request.Price,
+                        request.Currency,
+                        request.TracksStock,
+                        request.Variant);
+                    var id = await sender.Send(command, ct);
+                    return ApiResponse<Guid>.Ok(id);
+                })
+            .WithTags("Products (Admin)")
+            .RequirePermissions(ProductPermissions.Product.Manage)
+            .WithSummary("Product_CreateProduct")
+            .WithDisplayName("Create Product API")
+            .Produces<ApiResponse<Guid>>();
     }
 }

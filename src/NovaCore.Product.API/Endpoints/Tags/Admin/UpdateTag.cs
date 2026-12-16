@@ -16,27 +16,30 @@ public sealed class UpdateTagEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/admin/catalog/tags/{id:guid}", async (
-            [FromRoute] Guid id,
-            [FromBody] UpdateTagRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new UpdateTagCommand(
-                id,
-                request.Name,
-                request.Slug,
-                request.Description,
-                request.Color,
-                request.SortOrder,
-                request.Translations);
-            await sender.Send(command, ct);
-            return ApiResponse<bool>.Ok(true);
-        })
-        .WithTags("Tags (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
-        .WithSummary("Product_UpdateTag")
-        .WithDisplayName("Update Tag API")
-        .Produces<ApiResponse<bool>>();
+        app
+            .MapPut(
+                "/admin/catalog/tags/{id:guid}",
+                async (
+                    [FromRoute] Guid id,
+                    [FromBody] UpdateTagRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new UpdateTagCommand(
+                        id,
+                        request.Name,
+                        request.Slug,
+                        request.Description,
+                        request.Color,
+                        request.SortOrder,
+                        request.Translations);
+                    await sender.Send(command, ct);
+                    return ApiResponse<bool>.Ok(true);
+                })
+            .WithTags("Tags (Admin)")
+            .RequirePermissions(ProductPermissions.Catalog.Manage)
+            .WithSummary("Product_UpdateTag")
+            .WithDisplayName("Update Tag API")
+            .Produces<ApiResponse<bool>>();
     }
 }

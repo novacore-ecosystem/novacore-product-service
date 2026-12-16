@@ -16,25 +16,28 @@ public sealed class CreateOptionEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/catalog/options", async (
-            [FromBody] CreateOptionRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new CreateOptionCommand(
-                request.Code,
-                request.Name,
-                request.Description,
-                request.SortOrder,
-                request.Translations,
-                request.Values);
-            var id = await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("Options (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
-        .WithSummary("Product_CreateOption")
-        .WithDisplayName("Create Option API")
-        .Produces<ApiResponse<Guid>>();
+        app
+            .MapPost(
+                "/admin/catalog/options",
+                async (
+                    [FromBody] CreateOptionRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new CreateOptionCommand(
+                        request.Code,
+                        request.Name,
+                        request.Description,
+                        request.SortOrder,
+                        request.Translations,
+                        request.Values);
+                    var id = await sender.Send(command, ct);
+                    return ApiResponse<Guid>.Ok(id);
+                })
+            .WithTags("Options (Admin)")
+            .RequirePermissions(ProductPermissions.Catalog.Manage)
+            .WithSummary("Product_CreateOption")
+            .WithDisplayName("Create Option API")
+            .Produces<ApiResponse<Guid>>();
     }
 }

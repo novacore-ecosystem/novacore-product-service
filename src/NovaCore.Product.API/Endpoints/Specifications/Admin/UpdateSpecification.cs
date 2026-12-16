@@ -16,27 +16,30 @@ public sealed class UpdateSpecificationEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/admin/catalog/specifications/{id:guid}", async (
-            [FromRoute] Guid id,
-            [FromBody] UpdateSpecificationRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new UpdateSpecificationCommand(
-                id,
-                request.GroupId,
-                request.Name,
-                request.Description,
-                request.Unit,
-                request.SortOrder,
-                request.Translations);
-            await sender.Send(command, ct);
-            return ApiResponse<bool>.Ok(true);
-        })
-        .WithTags("Specifications (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
-        .WithSummary("Product_UpdateSpecification")
-        .WithDisplayName("Update Specification API")
-        .Produces<ApiResponse<bool>>();
+        app
+            .MapPut(
+                "/admin/catalog/specifications/{id:guid}",
+                async (
+                    [FromRoute] Guid id,
+                    [FromBody] UpdateSpecificationRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new UpdateSpecificationCommand(
+                        id,
+                        request.GroupId,
+                        request.Name,
+                        request.Description,
+                        request.Unit,
+                        request.SortOrder,
+                        request.Translations);
+                    await sender.Send(command, ct);
+                    return ApiResponse<bool>.Ok(true);
+                })
+            .WithTags("Specifications (Admin)")
+            .RequirePermissions(ProductPermissions.Catalog.Manage)
+            .WithSummary("Product_UpdateSpecification")
+            .WithDisplayName("Update Specification API")
+            .Produces<ApiResponse<bool>>();
     }
 }

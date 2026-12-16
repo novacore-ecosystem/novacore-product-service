@@ -8,18 +8,21 @@ public sealed class ListCollectionsEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/admin/catalog/collections", async (
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var query = new ListCollectionsQuery(ActiveOnly: false);
-            var result = await sender.Send(query, ct);
-            return ApiResponse<IReadOnlyList<CollectionDto>>.Ok(result);
-        })
-        .WithTags("Collections (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.View)
-        .WithSummary("Product_ListCollections")
-        .WithDisplayName("List Collections API")
-        .Produces<ApiResponse<IReadOnlyList<CollectionDto>>>();
+        app
+            .MapGet(
+                "/admin/catalog/collections",
+                async (
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var query = new ListCollectionsQuery(ActiveOnly: false);
+                    var result = await sender.Send(query, ct);
+                    return ApiResponse<IReadOnlyList<CollectionDto>>.Ok(result);
+                })
+            .WithTags("Collections (Admin)")
+            .RequirePermissions(ProductPermissions.Catalog.View)
+            .WithSummary("Product_ListCollections")
+            .WithDisplayName("List Collections API")
+            .Produces<ApiResponse<IReadOnlyList<CollectionDto>>>();
     }
 }

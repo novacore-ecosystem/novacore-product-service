@@ -7,19 +7,22 @@ public sealed class RestoreProductEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/products/{id:guid}/restore", async (
-            [FromRoute] Guid id,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new RestoreProductCommand(id);
-            await sender.Send(command, ct);
-            return ApiResponse<bool>.Ok(true);
-        })
-        .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
-        .WithSummary("Product_RestoreProduct")
-        .WithDisplayName("Restore Product API")
-        .Produces<ApiResponse<bool>>();
+        app
+            .MapPost(
+                "/admin/products/{id:guid}/restore",
+                async (
+                    [FromRoute] Guid id,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new RestoreProductCommand(id);
+                    await sender.Send(command, ct);
+                    return ApiResponse<bool>.Ok(true);
+                })
+            .WithTags("Products (Admin)")
+            .RequirePermissions(ProductPermissions.Product.Manage)
+            .WithSummary("Product_RestoreProduct")
+            .WithDisplayName("Restore Product API")
+            .Produces<ApiResponse<bool>>();
     }
 }

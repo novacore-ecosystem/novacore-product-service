@@ -29,12 +29,24 @@ builder.Configuration
         optional: true,
         reloadOnChange: false);
 
-var vault = builder.Configuration.GetSection("Vault").Get<VaultOptions>() ?? new();
+var vault = builder.Configuration
+    .GetSection("Vault")
+    .Get<VaultOptions>() ?? new();
 await builder.Configuration.AddVaultSecretsAsync(vault);
 
 builder.Host.UseSerilog((context, config) => config
-    .ConfigureAppLogging("product-api", context.Configuration.GetSection("Logging:App").Get<AppLoggingOptions>())
-    .WriteToSeq(context.Configuration.GetSection("Logging:Seq").Get<SeqLoggingOptions>() ?? new() { Enabled = false }));
+    .ConfigureAppLogging(
+        "product-api",
+        context.Configuration
+            .GetSection("Logging:App")
+            .Get<AppLoggingOptions>())
+    .WriteToSeq(
+        context.Configuration
+            .GetSection("Logging:Seq")
+            .Get<SeqLoggingOptions>() ?? new()
+            {
+                Enabled = false,
+            }));
 
 // Tenancy comes first: the database context follows the current tenant
 builder.Services
@@ -45,7 +57,12 @@ builder.Services
     .AddPresentation(builder.Configuration)
     .AddOtlpTracing(
         "product-api",
-        builder.Configuration.GetSection("Tracing").Get<TracingOptions>() ?? new() { Enabled = false },
+        builder.Configuration
+            .GetSection("Tracing")
+            .Get<TracingOptions>() ?? new()
+            {
+                Enabled = false,
+            },
         tracing => tracing
         .AddPersistenceTracing()
         .AddKafkaMessagingTracing()

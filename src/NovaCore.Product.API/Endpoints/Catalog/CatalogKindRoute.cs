@@ -6,7 +6,7 @@ namespace NovaCore.Product.API.Endpoints.Catalog;
 internal static class CatalogKindRoute
 {
     /// <summary>
-    /// Reads the kind named in an address, whatever its casing.
+    /// Reads the kind named in an address, whatever its casing
     /// </summary>
     /// <param name="kind">Text of the address</param>
     /// <returns>The kind</returns>

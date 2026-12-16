@@ -19,27 +19,30 @@ public sealed class CreateSpecificationEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/catalog/specifications", async (
-            [FromBody] CreateSpecificationRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new CreateSpecificationCommand(
-                request.GroupId,
-                request.Code,
-                request.DataType,
-                request.Name,
-                request.Description,
-                request.Unit,
-                request.SortOrder,
-                request.Translations);
-            var id = await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("Specifications (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
-        .WithSummary("Product_CreateSpecification")
-        .WithDisplayName("Create Specification API")
-        .Produces<ApiResponse<Guid>>();
+        app
+            .MapPost(
+                "/admin/catalog/specifications",
+                async (
+                    [FromBody] CreateSpecificationRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new CreateSpecificationCommand(
+                        request.GroupId,
+                        request.Code,
+                        request.DataType,
+                        request.Name,
+                        request.Description,
+                        request.Unit,
+                        request.SortOrder,
+                        request.Translations);
+                    var id = await sender.Send(command, ct);
+                    return ApiResponse<Guid>.Ok(id);
+                })
+            .WithTags("Specifications (Admin)")
+            .RequirePermissions(ProductPermissions.Catalog.Manage)
+            .WithSummary("Product_CreateSpecification")
+            .WithDisplayName("Create Specification API")
+            .Produces<ApiResponse<Guid>>();
     }
 }

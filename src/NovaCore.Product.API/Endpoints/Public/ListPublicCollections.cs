@@ -7,18 +7,21 @@ public sealed class ListPublicCollectionsEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/public/collections", async (
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var query = new ListCollectionsQuery(ActiveOnly: true);
-            var result = await sender.Send(query, ct);
-            return ApiResponse<IReadOnlyList<CollectionDto>>.Ok(result);
-        })
-        .WithTags("Public")
-        .AllowAnonymous()
-        .WithSummary("Product_ListPublicCollections")
-        .WithDisplayName("List Public Collections API")
-        .Produces<ApiResponse<IReadOnlyList<CollectionDto>>>();
+        app
+            .MapGet(
+                "/public/collections",
+                async (
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var query = new ListCollectionsQuery(ActiveOnly: true);
+                    var result = await sender.Send(query, ct);
+                    return ApiResponse<IReadOnlyList<CollectionDto>>.Ok(result);
+                })
+            .WithTags("Public")
+            .AllowAnonymous()
+            .WithSummary("Product_ListPublicCollections")
+            .WithDisplayName("List Public Collections API")
+            .Produces<ApiResponse<IReadOnlyList<CollectionDto>>>();
     }
 }

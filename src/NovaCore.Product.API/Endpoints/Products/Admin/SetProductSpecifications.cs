@@ -4,26 +4,32 @@ using NovaCore.Product.Domain.Products.ValueObjects;
 
 namespace NovaCore.Product.API.Endpoints.Products.Admin;
 
-public sealed record SetProductSpecificationsRequest(IReadOnlyList<SpecificationData>? Specifications);
+public sealed record SetProductSpecificationsRequest(
+    IReadOnlyList<SpecificationData>? Specifications);
 
 public sealed class SetProductSpecificationsEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/admin/products/{id:guid}/specifications", async (
-            [FromRoute] Guid id,
-            [FromBody] SetProductSpecificationsRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new SetProductSpecificationsCommand(id, request.Specifications ?? []);
-            await sender.Send(command, ct);
-            return ApiResponse<bool>.Ok(true);
-        })
-        .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
-        .WithSummary("Product_SetProductSpecifications")
-        .WithDisplayName("Set Product Specifications API")
-        .Produces<ApiResponse<bool>>();
+        app
+            .MapPut(
+                "/admin/products/{id:guid}/specifications",
+                async (
+                    [FromRoute] Guid id,
+                    [FromBody] SetProductSpecificationsRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new SetProductSpecificationsCommand(
+                        id,
+                        request.Specifications ?? []);
+                    await sender.Send(command, ct);
+                    return ApiResponse<bool>.Ok(true);
+                })
+            .WithTags("Products (Admin)")
+            .RequirePermissions(ProductPermissions.Product.Manage)
+            .WithSummary("Product_SetProductSpecifications")
+            .WithDisplayName("Set Product Specifications API")
+            .Produces<ApiResponse<bool>>();
     }
 }

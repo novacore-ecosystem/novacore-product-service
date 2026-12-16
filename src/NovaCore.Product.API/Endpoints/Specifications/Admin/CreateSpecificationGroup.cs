@@ -15,24 +15,27 @@ public sealed class CreateSpecificationGroupEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/catalog/specificationgroups", async (
-            [FromBody] CreateSpecificationGroupRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new CreateSpecificationGroupCommand(
-                request.Code,
-                request.Name,
-                request.Description,
-                request.SortOrder,
-                request.Translations);
-            var id = await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("Specifications (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
-        .WithSummary("Product_CreateSpecificationGroup")
-        .WithDisplayName("Create Specification Group API")
-        .Produces<ApiResponse<Guid>>();
+        app
+            .MapPost(
+                "/admin/catalog/specificationgroups",
+                async (
+                    [FromBody] CreateSpecificationGroupRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new CreateSpecificationGroupCommand(
+                        request.Code,
+                        request.Name,
+                        request.Description,
+                        request.SortOrder,
+                        request.Translations);
+                    var id = await sender.Send(command, ct);
+                    return ApiResponse<Guid>.Ok(id);
+                })
+            .WithTags("Specifications (Admin)")
+            .RequirePermissions(ProductPermissions.Catalog.Manage)
+            .WithSummary("Product_CreateSpecificationGroup")
+            .WithDisplayName("Create Specification Group API")
+            .Produces<ApiResponse<Guid>>();
     }
 }

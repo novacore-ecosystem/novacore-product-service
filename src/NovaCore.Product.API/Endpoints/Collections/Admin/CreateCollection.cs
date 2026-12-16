@@ -18,27 +18,30 @@ public sealed class CreateCollectionEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/catalog/collections", async (
-            [FromBody] CreateCollectionRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new CreateCollectionCommand(
-                request.Name,
-                request.Slug,
-                request.Description,
-                request.BannerUrl,
-                request.StartAt,
-                request.EndAt,
-                request.SortOrder,
-                request.Translations);
-            var id = await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("Collections (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
-        .WithSummary("Product_CreateCollection")
-        .WithDisplayName("Create Collection API")
-        .Produces<ApiResponse<Guid>>();
+        app
+            .MapPost(
+                "/admin/catalog/collections",
+                async (
+                    [FromBody] CreateCollectionRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new CreateCollectionCommand(
+                        request.Name,
+                        request.Slug,
+                        request.Description,
+                        request.BannerUrl,
+                        request.StartAt,
+                        request.EndAt,
+                        request.SortOrder,
+                        request.Translations);
+                    var id = await sender.Send(command, ct);
+                    return ApiResponse<Guid>.Ok(id);
+                })
+            .WithTags("Collections (Admin)")
+            .RequirePermissions(ProductPermissions.Catalog.Manage)
+            .WithSummary("Product_CreateCollection")
+            .WithDisplayName("Create Collection API")
+            .Produces<ApiResponse<Guid>>();
     }
 }
