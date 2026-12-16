@@ -4,69 +4,69 @@ using NovaCore.Product.Domain.Products.ValueObjects;
 namespace NovaCore.Product.Domain.Products;
 
 /// <summary>
-/// Anything offered for sale: goods, a digital file, a service or a subscription.
+/// Anything offered for sale: goods, a digital file, a service or a subscription
 /// </summary>
 /// <remarks>
 /// It always has at least one variant, which is what is priced and sold.
 /// </remarks>
 public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEntity
 {
-    /// <summary>Longest name.</summary>
+    /// <summary>Longest name</summary>
     public const int MaxNameLength = 300;
-    /// <summary>Longest summary.</summary>
+    /// <summary>Longest summary</summary>
     public const int MaxSummaryLength = 1000;
-    /// <summary>Longest description.</summary>
+    /// <summary>Longest description</summary>
     public const int MaxDescriptionLength = 50000;
-    /// <summary>Longest search engine title.</summary>
+    /// <summary>Longest search engine title</summary>
     public const int MaxSeoTitleLength = 200;
-    /// <summary>Longest search engine description.</summary>
+    /// <summary>Longest search engine description</summary>
     public const int MaxSeoDescriptionLength = 500;
 
-    /// <summary>Name in the default language.</summary>
+    /// <summary>Name in the default language</summary>
     public string Name { get; private set; } = string.Empty;
-    /// <summary>Address of the product.</summary>
+    /// <summary>Address of the product</summary>
     public Slug Slug { get; private set; } = null!;
-    /// <summary>What kind of thing is offered.</summary>
+    /// <summary>What kind of thing is offered</summary>
     public ProductKind Kind { get; private set; }
-    /// <summary>Where it is in its life.</summary>
+    /// <summary>Where it is in its life</summary>
     public ProductStatus Status { get; private set; }
-    /// <summary>Short introduction.</summary>
+    /// <summary>Short introduction</summary>
     public string Summary { get; private set; } = string.Empty;
-    /// <summary>Full description.</summary>
+    /// <summary>Full description</summary>
     public string Description { get; private set; } = string.Empty;
-    /// <summary>Brand it is sold under.</summary>
+    /// <summary>Brand it is sold under</summary>
     public Guid? BrandId { get; private set; }
-    /// <summary>Whether it is highlighted.</summary>
+    /// <summary>Whether it is highlighted</summary>
     public bool IsFeatured { get; private set; }
-    /// <summary>Position in lists.</summary>
+    /// <summary>Position in lists</summary>
     public int SortOrder { get; private set; }
-    /// <summary>When it was first published.</summary>
+    /// <summary>When it was first published</summary>
     public DateTime? PublishedAt { get; private set; }
-    /// <summary>Title for search engines.</summary>
+    /// <summary>Title for search engines</summary>
     public string SeoTitle { get; private set; } = string.Empty;
-    /// <summary>Description for search engines.</summary>
+    /// <summary>Description for search engines</summary>
     public string SeoDescription { get; private set; } = string.Empty;
-    /// <summary>Whether it was removed.</summary>
+    /// <summary>Whether it was removed</summary>
     public bool IsDeleted { get; private set; }
-    /// <summary>When it was removed.</summary>
+    /// <summary>When it was removed</summary>
     public DateTime? DeletedAt { get; private set; }
-    /// <summary>Text of other languages.</summary>
+    /// <summary>Text of other languages</summary>
     public Dictionary<string, Translation> Translations { get; private set; } = [];
-    /// <summary>What can be bought.</summary>
+    /// <summary>What can be bought</summary>
     public ICollection<ProductVariant> Variants { get; private set; } = [];
-    /// <summary>Choices the variants differ in.</summary>
+    /// <summary>Choices the variants differ in</summary>
     public ICollection<ProductOption> Options { get; private set; } = [];
-    /// <summary>Described properties.</summary>
+    /// <summary>Described properties</summary>
     public ICollection<ProductSpecification> Specifications { get; private set; } = [];
-    /// <summary>Pictures and files.</summary>
+    /// <summary>Pictures and files</summary>
     public ICollection<ProductMedia> Media { get; private set; } = [];
-    /// <summary>Categories it is listed in.</summary>
+    /// <summary>Categories it is listed in</summary>
     public ICollection<ProductCategoryLink> Categories { get; private set; } = [];
-    /// <summary>Tags it carries.</summary>
+    /// <summary>Tags it carries</summary>
     public ICollection<ProductTagLink> Tags { get; private set; } = [];
-    /// <summary>Collections it is part of.</summary>
+    /// <summary>Collections it is part of</summary>
     public ICollection<ProductCollectionLink> Collections { get; private set; } = [];
-    /// <summary>Other products it points to.</summary>
+    /// <summary>Other products it points to</summary>
     public ICollection<ProductRelation> Relations { get; private set; } = [];
 
     private ProductItem()
@@ -75,10 +75,10 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
 
     #region Lifecycle
 
-    // Creation, text and the states a product goes through.
+    // Creation, text and the states a product goes through
 
     /// <summary>
-    /// Creates a draft with its first variant.
+    /// Creates a draft with its first variant
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="data">Data</param>
@@ -102,7 +102,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Replaces the description of the product.
+    /// Replaces the description of the product
     /// </summary>
     /// <param name="data">Data</param>
     public void UpdateDetails(ProductData data)
@@ -134,19 +134,19 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Moves the product to another address.
+    /// Moves the product to another address
     /// </summary>
     /// <param name="slug">Slug</param>
     public void ChangeSlug(Slug slug) => Slug = slug;
 
     /// <summary>
-    /// Highlights the product or stops doing so.
+    /// Highlights the product or stops doing so
     /// </summary>
     /// <param name="isFeatured">Is featured</param>
     public void Feature(bool isFeatured) => IsFeatured = isFeatured;
 
     /// <summary>
-    /// Asks for the product to be approved.
+    /// Asks for the product to be approved
     /// </summary>
     public void SubmitForApproval()
     {
@@ -157,7 +157,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Offers the product to buyers.
+    /// Offers the product to buyers
     /// </summary>
     /// <param name="now">Current time</param>
     public void Publish(DateTime now)
@@ -171,7 +171,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Takes the product off the catalog for now.
+    /// Takes the product off the catalog for now
     /// </summary>
     public void Hide()
     {
@@ -180,12 +180,12 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Stops offering the product.
+    /// Stops offering the product
     /// </summary>
     public void Archive() => Status = ProductStatus.Archived;
 
     /// <summary>
-    /// Brings an archived product back as a draft.
+    /// Brings an archived product back as a draft
     /// </summary>
     public void Restore()
     {
@@ -196,7 +196,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Removes the product from every list.
+    /// Removes the product from every list
     /// </summary>
     public void MarkDeleted()
     {
@@ -220,16 +220,18 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
 
     #region Variants
 
-    // What is priced and sold; exactly one variant is the default.
+    // What is priced and sold; exactly one variant is the default
 
     /// <summary>
-    /// Adds a variant.
+    /// Adds a variant
     /// </summary>
     /// <param name="data">Data</param>
     /// <returns>The variant</returns>
     public ProductVariant AddVariant(VariantData data)
     {
-        var nextOrder = Variants.Count == 0 ? 0 : Variants.Max(x => x.SortOrder) + 1;
+        var nextOrder = Variants.Count == 0
+            ? 0
+            : Variants.Max(x => x.SortOrder) + 1;
         var variant = ProductVariant.Create(
             Id,
             data,
@@ -243,7 +245,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Replaces the details of a variant.
+    /// Replaces the details of a variant
     /// </summary>
     /// <param name="variantId">Variant id</param>
     /// <param name="data">Data</param>
@@ -260,7 +262,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Removes a variant; a product keeps at least one.
+    /// Removes a variant; a product keeps at least one
     /// </summary>
     /// <param name="variantId">Variant id</param>
     public void RemoveVariant(Guid variantId)
@@ -285,7 +287,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Chooses the variant shown first.
+    /// Chooses the variant shown first
     /// </summary>
     /// <param name="variantId">Variant id</param>
     public void SetDefaultVariant(Guid variantId)
@@ -296,7 +298,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Puts the variants in a new order.
+    /// Puts the variants in a new order
     /// </summary>
     /// <param name="variantIds">Every variant id, in order</param>
     public void ReorderVariants(IReadOnlyList<Guid> variantIds)
@@ -309,7 +311,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Replaces what a bundle variant consists of.
+    /// Replaces what a bundle variant consists of
     /// </summary>
     /// <param name="variantId">Variant id</param>
     /// <param name="items">Items</param>
@@ -319,7 +321,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
         => GetVariant(variantId).SetBundleItems(items);
 
     /// <summary>
-    /// Reads a variant.
+    /// Reads a variant
     /// </summary>
     /// <param name="variantId">Variant id</param>
     /// <returns>The variant</returns>
@@ -331,10 +333,10 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
 
     #region Description
 
-    // Choices, properties, pictures, grouping and links to other products.
+    // Choices, properties, pictures, grouping and links to other products
 
     /// <summary>
-    /// Replaces the choices the variants differ in.
+    /// Replaces the choices the variants differ in
     /// </summary>
     /// <param name="options">Options</param>
     public void SetOptions(IReadOnlyList<OptionData> options)
@@ -361,10 +363,11 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Replaces the described properties.
+    /// Replaces the described properties
     /// </summary>
     /// <param name="specifications">Specifications</param>
-    public void SetSpecifications(IReadOnlyList<SpecificationData> specifications)
+    public void SetSpecifications(
+        IReadOnlyList<SpecificationData> specifications)
     {
         if (specifications.DistinctBy(x => x.DefinitionId).Count() != specifications.Count)
             throw ExceptionFactory.Duplicate("A specification is listed twice.");
@@ -382,7 +385,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Replaces the gallery; the first entry represents the product unless one is marked.
+    /// Replaces the gallery; the first entry represents the product unless one is marked
     /// </summary>
     /// <param name="media">Media</param>
     public void SetMedia(IReadOnlyList<MediaData> media)
@@ -406,7 +409,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Replaces the categories.
+    /// Replaces the categories
     /// </summary>
     /// <param name="categoryIds">Category ids</param>
     public void SetCategories(IReadOnlyCollection<Guid> categoryIds)
@@ -417,7 +420,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Replaces the tags.
+    /// Replaces the tags
     /// </summary>
     /// <param name="tagIds">Tag ids</param>
     public void SetTags(IReadOnlyCollection<Guid> tagIds)
@@ -428,7 +431,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Replaces the collections.
+    /// Replaces the collections
     /// </summary>
     /// <param name="collectionIds">Collection ids</param>
     public void SetCollections(IReadOnlyCollection<Guid> collectionIds)
@@ -439,7 +442,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Replaces the links to other products, in order of priority.
+    /// Replaces the links to other products, in order of priority
     /// </summary>
     /// <param name="relations">Relations</param>
     public void SetRelations(IReadOnlyList<RelationData> relations)
@@ -465,7 +468,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     #endregion
 
     /// <summary>
-    /// Stops changes to an archived product.
+    /// Stops changes to an archived product
     /// </summary>
     private void EnsureNotArchived()
     {
@@ -474,7 +477,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Stops variants that clash with the choices or with other variants.
+    /// Stops variants that clash with the choices or with other variants
     /// </summary>
     /// <param name="variant">Variant</param>
     private void EnsureFits(ProductVariant variant)
@@ -485,7 +488,8 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
         if (variant.OptionValueIds.Any(x => !offered.Contains(x)))
             throw ExceptionFactory.InvalidState("The variant uses a value the product does not offer.");
 
-        var usesTwoValuesOfOneChoice = Options.Any(o => o.ValueIds.Count(variant.OptionValueIds.Contains) > 1);
+        var usesTwoValuesOfOneChoice = Options.Any(o => o.ValueIds.Count(
+            variant.OptionValueIds.Contains) > 1);
         if (usesTwoValuesOfOneChoice)
             throw ExceptionFactory.InvalidState("A variant takes one value of each choice.");
 
@@ -499,7 +503,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     }
 
     /// <summary>
-    /// Whether two choices offer the same values.
+    /// Whether two choices offer the same values
     /// </summary>
     /// <param name="first">First</param>
     /// <param name="second">Second</param>

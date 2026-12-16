@@ -4,7 +4,7 @@ namespace NovaCore.Product.Domain.Definitions;
 
 public sealed class SpecificationGroup : CatalogEntry
 {
-    /// <summary>Stable key of the group.</summary>
+    /// <summary>Stable key of the group</summary>
     public Code Code { get; private set; } = null!;
 
     private SpecificationGroup()
@@ -12,7 +12,7 @@ public sealed class SpecificationGroup : CatalogEntry
     }
 
     /// <summary>
-    /// Creates an active group.
+    /// Creates an active group
     /// </summary>
     /// <param name="code">Code</param>
     /// <param name="name">Name</param>

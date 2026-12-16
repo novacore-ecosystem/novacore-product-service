@@ -5,7 +5,7 @@ namespace NovaCore.Product.Domain.RegexPatterns;
 internal static partial class SlugPattern
 {
     /// <summary>
-    /// Lowercase words and digits joined by single hyphens.
+    /// Lowercase words and digits joined by single hyphens
     /// </summary>
     /// <returns>The expression</returns>
     [GeneratedRegex(
@@ -13,7 +13,7 @@ internal static partial class SlugPattern
         RegexOptions.CultureInvariant,
         matchTimeoutMilliseconds: 250)]
     /// <summary>
-    /// Pattern a slug must match.
+    /// Pattern a slug must match
     /// </summary>
     /// <returns>The pattern</returns>
     internal static partial Regex Value();

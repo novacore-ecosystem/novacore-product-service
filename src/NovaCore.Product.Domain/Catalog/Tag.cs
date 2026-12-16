@@ -2,12 +2,12 @@ namespace NovaCore.Product.Domain.Catalog;
 
 public sealed class Tag : CatalogEntry
 {
-    /// <summary>Longest color value.</summary>
+    /// <summary>Longest color value</summary>
     public const int MaxColorLength = 20;
 
-    /// <summary>Address of the tag.</summary>
+    /// <summary>Address of the tag</summary>
     public Slug Slug { get; private set; } = null!;
-    /// <summary>Color of the label.</summary>
+    /// <summary>Color of the label</summary>
     public string Color { get; private set; } = string.Empty;
 
     private Tag()
@@ -16,10 +16,10 @@ public sealed class Tag : CatalogEntry
 
     #region Definition
 
-    // Address and look of the tag.
+    // Address and look of the tag
 
     /// <summary>
-    /// Creates an active tag.
+    /// Creates an active tag
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="name">Name</param>
@@ -46,7 +46,7 @@ public sealed class Tag : CatalogEntry
     }
 
     /// <summary>
-    /// Changes how the tag is shown.
+    /// Changes how the tag is shown
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="color">Color</param>

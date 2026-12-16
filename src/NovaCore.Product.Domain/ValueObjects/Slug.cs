@@ -4,7 +4,7 @@ namespace NovaCore.Product.Domain.ValueObjects;
 
 public sealed class Slug : StringValueObject
 {
-    /// <summary>Longest slug.</summary>
+    /// <summary>Longest slug</summary>
     public const int MaxLength = 200;
 
     private Slug(string value) : base(value)
@@ -12,7 +12,7 @@ public sealed class Slug : StringValueObject
     }
 
     /// <summary>
-    /// Creates a slug, lowercased.
+    /// Creates a slug, lowercased
     /// </summary>
     /// <param name="value">Text</param>
     /// <returns>The slug</returns>
@@ -25,7 +25,7 @@ public sealed class Slug : StringValueObject
     }
 
     /// <summary>
-    /// Whether the text can be a slug.
+    /// Whether the text can be a slug
     /// </summary>
     /// <param name="value">Text</param>
     /// <returns>True when usable</returns>
@@ -36,13 +36,15 @@ public sealed class Slug : StringValueObject
 
         var normalized = Normalize(value);
 
-        return normalized.Length <= MaxLength && SlugPattern.Value().IsMatch(normalized);
+        return normalized.Length <= MaxLength && SlugPattern.Value()
+            .IsMatch(normalized);
     }
 
     /// <summary>
-    /// Trims and lowercases.
+    /// Trims and lowercases
     /// </summary>
     /// <param name="value">Text</param>
     /// <returns>The normalized text</returns>
-    private static string Normalize(string value) => value.Trim().ToLowerInvariant();
+    private static string Normalize(
+        string value) => value.Trim().ToLowerInvariant();
 }

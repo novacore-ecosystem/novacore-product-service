@@ -4,9 +4,9 @@ namespace NovaCore.Product.Domain.Definitions;
 
 public sealed class OptionDefinition : CatalogEntry
 {
-    /// <summary>Stable key of the choice, such as color.</summary>
+    /// <summary>Stable key of the choice, such as color</summary>
     public Code Code { get; private set; } = null!;
-    /// <summary>Values that can be chosen.</summary>
+    /// <summary>Values that can be chosen</summary>
     public ICollection<OptionValueDefinition> Values { get; private set; } = [];
 
     private OptionDefinition()
@@ -15,10 +15,10 @@ public sealed class OptionDefinition : CatalogEntry
 
     #region Definition
 
-    // The choice and the values it offers.
+    // The choice and the values it offers
 
     /// <summary>
-    /// Creates a choice without values.
+    /// Creates a choice without values
     /// </summary>
     /// <param name="code">Code</param>
     /// <param name="name">Name</param>
@@ -45,7 +45,7 @@ public sealed class OptionDefinition : CatalogEntry
     }
 
     /// <summary>
-    /// Adds a value.
+    /// Adds a value
     /// </summary>
     /// <param name="code">Code</param>
     /// <param name="name">Name</param>
@@ -73,7 +73,7 @@ public sealed class OptionDefinition : CatalogEntry
     }
 
     /// <summary>
-    /// Changes the labels of a value.
+    /// Changes the labels of a value
     /// </summary>
     /// <param name="valueId">Value id</param>
     /// <param name="name">Name</param>
@@ -90,7 +90,7 @@ public sealed class OptionDefinition : CatalogEntry
             translations);
 
     /// <summary>
-    /// Removes a value.
+    /// Removes a value
     /// </summary>
     /// <param name="valueId">Value id</param>
     public void RemoveValue(Guid valueId) => Values.Remove(GetValue(valueId));
@@ -98,7 +98,7 @@ public sealed class OptionDefinition : CatalogEntry
     #endregion
 
     /// <summary>
-    /// Reads a value.
+    /// Reads a value
     /// </summary>
     /// <param name="valueId">Value id</param>
     /// <returns>The value</returns>

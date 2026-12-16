@@ -4,13 +4,13 @@ namespace NovaCore.Product.Domain.Products;
 
 public sealed class ProductRelation : BaseEntity<Guid>, IAuditable
 {
-    /// <summary>Product that points.</summary>
+    /// <summary>Product that points</summary>
     public Guid ProductId { get; private set; }
-    /// <summary>Product being pointed at.</summary>
+    /// <summary>Product being pointed at</summary>
     public Guid TargetProductId { get; private set; }
-    /// <summary>How the two are related.</summary>
+    /// <summary>How the two are related</summary>
     public RelationType Type { get; private set; }
-    /// <summary>Order among relations.</summary>
+    /// <summary>Order among relations</summary>
     public int Priority { get; private set; }
 
     private ProductRelation()
@@ -18,7 +18,7 @@ public sealed class ProductRelation : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Creates a relation to another product.
+    /// Creates a relation to another product
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <param name="targetProductId">Target product id</param>

@@ -2,9 +2,9 @@ namespace NovaCore.Product.Domain.Products;
 
 public sealed class ProductCategoryLink : BaseEntity<Guid>
 {
-    /// <summary>Product.</summary>
+    /// <summary>Product</summary>
     public Guid ProductId { get; private set; }
-    /// <summary>Category it is listed in.</summary>
+    /// <summary>Category it is listed in</summary>
     public Guid CategoryId { get; private set; }
 
     private ProductCategoryLink()
@@ -12,7 +12,7 @@ public sealed class ProductCategoryLink : BaseEntity<Guid>
     }
 
     /// <summary>
-    /// Creates a link of a product.
+    /// Creates a link of a product
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <param name="categoryId">Category id</param>
@@ -30,9 +30,9 @@ public sealed class ProductCategoryLink : BaseEntity<Guid>
 
 public sealed class ProductTagLink : BaseEntity<Guid>
 {
-    /// <summary>Product.</summary>
+    /// <summary>Product</summary>
     public Guid ProductId { get; private set; }
-    /// <summary>Tag it carries.</summary>
+    /// <summary>Tag it carries</summary>
     public Guid TagId { get; private set; }
 
     private ProductTagLink()
@@ -40,7 +40,7 @@ public sealed class ProductTagLink : BaseEntity<Guid>
     }
 
     /// <summary>
-    /// Creates a link of a product.
+    /// Creates a link of a product
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <param name="tagId">Tag id</param>
@@ -58,9 +58,9 @@ public sealed class ProductTagLink : BaseEntity<Guid>
 
 public sealed class ProductCollectionLink : BaseEntity<Guid>
 {
-    /// <summary>Product.</summary>
+    /// <summary>Product</summary>
     public Guid ProductId { get; private set; }
-    /// <summary>Collection it is part of.</summary>
+    /// <summary>Collection it is part of</summary>
     public Guid CollectionId { get; private set; }
 
     private ProductCollectionLink()
@@ -68,7 +68,7 @@ public sealed class ProductCollectionLink : BaseEntity<Guid>
     }
 
     /// <summary>
-    /// Creates a link of a product.
+    /// Creates a link of a product
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <param name="collectionId">Collection id</param>

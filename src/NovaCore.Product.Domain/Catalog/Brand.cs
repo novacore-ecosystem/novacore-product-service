@@ -2,18 +2,18 @@ namespace NovaCore.Product.Domain.Catalog;
 
 public sealed class Brand : CatalogEntry
 {
-    /// <summary>Longest country name.</summary>
+    /// <summary>Longest country name</summary>
     public const int MaxCountryLength = 100;
 
-    /// <summary>Address of the brand.</summary>
+    /// <summary>Address of the brand</summary>
     public Slug Slug { get; private set; } = null!;
-    /// <summary>Logo picture.</summary>
+    /// <summary>Logo picture</summary>
     public string LogoUrl { get; private set; } = string.Empty;
-    /// <summary>Home page of the brand.</summary>
+    /// <summary>Home page of the brand</summary>
     public string Website { get; private set; } = string.Empty;
-    /// <summary>Country of origin.</summary>
+    /// <summary>Country of origin</summary>
     public string Country { get; private set; } = string.Empty;
-    /// <summary>Whether it is highlighted.</summary>
+    /// <summary>Whether it is highlighted</summary>
     public bool IsFeatured { get; private set; }
 
     private Brand()
@@ -22,10 +22,10 @@ public sealed class Brand : CatalogEntry
 
     #region Definition
 
-    // Identity and presentation of the brand.
+    // Identity and presentation of the brand
 
     /// <summary>
-    /// Creates an active brand.
+    /// Creates an active brand
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="name">Name</param>
@@ -52,7 +52,7 @@ public sealed class Brand : CatalogEntry
     }
 
     /// <summary>
-    /// Changes how the brand is shown.
+    /// Changes how the brand is shown
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="logoUrl">Logo url</param>

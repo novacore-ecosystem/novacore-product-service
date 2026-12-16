@@ -5,7 +5,7 @@ namespace NovaCore.Product.Domain.RegexPatterns;
 internal static partial class CodePattern
 {
     /// <summary>
-    /// Lowercase segments joined by dots, underscores or hyphens.
+    /// Lowercase segments joined by dots, underscores or hyphens
     /// </summary>
     /// <returns>The expression</returns>
     [GeneratedRegex(
@@ -13,7 +13,7 @@ internal static partial class CodePattern
         RegexOptions.CultureInvariant,
         matchTimeoutMilliseconds: 250)]
     /// <summary>
-    /// Pattern a code must match.
+    /// Pattern a code must match
     /// </summary>
     /// <returns>The pattern</returns>
     internal static partial Regex Value();

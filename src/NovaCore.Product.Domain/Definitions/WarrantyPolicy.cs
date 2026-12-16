@@ -5,11 +5,11 @@ namespace NovaCore.Product.Domain.Definitions;
 
 public sealed class WarrantyPolicy : CatalogEntry
 {
-    /// <summary>Who stands behind it.</summary>
+    /// <summary>Who stands behind it</summary>
     public WarrantyType Type { get; private set; }
-    /// <summary>How long it lasts, in units.</summary>
+    /// <summary>How long it lasts, in units</summary>
     public int Duration { get; private set; }
-    /// <summary>Unit of the duration.</summary>
+    /// <summary>Unit of the duration</summary>
     public DurationUnit DurationUnit { get; private set; }
 
     private WarrantyPolicy()
@@ -18,10 +18,10 @@ public sealed class WarrantyPolicy : CatalogEntry
 
     #region Definition
 
-    // Terms offered with a sellable variant.
+    // Terms offered with a sellable variant
 
     /// <summary>
-    /// Creates an active policy.
+    /// Creates an active policy
     /// </summary>
     /// <param name="name">Name</param>
     /// <param name="description">Terms</param>
@@ -45,7 +45,7 @@ public sealed class WarrantyPolicy : CatalogEntry
     }
 
     /// <summary>
-    /// Sets who covers it and for how long.
+    /// Sets who covers it and for how long
     /// </summary>
     /// <param name="type">Type</param>
     /// <param name="duration">Duration</param>

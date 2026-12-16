@@ -2,16 +2,16 @@ namespace NovaCore.Product.Domain.Products;
 
 public sealed class ProductSpecification : BaseEntity<Guid>, IAuditable
 {
-    /// <summary>Longest value.</summary>
+    /// <summary>Longest value</summary>
     public const int MaxValueLength = 1000;
 
-    /// <summary>Product being described.</summary>
+    /// <summary>Product being described</summary>
     public Guid ProductId { get; private set; }
-    /// <summary>What is being said.</summary>
+    /// <summary>What is being said</summary>
     public Guid DefinitionId { get; private set; }
-    /// <summary>The value.</summary>
+    /// <summary>The value</summary>
     public string Value { get; private set; } = string.Empty;
-    /// <summary>Order in the list.</summary>
+    /// <summary>Order in the list</summary>
     public int SortOrder { get; private set; }
 
     private ProductSpecification()
@@ -19,7 +19,7 @@ public sealed class ProductSpecification : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Creates a specification value.
+    /// Creates a specification value
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <param name="definitionId">Definition id</param>
@@ -36,7 +36,10 @@ public sealed class ProductSpecification : BaseEntity<Guid>, IAuditable
             Id = Guid.CreateVersion7(),
             ProductId = productId,
             DefinitionId = definitionId,
-            Value = Guard.Required(value, MaxValueLength, "Value"),
+            Value = Guard.Required(
+                value,
+                MaxValueLength,
+                "Value"),
             SortOrder = sortOrder,
         };
 }

@@ -2,11 +2,11 @@ namespace NovaCore.Product.Domain.Catalog;
 
 public sealed class Category : CatalogEntry
 {
-    /// <summary>Address of the category.</summary>
+    /// <summary>Address of the category</summary>
     public Slug Slug { get; private set; } = null!;
-    /// <summary>Category above, null at the top.</summary>
+    /// <summary>Category above, null at the top</summary>
     public Guid? ParentId { get; private set; }
-    /// <summary>Picture of the category.</summary>
+    /// <summary>Picture of the category</summary>
     public string ImageUrl { get; private set; } = string.Empty;
 
     private Category()
@@ -15,10 +15,10 @@ public sealed class Category : CatalogEntry
 
     #region Definition
 
-    // Address, place in the tree and picture.
+    // Address, place in the tree and picture
 
     /// <summary>
-    /// Creates an active category.
+    /// Creates an active category
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="name">Name</param>
@@ -45,7 +45,7 @@ public sealed class Category : CatalogEntry
     }
 
     /// <summary>
-    /// Changes the address and picture.
+    /// Changes the address and picture
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="imageUrl">Image url</param>
@@ -58,7 +58,7 @@ public sealed class Category : CatalogEntry
     }
 
     /// <summary>
-    /// Puts the category under another one.
+    /// Puts the category under another one
     /// </summary>
     /// <param name="parentId">Category above</param>
     public void MoveTo(Guid? parentId)

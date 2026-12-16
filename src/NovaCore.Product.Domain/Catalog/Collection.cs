@@ -2,13 +2,13 @@ namespace NovaCore.Product.Domain.Catalog;
 
 public sealed class Collection : CatalogEntry
 {
-    /// <summary>Address of the collection.</summary>
+    /// <summary>Address of the collection</summary>
     public Slug Slug { get; private set; } = null!;
-    /// <summary>Banner picture.</summary>
+    /// <summary>Banner picture</summary>
     public string BannerUrl { get; private set; } = string.Empty;
-    /// <summary>When it starts to show.</summary>
+    /// <summary>When it starts to show</summary>
     public DateTime? StartAt { get; private set; }
-    /// <summary>When it stops showing.</summary>
+    /// <summary>When it stops showing</summary>
     public DateTime? EndAt { get; private set; }
 
     private Collection()
@@ -17,10 +17,10 @@ public sealed class Collection : CatalogEntry
 
     #region Definition
 
-    // Address, banner and the period the collection runs.
+    // Address, banner and the period the collection runs
 
     /// <summary>
-    /// Creates an active collection.
+    /// Creates an active collection
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="name">Name</param>
@@ -47,7 +47,7 @@ public sealed class Collection : CatalogEntry
     }
 
     /// <summary>
-    /// Changes how and when the collection is shown.
+    /// Changes how and when the collection is shown
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="bannerUrl">Banner url</param>

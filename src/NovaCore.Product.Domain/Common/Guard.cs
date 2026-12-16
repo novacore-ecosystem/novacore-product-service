@@ -2,11 +2,11 @@ namespace NovaCore.Product.Domain.Common;
 
 internal static class Guard
 {
-    /// <summary>Longest web address.</summary>
+    /// <summary>Longest web address</summary>
     internal const int MaxUrlLength = 2000;
 
     /// <summary>
-    /// Trims a text that must have a value and fit a length.
+    /// Trims a text that must have a value and fit a length
     /// </summary>
     /// <param name="value">Text</param>
     /// <param name="maxLength">Longest allowed length</param>
@@ -28,7 +28,7 @@ internal static class Guard
     }
 
     /// <summary>
-    /// Trims an optional text that must fit a length.
+    /// Trims an optional text that must fit a length
     /// </summary>
     /// <param name="value">Text</param>
     /// <param name="maxLength">Longest allowed length</param>
@@ -47,7 +47,7 @@ internal static class Guard
     }
 
     /// <summary>
-    /// Trims an optional web address.
+    /// Trims an optional web address
     /// </summary>
     /// <param name="value">Address</param>
     /// <param name="name">Field name for the error</param>
@@ -67,11 +67,14 @@ internal static class Guard
     }
 
     /// <summary>
-    /// Whether the text is a web address.
+    /// Whether the text is a web address
     /// </summary>
     /// <param name="value">Text</param>
     /// <returns>True for http or https</returns>
     private static bool IsWebAddress(string value)
-        => Uri.TryCreate(value, UriKind.Absolute, out var uri)
+        => Uri.TryCreate(
+            value,
+            UriKind.Absolute,
+            out var uri)
             && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
 }
