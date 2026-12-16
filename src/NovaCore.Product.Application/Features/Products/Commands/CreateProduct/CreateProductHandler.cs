@@ -1,6 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
-using NovaCore.Product.Application.Common;
-
 using Microsoft.Extensions.Options;
 
 namespace NovaCore.Product.Application.Features.Products.Commands.CreateProduct;

@@ -2,7 +2,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 using NovaCore.BuildingBlock.Application;
-using NovaCore.Product.Application.Common;
 using NovaCore.Product.Application.Features.Products.Common;
 
 namespace NovaCore.Product.Application;

@@ -1,5 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
-
 namespace NovaCore.Product.Application.Features.Catalog.Commands.CreateSpecificationGroup;
 
 public sealed class CreateSpecificationGroupHandler(

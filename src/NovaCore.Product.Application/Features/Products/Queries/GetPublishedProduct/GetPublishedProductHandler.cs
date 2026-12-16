@@ -1,4 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
 using NovaCore.Product.Application.Features.Products.Common;
 using NovaCore.Product.Application.Features.Products.DTOs;
 

@@ -1,6 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
-using NovaCore.Product.Application.Common;
-
 namespace NovaCore.Product.Application.Features.Catalog.Commands.UpdateTag;
 
 public sealed class UpdateTagHandler(

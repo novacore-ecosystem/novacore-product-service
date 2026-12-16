@@ -1,4 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
 using NovaCore.Product.Application.Features.Catalog.DTOs;
 
 namespace NovaCore.Product.Application.Features.Catalog.Queries.ListSpecifications;

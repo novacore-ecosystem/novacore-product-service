@@ -1,6 +1,5 @@
 using NovaCore.BuildingBlock.Contract.Products.Events;
 using NovaCore.BuildingBlock.Messaging.Outbox.Publishing;
-using NovaCore.Product.Application.Abstractions.Persistence;
 
 namespace NovaCore.Product.Application.Common;
 

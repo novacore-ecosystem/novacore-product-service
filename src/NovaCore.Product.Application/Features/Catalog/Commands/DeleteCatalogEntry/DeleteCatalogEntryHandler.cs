@@ -1,4 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
 using NovaCore.Product.Application.Features.Catalog.Common;
 
 namespace NovaCore.Product.Application.Features.Catalog.Commands.DeleteCatalogEntry;
