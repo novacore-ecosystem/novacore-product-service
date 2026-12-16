@@ -9,5 +9,6 @@ public sealed class NoProductSearchIndex : IProductSearchIndex
         CancellationToken ct = default)
         => Task.CompletedTask;
 
-    public Task<int> RebuildAsync(CancellationToken ct = default) => Task.FromResult(0);
+    public Task<int> RebuildAsync(
+        CancellationToken ct = default) => Task.FromResult(0);
 }

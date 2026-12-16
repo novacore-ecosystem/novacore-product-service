@@ -10,7 +10,7 @@ using NovaCore.Product.Application.Abstractions.Stock;
 namespace NovaCore.Product.Infrastructure.Stock;
 
 /// <summary>
-/// Asks the inventory service; a product page still shows when it does not answer.
+/// Asks the inventory service; a product page still shows when it does not answer
 /// </summary>
 public sealed class InventoryStockReader(
     InventoryGrpcService.InventoryGrpcServiceClient client,
@@ -32,14 +32,17 @@ public sealed class InventoryStockReader(
 
         try
         {
-            var deadline = DateTime.UtcNow.AddSeconds(settings.Value.TimeoutSeconds);
+            var deadline = DateTime.UtcNow.AddSeconds(
+                settings.Value.TimeoutSeconds);
             var response = await client.GetProductsStockAsync(
                 request,
                 ToHeaders(),
                 deadline,
                 ct);
             foreach (var item in response.Items)
-                levels[Guid.Parse(item.VariantId)] = new StockLevel(item.TotalQuantity, !item.IsUntracked);
+                levels[Guid.Parse(item.VariantId)] = new StockLevel(
+                    item.TotalQuantity,
+                    !item.IsUntracked);
         }
         catch (RpcException exception)
         {
@@ -50,14 +53,16 @@ public sealed class InventoryStockReader(
     }
 
     /// <summary>
-    /// Names this service and the tenant asked about.
+    /// Names this service and the tenant asked about
     /// </summary>
     /// <returns>The call headers</returns>
     private Metadata ToHeaders()
     {
         var headers = new Metadata { { HeaderKeyConstant.ServiceKey, settings.Value.ServiceKey } };
         if (currentTenant.Id is not null)
-            headers.Add(HeaderKeyConstant.TenantId.ToLowerInvariant(), currentTenant.Id.Value.ToString());
+            headers.Add(
+                HeaderKeyConstant.TenantId.ToLowerInvariant(),
+                currentTenant.Id.Value.ToString());
 
         return headers;
     }

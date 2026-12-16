@@ -9,7 +9,7 @@ namespace NovaCore.Product.Infrastructure;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Registers events, stock lookup and search.
+    /// Registers events, stock lookup and search
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -18,7 +18,8 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.Configure<ProductSettings>(configuration.GetSection(ProductSettings.Section));
+        services.Configure<ProductSettings>(
+            configuration.GetSection(ProductSettings.Section));
         services
             .AddAppLogger()
             .AddMessaging(configuration)

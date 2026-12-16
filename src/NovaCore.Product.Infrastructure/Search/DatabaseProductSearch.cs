@@ -5,7 +5,8 @@ using NovaCore.Product.Domain.Products;
 
 namespace NovaCore.Product.Infrastructure.Search;
 
-public sealed class DatabaseProductSearch(IProductReadService productReadService) : IProductSearch
+public sealed class DatabaseProductSearch(
+    IProductReadService productReadService) : IProductSearch
 {
     public async Task<PaginatedResult<ProductItem>> SearchAsync(
         ProductFilter filter,

@@ -17,7 +17,7 @@ using NovaCore.Product.Domain.Products;
 namespace NovaCore.Product.Infrastructure.Search;
 
 /// <summary>
-/// Searches text in Elasticsearch, one index per tenant; lists without text come from the database.
+/// Searches text in Elasticsearch, one index per tenant; lists without text come from the database
 /// </summary>
 public sealed class ElasticProductSearch(
     ElasticsearchClient client,
@@ -51,7 +51,14 @@ public sealed class ElasticProductSearch(
                 .Size(pageSize)
                 .Query(query => query.Bool(boolean => boolean
                     .Must(must => must.MultiMatch(match => match
-                        .Fields(new[] { "name^4", "translated^3", "skus^3", "summary^2", "description" })
+                        .Fields(
+                            new[] {
+                                "name^4",
+                                "translated^3",
+                                "skus^3",
+                                "summary^2",
+                                "description",
+                            })
                         .Query(text)))
                     .Filter(filters))),
             ct);
@@ -117,7 +124,9 @@ public sealed class ElasticProductSearch(
             var documents = new List<(string Id, ProductSearchDocument Document)>();
             foreach (var product in products)
             {
-                var detailed = await productReadService.FindAsync(product.Id, ct);
+                var detailed = await productReadService.FindAsync(
+                    product.Id,
+                    ct);
                 if (detailed is null) continue;
 
                 var document = ProductSearchDocument.From(detailed);
@@ -134,7 +143,7 @@ public sealed class ElasticProductSearch(
     }
 
     /// <summary>
-    /// Creates the index of the current tenant once per process.
+    /// Creates the index of the current tenant once per process
     /// </summary>
     /// <returns>The index name</returns>
     private async Task<string> EnsureIndexAsync(CancellationToken ct)
@@ -153,7 +162,7 @@ public sealed class ElasticProductSearch(
     }
 
     /// <summary>
-    /// Turns the filter into exact conditions.
+    /// Turns the filter into exact conditions
     /// </summary>
     /// <param name="filter">Filter</param>
     /// <returns>A collection of conditions</returns>
@@ -162,16 +171,33 @@ public sealed class ElasticProductSearch(
         CancellationToken ct)
     {
         var conditions = new List<Action<QueryDescriptor<ProductSearchDocument>>>();
-        AddTerm(conditions, "kind", filter.Kind?.ToString());
-        AddTerm(conditions, "status", filter.Status?.ToString());
-        AddTerm(conditions, "brandId", filter.BrandId?.ToString());
-        AddTerm(conditions, "tagIds", filter.TagId?.ToString());
-        AddTerm(conditions, "collectionIds", filter.CollectionId?.ToString());
+        AddTerm(
+            conditions,
+            "kind",
+            filter.Kind?.ToString());
+        AddTerm(
+            conditions,
+            "status",
+            filter.Status?.ToString());
+        AddTerm(
+            conditions,
+            "brandId",
+            filter.BrandId?.ToString());
+        AddTerm(
+            conditions,
+            "tagIds",
+            filter.TagId?.ToString());
+        AddTerm(
+            conditions,
+            "collectionIds",
+            filter.CollectionId?.ToString());
 
         if (filter.IsFeatured is not null)
         {
             var isFeatured = filter.IsFeatured.Value;
-            conditions.Add(query => query.Term(term => term.Field("isFeatured").Value(isFeatured)));
+            conditions.Add(query => query.Term(term => term
+                .Field("isFeatured")
+                .Value(isFeatured)));
         }
 
         if (filter.CategoryId is not null)
@@ -181,20 +207,22 @@ public sealed class ElasticProductSearch(
                 .Select(x => FieldValue.String(x.ToString()))
                 .ToArray();
             var terms = new TermsQueryField(values);
-            conditions.Add(query => query.Terms(term => term.Field("categoryIds").Terms(terms)));
+            conditions.Add(query => query.Terms(term => term
+                .Field("categoryIds")
+                .Terms(terms)));
         }
 
         return [.. conditions];
     }
 
     /// <summary>
-    /// Name of the index of the current tenant.
+    /// Name of the index of the current tenant
     /// </summary>
     /// <returns>The name</returns>
     private string ToIndexName() => $"{settings.Value.IndexPrefix}-{currentTenant.Id?.ToString("N") ?? "host"}";
 
     /// <summary>
-    /// Adds an exact filter when there is a value.
+    /// Adds an exact filter when there is a value
     /// </summary>
     /// <param name="conditions">Conditions</param>
     /// <param name="field">Field</param>
@@ -205,11 +233,13 @@ public sealed class ElasticProductSearch(
         string? value)
     {
         if (value is not null)
-            conditions.Add(query => query.Term(term => term.Field(field).Value(value)));
+            conditions.Add(query => query.Term(term => term
+                .Field(field)
+                .Value(value)));
     }
 
     /// <summary>
-    /// Widens a category to everything below it.
+    /// Widens a category to everything below it
     /// </summary>
     /// <param name="categoryId">Category id</param>
     /// <param name="categories">Categories</param>
@@ -233,10 +263,11 @@ public sealed class ElasticProductSearch(
     }
 
     /// <summary>
-    /// Declares how the fields are searched.
+    /// Declares how the fields are searched
     /// </summary>
     /// <param name="properties">Properties</param>
-    private static void Map(PropertiesDescriptor<ProductSearchDocument> properties)
+    private static void Map(
+        PropertiesDescriptor<ProductSearchDocument> properties)
     {
         properties
             .Keyword(x => x.Id)
@@ -256,17 +287,20 @@ public sealed class ElasticProductSearch(
     }
 
     /// <summary>
-    /// Lets words match with or without their accents.
+    /// Lets words match with or without their accents
     /// </summary>
     /// <param name="index">Index settings</param>
-    private static void Configure(IndexSettingsDescriptor<ProductSearchDocument> index)
+    private static void Configure(
+        IndexSettingsDescriptor<ProductSearchDocument> index)
     {
         index.Analysis(analysis => analysis
             .TokenFilters(filters => filters
                 .AsciiFolding("fold", fold => fold.PreserveOriginal(true)))
             .Analyzers(analyzers => analyzers
-                .Custom(_analyzer, custom => custom
-                    .Tokenizer("standard")
-                    .Filter(["lowercase", "fold"]))));
+                .Custom(
+                    _analyzer,
+                    custom => custom
+                        .Tokenizer("standard")
+                        .Filter(["lowercase", "fold"]))));
     }
 }
