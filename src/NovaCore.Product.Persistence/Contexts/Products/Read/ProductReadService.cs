@@ -3,7 +3,8 @@ using NovaCore.Product.Persistence.Engine;
 
 namespace NovaCore.Product.Persistence.Contexts.Products.Read;
 
-public sealed class ProductReadService(ProductDbContext context) : IProductReadService, IPersistenceService
+public sealed class ProductReadService(
+    ProductDbContext context) : IProductReadService, IPersistenceService
 {
     public async Task<ProductItem?> FindAsync(
         Guid id,
@@ -53,7 +54,9 @@ public sealed class ProductReadService(ProductDbContext context) : IProductReadS
             query = query.Where(x => x.Collections.Any(c => c.CollectionId == filter.CollectionId));
         if (filter.CategoryId is not null)
         {
-            var categoryIds = await ListWithDescendantsAsync(filter.CategoryId.Value, ct);
+            var categoryIds = await ListWithDescendantsAsync(
+                filter.CategoryId.Value,
+                ct);
             query = query.Where(x => x.Categories.Any(c => categoryIds.Contains(c.CategoryId)));
         }
 
@@ -113,7 +116,8 @@ public sealed class ProductReadService(ProductDbContext context) : IProductReadS
         Guid? exceptProductId = null,
         CancellationToken ct = default)
     {
-        return await context.Set<ProductVariant>()
+        return await context
+            .Set<ProductVariant>()
             .Where(x => skus.Contains(x.Sku) && x.ProductId != exceptProductId)
             .Select(x => x.Sku)
             .ToListAsync(ct);
@@ -123,7 +127,8 @@ public sealed class ProductReadService(ProductDbContext context) : IProductReadS
         IReadOnlyCollection<Guid> variantIds,
         CancellationToken ct = default)
     {
-        return await context.Set<ProductVariant>()
+        return await context
+            .Set<ProductVariant>()
             .AsNoTracking()
             .Include(x => x.BundleItems)
             .Where(x => variantIds.Contains(x.Id) && context.Products.Any(p => p.Id == x.ProductId))
@@ -134,10 +139,12 @@ public sealed class ProductReadService(ProductDbContext context) : IProductReadS
         IReadOnlyCollection<Guid> variantIds,
         CancellationToken ct = default)
     {
-        var bundles = context.Set<ProductVariant>()
+        var bundles = context
+            .Set<ProductVariant>()
             .Where(v => context.Products.Any(p => p.Id == v.ProductId));
 
-        return await context.Set<ProductBundleItem>()
+        return await context
+            .Set<ProductBundleItem>()
             .AnyAsync(
                 x => variantIds.Contains(x.ComponentVariantId)
                     && !variantIds.Contains(x.VariantId)
@@ -146,7 +153,7 @@ public sealed class ProductReadService(ProductDbContext context) : IProductReadS
     }
 
     /// <summary>
-    /// Lists a category and everything under it.
+    /// Lists a category and everything under it
     /// </summary>
     /// <param name="categoryId">Category id</param>
     /// <returns>A collection of ids</returns>

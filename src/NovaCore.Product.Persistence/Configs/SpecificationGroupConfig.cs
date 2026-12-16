@@ -6,10 +6,12 @@ public sealed class SpecificationGroupConfig : IEntityTypeConfiguration<Specific
     {
         builder.ConfigureEntry("specification_groups");
 
-        builder.Property(x => x.Code)
+        builder
+            .Property(x => x.Code)
             .HasCodeColumn();
 
-        builder.HasIndex(x => x.Code)
+        builder
+            .HasIndex(x => x.Code)
             .IsUnique();
     }
 }

@@ -8,15 +8,18 @@ public sealed class ProductCategoryLinkConfig : IEntityTypeConfiguration<Product
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.HasOne<Category>()
+        builder
+            .HasOne<Category>()
             .WithMany()
             .HasForeignKey(x => x.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => new { x.ProductId, x.CategoryId })
+        builder
+            .HasIndex(x => new { x.ProductId, x.CategoryId })
             .IsUnique();
     }
 }

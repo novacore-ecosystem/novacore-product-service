@@ -6,13 +6,16 @@ public sealed class TagConfig : IEntityTypeConfiguration<Tag>
     {
         builder.ConfigureEntry("tags");
 
-        builder.Property(x => x.Slug)
+        builder
+            .Property(x => x.Slug)
             .HasSlugColumn();
 
-        builder.Property(x => x.Color)
+        builder
+            .Property(x => x.Color)
             .HasMaxLength(Tag.MaxColorLength);
 
-        builder.HasIndex(x => x.Slug)
+        builder
+            .HasIndex(x => x.Slug)
             .IsUnique();
     }
 }

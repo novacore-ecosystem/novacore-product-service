@@ -8,18 +8,22 @@ public sealed class ProductBundleItemConfig : IEntityTypeConfiguration<ProductBu
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Note)
+        builder
+            .Property(x => x.Note)
             .HasMaxLength(ProductVariant.MaxNoteLength);
 
-        builder.HasOne<ProductVariant>()
+        builder
+            .HasOne<ProductVariant>()
             .WithMany()
             .HasForeignKey(x => x.ComponentVariantId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => new { x.VariantId, x.ComponentVariantId })
+        builder
+            .HasIndex(x => new { x.VariantId, x.ComponentVariantId })
             .IsUnique();
 
         builder.ConfigureCommonFields();

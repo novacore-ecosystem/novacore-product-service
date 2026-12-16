@@ -8,20 +8,25 @@ public sealed class OptionValueDefinitionConfig : IEntityTypeConfiguration<Optio
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Code)
+        builder
+            .Property(x => x.Code)
             .HasCodeColumn();
 
-        builder.Property(x => x.Name)
+        builder
+            .Property(x => x.Name)
             .HasMaxLength(CatalogEntry.MaxNameLength)
             .IsRequired();
 
-        builder.Property(x => x.Translations)
+        builder
+            .Property(x => x.Translations)
             .HasJsonColumn();
 
-        builder.HasIndex(x => new { x.OptionDefinitionId, x.Code })
+        builder
+            .HasIndex(x => new { x.OptionDefinitionId, x.Code })
             .IsUnique();
 
         builder.ConfigureCommonFields();

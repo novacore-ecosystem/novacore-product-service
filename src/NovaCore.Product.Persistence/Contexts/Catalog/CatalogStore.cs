@@ -12,14 +12,17 @@ public sealed class CatalogStore(
         CancellationToken ct = default)
         where TEntry : CatalogEntry
     {
-        return await context.Set<TEntry>()
+        return await context
+            .Set<TEntry>()
             .FirstOrDefaultAsync(x => x.Id == id, ct);
     }
 
-    public async Task<IReadOnlyList<TEntry>> ListAsync<TEntry>(CancellationToken ct = default)
+    public async Task<IReadOnlyList<TEntry>> ListAsync<TEntry>(
+        CancellationToken ct = default)
         where TEntry : CatalogEntry
     {
-        return await context.Set<TEntry>()
+        return await context
+            .Set<TEntry>()
             .AsNoTracking()
             .OrderBy(x => x.SortOrder)
             .ThenBy(x => x.Name)
@@ -33,7 +36,8 @@ public sealed class CatalogStore(
     {
         if (ids.Count == 0) return [];
 
-        return await context.Set<TEntry>()
+        return await context
+            .Set<TEntry>()
             .AsNoTracking()
             .Where(x => ids.Contains(x.Id))
             .ToListAsync(ct);
@@ -47,15 +51,29 @@ public sealed class CatalogStore(
 
         return entry switch
         {
-            Category => await context.Set<ProductCategoryLink>().AnyAsync(x => x.CategoryId == id, ct)
+            Category => await context
+                .Set<ProductCategoryLink>()
+                .AnyAsync(x => x.CategoryId == id, ct)
                 || await context.Categories.AnyAsync(x => x.ParentId == id, ct),
             Brand => await context.Products.AnyAsync(x => x.BrandId == id, ct),
-            Tag => await context.Set<ProductTagLink>().AnyAsync(x => x.TagId == id, ct),
-            Collection => await context.Set<ProductCollectionLink>().AnyAsync(x => x.CollectionId == id, ct),
-            OptionDefinition => await context.Set<ProductOption>().AnyAsync(x => x.OptionDefinitionId == id, ct),
-            SpecificationGroup => await context.SpecificationDefinitions.AnyAsync(x => x.GroupId == id, ct),
-            SpecificationDefinition => await context.Set<ProductSpecification>().AnyAsync(x => x.DefinitionId == id, ct),
-            WarrantyPolicy => await context.Set<ProductVariant>().AnyAsync(x => x.WarrantyPolicyId == id, ct),
+            Tag => await context
+                .Set<ProductTagLink>()
+                .AnyAsync(x => x.TagId == id, ct),
+            Collection => await context
+                .Set<ProductCollectionLink>()
+                .AnyAsync(x => x.CollectionId == id, ct),
+            OptionDefinition => await context
+                .Set<ProductOption>()
+                .AnyAsync(x => x.OptionDefinitionId == id, ct),
+            SpecificationGroup => await context.SpecificationDefinitions.AnyAsync(
+                x => x.GroupId == id,
+                ct),
+            SpecificationDefinition => await context
+                .Set<ProductSpecification>()
+                .AnyAsync(x => x.DefinitionId == id, ct),
+            WarrantyPolicy => await context
+                .Set<ProductVariant>()
+                .AnyAsync(x => x.WarrantyPolicyId == id, ct),
             _ => throw new InvalidOperationException($"Unknown catalog entry {entry.GetType().Name}."),
         };
     }
@@ -64,7 +82,8 @@ public sealed class CatalogStore(
         Guid valueId,
         CancellationToken ct = default)
     {
-        return await context.Set<ProductOption>()
+        return await context
+            .Set<ProductOption>()
             .AnyAsync(x => x.ValueIds.Contains(valueId), ct);
     }
 

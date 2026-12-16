@@ -8,87 +8,107 @@ public sealed class ProductItemConfig : IEntityTypeConfiguration<ProductItem>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Name)
+        builder
+            .Property(x => x.Name)
             .HasMaxLength(ProductItem.MaxNameLength)
             .IsRequired();
 
-        builder.Property(x => x.Slug)
+        builder
+            .Property(x => x.Slug)
             .HasSlugColumn();
 
-        builder.Property(x => x.Kind)
+        builder
+            .Property(x => x.Kind)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsRequired();
 
-        builder.Property(x => x.Status)
+        builder
+            .Property(x => x.Status)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsRequired();
 
-        builder.Property(x => x.Summary)
+        builder
+            .Property(x => x.Summary)
             .HasMaxLength(ProductItem.MaxSummaryLength);
 
-        builder.Property(x => x.Description)
+        builder
+            .Property(x => x.Description)
             .HasMaxLength(ProductItem.MaxDescriptionLength);
 
-        builder.Property(x => x.SeoTitle)
+        builder
+            .Property(x => x.SeoTitle)
             .HasMaxLength(ProductItem.MaxSeoTitleLength);
 
-        builder.Property(x => x.SeoDescription)
+        builder
+            .Property(x => x.SeoDescription)
             .HasMaxLength(ProductItem.MaxSeoDescriptionLength);
 
-        builder.Property(x => x.Translations)
+        builder
+            .Property(x => x.Translations)
             .HasJsonColumn();
 
-        builder.HasOne<Brand>()
+        builder
+            .HasOne<Brand>()
             .WithMany()
             .HasForeignKey(x => x.BrandId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasMany(x => x.Variants)
+        builder
+            .HasMany(x => x.Variants)
             .WithOne()
             .HasForeignKey(x => x.ProductId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasMany(x => x.Options)
+        builder
+            .HasMany(x => x.Options)
             .WithOne()
             .HasForeignKey(x => x.ProductId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasMany(x => x.Specifications)
+        builder
+            .HasMany(x => x.Specifications)
             .WithOne()
             .HasForeignKey(x => x.ProductId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasMany(x => x.Media)
+        builder
+            .HasMany(x => x.Media)
             .WithOne()
             .HasForeignKey(x => x.ProductId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasMany(x => x.Categories)
+        builder
+            .HasMany(x => x.Categories)
             .WithOne()
             .HasForeignKey(x => x.ProductId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasMany(x => x.Tags)
+        builder
+            .HasMany(x => x.Tags)
             .WithOne()
             .HasForeignKey(x => x.ProductId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasMany(x => x.Collections)
+        builder
+            .HasMany(x => x.Collections)
             .WithOne()
             .HasForeignKey(x => x.ProductId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasMany(x => x.Relations)
+        builder
+            .HasMany(x => x.Relations)
             .WithOne()
             .HasForeignKey(x => x.ProductId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasIndex(x => x.Slug)
+        builder
+            .HasIndex(x => x.Slug)
             .IsUnique()
             .HasFilter("is_deleted = false");
         builder.HasIndex(x => new { x.Status, x.SortOrder });

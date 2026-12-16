@@ -6,19 +6,24 @@ public sealed class BrandConfig : IEntityTypeConfiguration<Brand>
     {
         builder.ConfigureEntry("brands");
 
-        builder.Property(x => x.Slug)
+        builder
+            .Property(x => x.Slug)
             .HasSlugColumn();
 
-        builder.Property(x => x.LogoUrl)
+        builder
+            .Property(x => x.LogoUrl)
             .HasMaxLength(2000);
 
-        builder.Property(x => x.Website)
+        builder
+            .Property(x => x.Website)
             .HasMaxLength(2000);
 
-        builder.Property(x => x.Country)
+        builder
+            .Property(x => x.Country)
             .HasMaxLength(Brand.MaxCountryLength);
 
-        builder.HasIndex(x => x.Slug)
+        builder
+            .HasIndex(x => x.Slug)
             .IsUnique();
     }
 }

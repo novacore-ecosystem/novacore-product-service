@@ -6,12 +6,14 @@ public sealed class WarrantyPolicyConfig : IEntityTypeConfiguration<WarrantyPoli
     {
         builder.ConfigureEntry("warranty_policies");
 
-        builder.Property(x => x.Type)
+        builder
+            .Property(x => x.Type)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsRequired();
 
-        builder.Property(x => x.DurationUnit)
+        builder
+            .Property(x => x.DurationUnit)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsRequired();

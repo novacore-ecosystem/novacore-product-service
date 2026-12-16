@@ -8,20 +8,24 @@ public sealed class ProductRelationConfig : IEntityTypeConfiguration<ProductRela
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Type)
+        builder
+            .Property(x => x.Type)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsRequired();
 
-        builder.HasOne<ProductItem>()
+        builder
+            .HasOne<ProductItem>()
             .WithMany()
             .HasForeignKey(x => x.TargetProductId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasIndex(x => new { x.ProductId, x.TargetProductId, x.Type })
+        builder
+            .HasIndex(x => new { x.ProductId, x.TargetProductId, x.Type })
             .IsUnique();
 
         builder.ConfigureCommonFields();
