@@ -1,4 +1,3 @@
-using NovaCore.Product.Domain.Products.Enums;
 using NovaCore.Product.Domain.Products.ValueObjects;
 
 namespace NovaCore.Product.Domain.Products;
