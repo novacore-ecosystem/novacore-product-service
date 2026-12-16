@@ -150,7 +150,8 @@ public sealed class ProductChangePublisher(
         IReadOnlyCollection<Guid> after,
         CancellationToken ct)
     {
-        foreach (var categoryId in after.Except(before))
+        var addedCategoryIds = after.Except(before);
+        foreach (var categoryId in addedCategoryIds)
         {
             var assigned = new ProductCategoryAssignedIntegrationEvent(
                 productId,
@@ -158,7 +159,8 @@ public sealed class ProductChangePublisher(
             await eventOutbox.EnqueueAsync(assigned, ct);
         }
 
-        foreach (var categoryId in before.Except(after))
+        var removedCategoryIds = before.Except(after);
+        foreach (var categoryId in removedCategoryIds)
         {
             var removed = new ProductCategoryRemovedIntegrationEvent(
                 productId,
@@ -181,7 +183,8 @@ public sealed class ProductChangePublisher(
         IReadOnlyCollection<Guid> after,
         CancellationToken ct)
     {
-        foreach (var tagId in after.Except(before))
+        var addedTagIds = after.Except(before);
+        foreach (var tagId in addedTagIds)
         {
             var assigned = new ProductTagAssignedIntegrationEvent(
                 productId,
@@ -189,7 +192,8 @@ public sealed class ProductChangePublisher(
             await eventOutbox.EnqueueAsync(assigned, ct);
         }
 
-        foreach (var tagId in before.Except(after))
+        var removedTagIds = before.Except(after);
+        foreach (var tagId in removedTagIds)
         {
             var removed = new ProductTagRemovedIntegrationEvent(
                 productId,
