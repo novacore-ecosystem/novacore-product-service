@@ -1,7 +1,5 @@
-using NovaCore.Product.Application.Common.Permissions;
 using NovaCore.Product.Application.Features.Products.Commands.CreateProduct;
 using NovaCore.Product.Domain.Products.ValueObjects;
-using NovaCore.Product.Domain.ValueObjects;
 
 namespace NovaCore.Product.API.Endpoints.Products.Admin;
 

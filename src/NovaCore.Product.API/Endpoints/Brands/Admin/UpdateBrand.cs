@@ -1,6 +1,4 @@
-using NovaCore.Product.Application.Common.Permissions;
 using NovaCore.Product.Application.Features.Catalog.Commands.UpdateBrand;
-using NovaCore.Product.Domain.ValueObjects;
 
 namespace NovaCore.Product.API.Endpoints.Brands.Admin;
 

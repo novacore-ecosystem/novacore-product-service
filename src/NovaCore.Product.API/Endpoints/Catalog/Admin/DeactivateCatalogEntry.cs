@@ -1,4 +1,3 @@
-using NovaCore.Product.Application.Common.Permissions;
 using NovaCore.Product.Application.Features.Catalog.Commands.SetCatalogActive;
 
 namespace NovaCore.Product.API.Endpoints.Catalog.Admin;

@@ -1,4 +1,3 @@
-using NovaCore.Product.Application.Common.Permissions;
 using NovaCore.Product.Application.Features.Products.DTOs;
 using NovaCore.Product.Application.Features.Products.Queries.GetProduct;
 

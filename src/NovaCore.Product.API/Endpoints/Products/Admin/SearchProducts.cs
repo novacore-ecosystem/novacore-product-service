@@ -1,5 +1,4 @@
 using NovaCore.Product.Application.Abstractions.Persistence;
-using NovaCore.Product.Application.Common.Permissions;
 using NovaCore.Product.Application.Features.Products.DTOs;
 using NovaCore.Product.Application.Features.Products.Queries.SearchProducts;
 using NovaCore.Product.Domain.Products.Enums;

@@ -1,4 +1,3 @@
-using NovaCore.Product.Application.Common.Permissions;
 using NovaCore.Product.Application.Features.Products.Commands.RebuildSearchIndex;
 
 namespace NovaCore.Product.API.Endpoints.Search.Admin;

@@ -1,4 +1,3 @@
-using NovaCore.Product.Application.Common.Permissions;
 using NovaCore.Product.Application.Features.Catalog.DTOs;
 using NovaCore.Product.Application.Features.Catalog.Queries.ListCollections;
 

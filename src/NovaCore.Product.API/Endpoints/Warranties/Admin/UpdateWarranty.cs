@@ -1,7 +1,5 @@
-using NovaCore.Product.Application.Common.Permissions;
 using NovaCore.Product.Application.Features.Catalog.Commands.UpdateWarranty;
 using NovaCore.Product.Domain.Definitions.Enums;
-using NovaCore.Product.Domain.ValueObjects;
 
 namespace NovaCore.Product.API.Endpoints.Warranties.Admin;
 

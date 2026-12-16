@@ -1,4 +1,3 @@
-using NovaCore.Product.Application.Common.Permissions;
 using NovaCore.Product.Application.Features.Catalog.Commands.AddOptionValue;
 using NovaCore.Product.Application.Features.Catalog.Commands.CreateOption;
 

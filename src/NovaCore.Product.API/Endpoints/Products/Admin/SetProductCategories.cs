@@ -1,4 +1,3 @@
-using NovaCore.Product.Application.Common.Permissions;
 using NovaCore.Product.Application.Features.Products.Commands.SetProductCategories;
 
 namespace NovaCore.Product.API.Endpoints.Products.Admin;
