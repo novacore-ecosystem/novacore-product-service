@@ -415,7 +415,8 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     public void SetCategories(IReadOnlyCollection<Guid> categoryIds)
     {
         Categories.Clear();
-        foreach (var categoryId in categoryIds.Distinct())
+        var distinctCategoryIds = categoryIds.Distinct();
+        foreach (var categoryId in distinctCategoryIds)
             Categories.Add(ProductCategoryLink.Create(Id, categoryId));
     }
 
@@ -426,7 +427,8 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     public void SetTags(IReadOnlyCollection<Guid> tagIds)
     {
         Tags.Clear();
-        foreach (var tagId in tagIds.Distinct())
+        var distinctTagIds = tagIds.Distinct();
+        foreach (var tagId in distinctTagIds)
             Tags.Add(ProductTagLink.Create(Id, tagId));
     }
 
@@ -437,7 +439,8 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     public void SetCollections(IReadOnlyCollection<Guid> collectionIds)
     {
         Collections.Clear();
-        foreach (var collectionId in collectionIds.Distinct())
+        var distinctCollectionIds = collectionIds.Distinct();
+        foreach (var collectionId in distinctCollectionIds)
             Collections.Add(ProductCollectionLink.Create(Id, collectionId));
     }
 

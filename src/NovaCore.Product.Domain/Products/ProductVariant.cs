@@ -116,7 +116,10 @@ public sealed class ProductVariant : BaseEntity<Guid>, IAuditable
     /// <param name="pricing">Pricing</param>
     internal void ChangePricing(Pricing pricing)
     {
-        if (pricing.Price < 0 || pricing.CompareAtPrice < 0 || pricing.Cost < 0)
+        var hasNegativeAmount = pricing.Price < 0
+            || pricing.CompareAtPrice < 0
+            || pricing.Cost < 0;
+        if (hasNegativeAmount)
             throw ExceptionFactory.InvalidRange("Prices cannot be negative.");
 
         var currency = (pricing.Currency ?? string.Empty)
