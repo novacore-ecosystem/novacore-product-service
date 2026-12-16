@@ -4,7 +4,7 @@ namespace NovaCore.Product.Application.Abstractions.Persistence;
 public interface IProductWriteService
 {
     /// <summary>
-    /// Saves a new product.
+    /// Saves a new product
     /// </summary>
     /// <param name="product">Product</param>
     Task AddAsync(
@@ -12,7 +12,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Changes the address and text.
+    /// Changes the address and text
     /// </summary>
     /// <param name="id">Product id</param>
     /// <param name="slug">Slug</param>
@@ -26,7 +26,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Asks for approval.
+    /// Asks for approval
     /// </summary>
     /// <param name="id">Product id</param>
     Task SubmitAsync(
@@ -34,7 +34,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Offers the product.
+    /// Offers the product
     /// </summary>
     /// <param name="id">Product id</param>
     Task PublishAsync(
@@ -42,7 +42,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Takes the product off the catalog.
+    /// Takes the product off the catalog
     /// </summary>
     /// <param name="id">Product id</param>
     Task HideAsync(
@@ -50,7 +50,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stops offering the product.
+    /// Stops offering the product
     /// </summary>
     /// <param name="id">Product id</param>
     Task ArchiveAsync(
@@ -58,7 +58,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Brings an archived product back.
+    /// Brings an archived product back
     /// </summary>
     /// <param name="id">Product id</param>
     Task RestoreAsync(
@@ -66,7 +66,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Removes the product from every list.
+    /// Removes the product from every list
     /// </summary>
     /// <param name="id">Product id</param>
     Task DeleteAsync(
@@ -74,7 +74,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Adds a variant.
+    /// Adds a variant
     /// </summary>
     /// <param name="id">Product id</param>
     /// <param name="data">Data</param>
@@ -85,7 +85,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Changes a variant.
+    /// Changes a variant
     /// </summary>
     /// <param name="id">Product id</param>
     /// <param name="variantId">Variant id</param>
@@ -97,7 +97,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Removes a variant.
+    /// Removes a variant
     /// </summary>
     /// <param name="id">Product id</param>
     /// <param name="variantId">Variant id</param>
@@ -107,7 +107,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Chooses the variant shown first.
+    /// Chooses the variant shown first
     /// </summary>
     /// <param name="id">Product id</param>
     /// <param name="variantId">Variant id</param>
@@ -117,7 +117,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Puts the variants in a new order.
+    /// Puts the variants in a new order
     /// </summary>
     /// <param name="id">Product id</param>
     /// <param name="variantIds">Every variant id, in order</param>
@@ -127,7 +127,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces what a bundle variant consists of.
+    /// Replaces what a bundle variant consists of
     /// </summary>
     /// <param name="id">Product id</param>
     /// <param name="variantId">Variant id</param>
@@ -139,7 +139,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the choices.
+    /// Replaces the choices
     /// </summary>
     /// <param name="id">Product id</param>
     /// <param name="options">Options</param>
@@ -149,7 +149,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the described properties.
+    /// Replaces the described properties
     /// </summary>
     /// <param name="id">Product id</param>
     /// <param name="specifications">Specifications</param>
@@ -159,7 +159,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the gallery.
+    /// Replaces the gallery
     /// </summary>
     /// <param name="id">Product id</param>
     /// <param name="media">Media</param>
@@ -169,7 +169,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the categories.
+    /// Replaces the categories
     /// </summary>
     /// <param name="id">Product id</param>
     /// <param name="categoryIds">Category ids</param>
@@ -179,7 +179,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the tags.
+    /// Replaces the tags
     /// </summary>
     /// <param name="id">Product id</param>
     /// <param name="tagIds">Tag ids</param>
@@ -189,7 +189,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the collections.
+    /// Replaces the collections
     /// </summary>
     /// <param name="id">Product id</param>
     /// <param name="collectionIds">Collection ids</param>
@@ -199,7 +199,7 @@ public interface IProductWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the links to other products.
+    /// Replaces the links to other products
     /// </summary>
     /// <param name="id">Product id</param>
     /// <param name="relations">Relations</param>

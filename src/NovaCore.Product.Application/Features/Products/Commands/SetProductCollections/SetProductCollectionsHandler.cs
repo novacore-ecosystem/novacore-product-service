@@ -12,7 +12,9 @@ public sealed class SetProductCollectionsHandler(
         SetProductCollectionsCommand request,
         CancellationToken ct = default)
     {
-        await references.EnsureEntriesAsync<Collection>(request.CollectionIds, ct);
+        await references.EnsureEntriesAsync<Collection>(
+            request.CollectionIds,
+            ct);
 
         await productWriteService.SetCollectionsAsync(
             request.ProductId,

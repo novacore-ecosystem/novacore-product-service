@@ -9,7 +9,9 @@ public sealed class UpdateOptionValueHandler(
         UpdateOptionValueCommand request,
         CancellationToken ct = default)
     {
-        var option = await catalogStore.FindAsync<OptionDefinition>(request.OptionId, ct)
+        var option = await catalogStore.FindAsync<OptionDefinition>(
+            request.OptionId,
+            ct)
             ?? throw new NotFoundException(nameof(OptionDefinition), request.OptionId);
 
         option.ChangeValue(

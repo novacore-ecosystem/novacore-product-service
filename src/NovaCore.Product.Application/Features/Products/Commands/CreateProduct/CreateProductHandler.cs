@@ -17,7 +17,9 @@ public sealed class CreateProductHandler(
         CancellationToken ct = default)
     {
         var slug = SlugText.Choose(request.Slug, request.Product.Name);
-        var isSlugTaken = await productReadService.IsSlugTakenAsync(slug, ct: ct);
+        var isSlugTaken = await productReadService.IsSlugTakenAsync(
+            slug,
+            ct: ct);
         if (isSlugTaken)
         {
             if (!string.IsNullOrWhiteSpace(request.Slug))
@@ -33,7 +35,9 @@ public sealed class CreateProductHandler(
             productId: null,
             ct);
         if (variant.WarrantyPolicyId is not null)
-            await references.EnsureEntriesAsync<WarrantyPolicy>([variant.WarrantyPolicyId.Value], ct);
+            await references.EnsureEntriesAsync<WarrantyPolicy>(
+                [variant.WarrantyPolicyId.Value],
+                ct);
 
         var product = ProductItem.Create(
             slug,
@@ -46,13 +50,15 @@ public sealed class CreateProductHandler(
     }
 
     /// <summary>
-    /// Builds the single variant of a product sold one way only.
+    /// Builds the single variant of a product sold one way only
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>The variant</returns>
     private VariantData ToOnlyVariant(CreateProductCommand request)
     {
-        var pricing = new Pricing(request.Price, request.Currency ?? settings.Value.DefaultCurrency);
+        var pricing = new Pricing(
+            request.Price,
+            request.Currency ?? settings.Value.DefaultCurrency);
         var tracksStock = request.TracksStock ?? request.Product.Kind == ProductKind.Physical;
 
         return new VariantData(

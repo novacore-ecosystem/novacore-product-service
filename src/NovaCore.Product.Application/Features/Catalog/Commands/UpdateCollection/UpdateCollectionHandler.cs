@@ -10,7 +10,9 @@ public sealed class UpdateCollectionHandler(
         UpdateCollectionCommand request,
         CancellationToken ct = default)
     {
-        var collection = await catalogStore.FindAsync<Collection>(request.Id, ct)
+        var collection = await catalogStore.FindAsync<Collection>(
+            request.Id,
+            ct)
             ?? throw new NotFoundException(nameof(Collection), request.Id);
 
         var slug = SlugText.Choose(request.Slug, request.Name);

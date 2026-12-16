@@ -5,14 +5,14 @@ using NovaCore.Product.Application.Abstractions.Persistence;
 namespace NovaCore.Product.Application.Common;
 
 /// <summary>
-/// Tells other services what changed, reading the saved product.
+/// Tells other services what changed, reading the saved product
 /// </summary>
 public sealed class ProductChangePublisher(
     IProductReadService productReadService,
     IEventOutbox eventOutbox)
 {
     /// <summary>
-    /// Announces a new product and its variants.
+    /// Announces a new product and its variants
     /// </summary>
     /// <param name="productId">Product id</param>
     public async Task CreatedAsync(
@@ -40,7 +40,7 @@ public sealed class ProductChangePublisher(
     }
 
     /// <summary>
-    /// Announces a change of the product itself.
+    /// Announces a change of the product itself
     /// </summary>
     /// <param name="productId">Product id</param>
     public async Task UpdatedAsync(
@@ -53,7 +53,7 @@ public sealed class ProductChangePublisher(
     }
 
     /// <summary>
-    /// Announces a change that variants show too.
+    /// Announces a change that variants show too
     /// </summary>
     /// <param name="productId">Product id</param>
     public async Task UpdatedWithVariantsAsync(
@@ -71,7 +71,7 @@ public sealed class ProductChangePublisher(
     }
 
     /// <summary>
-    /// Announces a new variant.
+    /// Announces a new variant
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <param name="variantId">Variant id</param>
@@ -90,7 +90,7 @@ public sealed class ProductChangePublisher(
     }
 
     /// <summary>
-    /// Announces a changed variant.
+    /// Announces a changed variant
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <param name="variantId">Variant id</param>
@@ -109,7 +109,7 @@ public sealed class ProductChangePublisher(
     }
 
     /// <summary>
-    /// Announces a removed variant.
+    /// Announces a removed variant
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <param name="variantId">Variant id</param>
@@ -118,14 +118,16 @@ public sealed class ProductChangePublisher(
         Guid variantId,
         CancellationToken ct)
     {
-        var integrationEvent = new VariantDeletedIntegrationEvent(productId, variantId);
+        var integrationEvent = new VariantDeletedIntegrationEvent(
+            productId,
+            variantId);
         await eventOutbox.EnqueueAsync(integrationEvent, ct);
 
         await UpdatedAsync(productId, ct);
     }
 
     /// <summary>
-    /// Announces a removed product.
+    /// Announces a removed product
     /// </summary>
     /// <param name="productId">Product id</param>
     public async Task DeletedAsync(
@@ -137,7 +139,7 @@ public sealed class ProductChangePublisher(
     }
 
     /// <summary>
-    /// Announces the categories a product joined and left.
+    /// Announces the categories a product joined and left
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <param name="before">Category ids before</param>
@@ -150,13 +152,17 @@ public sealed class ProductChangePublisher(
     {
         foreach (var categoryId in after.Except(before))
         {
-            var assigned = new ProductCategoryAssignedIntegrationEvent(productId, categoryId);
+            var assigned = new ProductCategoryAssignedIntegrationEvent(
+                productId,
+                categoryId);
             await eventOutbox.EnqueueAsync(assigned, ct);
         }
 
         foreach (var categoryId in before.Except(after))
         {
-            var removed = new ProductCategoryRemovedIntegrationEvent(productId, categoryId);
+            var removed = new ProductCategoryRemovedIntegrationEvent(
+                productId,
+                categoryId);
             await eventOutbox.EnqueueAsync(removed, ct);
         }
 
@@ -164,7 +170,7 @@ public sealed class ProductChangePublisher(
     }
 
     /// <summary>
-    /// Announces the tags a product gained and lost.
+    /// Announces the tags a product gained and lost
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <param name="before">Tag ids before</param>
@@ -177,13 +183,17 @@ public sealed class ProductChangePublisher(
     {
         foreach (var tagId in after.Except(before))
         {
-            var assigned = new ProductTagAssignedIntegrationEvent(productId, tagId);
+            var assigned = new ProductTagAssignedIntegrationEvent(
+                productId,
+                tagId);
             await eventOutbox.EnqueueAsync(assigned, ct);
         }
 
         foreach (var tagId in before.Except(after))
         {
-            var removed = new ProductTagRemovedIntegrationEvent(productId, tagId);
+            var removed = new ProductTagRemovedIntegrationEvent(
+                productId,
+                tagId);
             await eventOutbox.EnqueueAsync(removed, ct);
         }
 
@@ -191,7 +201,7 @@ public sealed class ProductChangePublisher(
     }
 
     /// <summary>
-    /// Reads the product as it is stored now.
+    /// Reads the product as it is stored now
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <returns>The product</returns>
@@ -206,7 +216,7 @@ public sealed class ProductChangePublisher(
     }
 
     /// <summary>
-    /// Stores the event of a changed product.
+    /// Stores the event of a changed product
     /// </summary>
     /// <param name="product">Product</param>
     private async Task EnqueueUpdatedAsync(
@@ -221,7 +231,7 @@ public sealed class ProductChangePublisher(
     }
 
     /// <summary>
-    /// Stores the event of a new variant.
+    /// Stores the event of a new variant
     /// </summary>
     /// <param name="product">Product</param>
     /// <param name="variant">Variant</param>
@@ -247,7 +257,7 @@ public sealed class ProductChangePublisher(
     }
 
     /// <summary>
-    /// Stores the event of a changed variant.
+    /// Stores the event of a changed variant
     /// </summary>
     /// <param name="product">Product</param>
     /// <param name="variant">Variant</param>
@@ -273,26 +283,32 @@ public sealed class ProductChangePublisher(
     }
 
     /// <summary>
-    /// Says whether the variant is on sale, as events word it.
+    /// Says whether the variant is on sale, as events word it
     /// </summary>
     /// <param name="variant">Variant</param>
     /// <returns>Active or Inactive</returns>
-    private static string ToStatus(ProductVariant variant) => variant.IsActive ? "Active" : "Inactive";
+    private static string ToStatus(
+        ProductVariant variant) => variant.IsActive
+            ? "Active"
+            : "Inactive";
 
     /// <summary>
-    /// Whether stock is counted for the variant itself.
+    /// Whether stock is counted for the variant itself
     /// </summary>
     /// <param name="variant">Variant</param>
     /// <returns>True when counted</returns>
-    private static bool CountsStock(ProductVariant variant) => variant.TracksStock && !variant.IsBundle;
+    private static bool CountsStock(
+        ProductVariant variant) => variant.TracksStock && !variant.IsBundle;
 
     /// <summary>
-    /// Lists what a bundle is made of.
+    /// Lists what a bundle is made of
     /// </summary>
     /// <param name="variant">Variant</param>
     /// <returns>A collection of parts</returns>
     private static VariantComponent[] ToComponents(ProductVariant variant)
         => [.. variant.BundleItems
             .OrderBy(x => x.SortOrder)
-            .Select(x => new VariantComponent(x.ComponentVariantId, x.Quantity))];
+            .Select(x => new VariantComponent(
+                x.ComponentVariantId,
+                x.Quantity))];
 }

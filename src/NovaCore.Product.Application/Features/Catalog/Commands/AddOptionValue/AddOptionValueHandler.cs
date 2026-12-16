@@ -9,7 +9,9 @@ public sealed class AddOptionValueHandler(
         AddOptionValueCommand request,
         CancellationToken ct = default)
     {
-        var option = await catalogStore.FindAsync<OptionDefinition>(request.OptionId, ct)
+        var option = await catalogStore.FindAsync<OptionDefinition>(
+            request.OptionId,
+            ct)
             ?? throw new NotFoundException(nameof(OptionDefinition), request.OptionId);
 
         var code = Domain.ValueObjects.Code.Create(request.Value.Code);

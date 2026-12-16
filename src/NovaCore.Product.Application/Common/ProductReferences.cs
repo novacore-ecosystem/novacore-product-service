@@ -3,14 +3,14 @@ using NovaCore.Product.Application.Abstractions.Persistence;
 namespace NovaCore.Product.Application.Common;
 
 /// <summary>
-/// Checks that what a product points to exists and fits.
+/// Checks that what a product points to exists and fits
 /// </summary>
 public sealed class ProductReferences(
     ICatalogStore catalogStore,
     IProductReadService productReadService)
 {
     /// <summary>
-    /// Stops unknown brands.
+    /// Stops unknown brands
     /// </summary>
     /// <param name="brandId">Brand id</param>
     public async Task EnsureBrandAsync(
@@ -23,7 +23,7 @@ public sealed class ProductReferences(
     }
 
     /// <summary>
-    /// Stops unknown catalog entries.
+    /// Stops unknown catalog entries
     /// </summary>
     /// <param name="ids">Entry ids</param>
     public async Task EnsureEntriesAsync<TEntry>(
@@ -43,7 +43,7 @@ public sealed class ProductReferences(
     }
 
     /// <summary>
-    /// Stops unknown choices and values of another choice.
+    /// Stops unknown choices and values of another choice
     /// </summary>
     /// <param name="options">Options</param>
     public async Task EnsureOptionsAsync(
@@ -53,7 +53,9 @@ public sealed class ProductReferences(
         var ids = options
             .Select(x => x.OptionDefinitionId)
             .ToList();
-        var definitions = await catalogStore.ListByIdsAsync<OptionDefinition>(ids, ct);
+        var definitions = await catalogStore.ListByIdsAsync<OptionDefinition>(
+            ids,
+            ct);
         var byId = definitions.ToDictionary(x => x.Id);
 
         foreach (var option in options)
@@ -66,7 +68,7 @@ public sealed class ProductReferences(
     }
 
     /// <summary>
-    /// Stops unknown properties and values of the wrong type.
+    /// Stops unknown properties and values of the wrong type
     /// </summary>
     /// <param name="specifications">Specifications</param>
     public async Task EnsureSpecificationsAsync(
@@ -76,7 +78,9 @@ public sealed class ProductReferences(
         var ids = specifications
             .Select(x => x.DefinitionId)
             .ToList();
-        var definitions = await catalogStore.ListByIdsAsync<SpecificationDefinition>(ids, ct);
+        var definitions = await catalogStore.ListByIdsAsync<SpecificationDefinition>(
+            ids,
+            ct);
         var byId = definitions.ToDictionary(x => x.Id);
 
         foreach (var specification in specifications)
@@ -89,7 +93,7 @@ public sealed class ProductReferences(
     }
 
     /// <summary>
-    /// Stops a SKU that another product uses.
+    /// Stops a SKU that another product uses
     /// </summary>
     /// <param name="sku">SKU</param>
     /// <param name="productId">Product the SKU is written on</param>
@@ -109,20 +113,22 @@ public sealed class ProductReferences(
     }
 
     /// <summary>
-    /// Stops removing what a bundle of another product is made of.
+    /// Stops removing what a bundle of another product is made of
     /// </summary>
     /// <param name="variantIds">Variant ids</param>
     public async Task EnsureNotInBundleAsync(
         IReadOnlyCollection<Guid> variantIds,
         CancellationToken ct)
     {
-        var isInBundle = await productReadService.IsInBundleAsync(variantIds, ct);
+        var isInBundle = await productReadService.IsInBundleAsync(
+            variantIds,
+            ct);
         if (isInBundle)
             throw new ConflictException("A bundle is made of it; change the bundle first.");
     }
 
     /// <summary>
-    /// Whether the product offers every chosen value.
+    /// Whether the product offers every chosen value
     /// </summary>
     /// <param name="definition">Definition</param>
     /// <param name="valueIds">Value ids</param>

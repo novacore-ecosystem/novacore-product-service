@@ -19,7 +19,9 @@ public sealed class SetBundleItemsHandler(
         var componentIds = request.Items
             .Select(x => x.VariantId)
             .ToList();
-        var components = await productReadService.ListVariantsAsync(componentIds, ct);
+        var components = await productReadService.ListVariantsAsync(
+            componentIds,
+            ct);
         if (components.Any(x => x.IsBundle))
             throw new BadRequestException("A bundle cannot contain another bundle.");
 
@@ -39,7 +41,7 @@ public sealed class SetBundleItemsHandler(
     }
 
     /// <summary>
-    /// Completes a line with the product of its variant.
+    /// Completes a line with the product of its variant
     /// </summary>
     /// <param name="line">Line</param>
     /// <param name="components">Variants by id</param>

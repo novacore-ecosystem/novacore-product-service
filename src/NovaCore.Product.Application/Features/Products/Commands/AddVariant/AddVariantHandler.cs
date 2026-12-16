@@ -17,7 +17,9 @@ public sealed class AddVariantHandler(
             request.ProductId,
             ct);
         if (request.Variant.WarrantyPolicyId is not null)
-            await references.EnsureEntriesAsync<WarrantyPolicy>([request.Variant.WarrantyPolicyId.Value], ct);
+            await references.EnsureEntriesAsync<WarrantyPolicy>(
+                [request.Variant.WarrantyPolicyId.Value],
+                ct);
 
         var variantId = await productWriteService.AddVariantAsync(
             request.ProductId,

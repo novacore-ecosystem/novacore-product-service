@@ -17,7 +17,9 @@ public sealed class UpdateVariantHandler(
             request.ProductId,
             ct);
         if (request.Variant.WarrantyPolicyId is not null)
-            await references.EnsureEntriesAsync<WarrantyPolicy>([request.Variant.WarrantyPolicyId.Value], ct);
+            await references.EnsureEntriesAsync<WarrantyPolicy>(
+                [request.Variant.WarrantyPolicyId.Value],
+                ct);
 
         await productWriteService.UpdateVariantAsync(
             request.ProductId,

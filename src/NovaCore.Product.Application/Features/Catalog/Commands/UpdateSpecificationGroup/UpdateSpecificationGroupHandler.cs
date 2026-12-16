@@ -9,7 +9,9 @@ public sealed class UpdateSpecificationGroupHandler(
         UpdateSpecificationGroupCommand request,
         CancellationToken ct = default)
     {
-        var group = await catalogStore.FindAsync<SpecificationGroup>(request.Id, ct)
+        var group = await catalogStore.FindAsync<SpecificationGroup>(
+            request.Id,
+            ct)
             ?? throw new NotFoundException(nameof(SpecificationGroup), request.Id);
 
         group.Describe(

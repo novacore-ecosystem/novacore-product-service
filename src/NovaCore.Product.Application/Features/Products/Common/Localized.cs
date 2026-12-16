@@ -3,7 +3,7 @@ namespace NovaCore.Product.Application.Features.Products.Common;
 internal static class Localized
 {
     /// <summary>
-    /// Takes the translated text when there is one.
+    /// Takes the translated text when there is one
     /// </summary>
     /// <param name="translations">Translations</param>
     /// <param name="language">Language code</param>
@@ -21,6 +21,8 @@ internal static class Localized
 
         var text = select(translation);
 
-        return string.IsNullOrWhiteSpace(text) ? original : text;
+        return string.IsNullOrWhiteSpace(text)
+            ? original
+            : text;
     }
 }

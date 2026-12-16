@@ -8,7 +8,7 @@ internal static class SlugText
     private const int _suffixLength = 6;
 
     /// <summary>
-    /// Takes the given slug, or makes one out of the name.
+    /// Takes the given slug, or makes one out of the name
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="name">Name</param>
@@ -17,13 +17,15 @@ internal static class SlugText
         string? slug,
         string? name)
     {
-        var text = string.IsNullOrWhiteSpace(slug) ? FromName(name) : slug;
+        var text = string.IsNullOrWhiteSpace(slug)
+            ? FromName(name)
+            : slug;
 
         return Slug.Create(text);
     }
 
     /// <summary>
-    /// Makes a slug different from the one already taken.
+    /// Makes a slug different from the one already taken
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <returns>The slug</returns>
@@ -39,7 +41,7 @@ internal static class SlugText
     }
 
     /// <summary>
-    /// Writes a name with plain letters, digits and hyphens.
+    /// Writes a name with plain letters, digits and hyphens
     /// </summary>
     /// <param name="name">Name</param>
     /// <returns>The text</returns>

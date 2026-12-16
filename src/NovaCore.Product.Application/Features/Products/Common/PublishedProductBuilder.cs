@@ -5,7 +5,7 @@ using NovaCore.Product.Application.Features.Products.DTOs;
 namespace NovaCore.Product.Application.Features.Products.Common;
 
 /// <summary>
-/// Puts together what a customer sees of a product.
+/// Puts together what a customer sees of a product
 /// </summary>
 public sealed class PublishedProductBuilder(
     ICatalogStore catalogStore,
@@ -13,7 +13,7 @@ public sealed class PublishedProductBuilder(
     IStockReader stockReader)
 {
     /// <summary>
-    /// Builds the view in one language.
+    /// Builds the view in one language
     /// </summary>
     /// <param name="product">Product</param>
     /// <param name="language">Language code</param>
@@ -101,7 +101,7 @@ public sealed class PublishedProductBuilder(
     }
 
     /// <summary>
-    /// Reads the brand when it is still shown.
+    /// Reads the brand when it is still shown
     /// </summary>
     /// <param name="product">Product</param>
     /// <param name="language">Language code</param>
@@ -113,7 +113,9 @@ public sealed class PublishedProductBuilder(
     {
         if (product.BrandId is null) return null;
 
-        var brand = await catalogStore.FindAsync<Brand>(product.BrandId.Value, ct);
+        var brand = await catalogStore.FindAsync<Brand>(
+            product.BrandId.Value,
+            ct);
         if (brand is not { IsActive: true }) return null;
 
         return new PublishedBrandDto(
@@ -124,7 +126,7 @@ public sealed class PublishedProductBuilder(
     }
 
     /// <summary>
-    /// Reads the variants on sale with stock, warranty and contents.
+    /// Reads the variants on sale with stock, warranty and contents
     /// </summary>
     /// <param name="product">Product</param>
     /// <param name="language">Language code</param>
@@ -149,8 +151,12 @@ public sealed class PublishedProductBuilder(
             .Select(x => x.WarrantyPolicyId!.Value)
             .Distinct()
             .ToList();
-        var policies = await catalogStore.ListByIdsAsync<WarrantyPolicy>(warrantyIds, ct);
-        var warranties = policies.ToDictionary(x => x.Id, x => ToWarranty(x, language));
+        var policies = await catalogStore.ListByIdsAsync<WarrantyPolicy>(
+            warrantyIds,
+            ct);
+        var warranties = policies.ToDictionary(
+            x => x.Id,
+            x => ToWarranty(x, language));
 
         var contents = await ReadContentsAsync(
             active,
@@ -172,7 +178,9 @@ public sealed class PublishedProductBuilder(
                 x.IsDefault,
                 x.OptionValueIds,
                 StockDto.From(x, levels),
-                x.WarrantyPolicyId is null ? null : warranties.GetValueOrDefault(x.WarrantyPolicyId.Value),
+                x.WarrantyPolicyId is null
+                    ? null
+                    : warranties.GetValueOrDefault(x.WarrantyPolicyId.Value),
                 ToBundleItems(x, contents)))
             .ToList();
 
@@ -180,7 +188,7 @@ public sealed class PublishedProductBuilder(
     }
 
     /// <summary>
-    /// Names what the bundles are made of.
+    /// Names what the bundles are made of
     /// </summary>
     /// <param name="variants">Variants</param>
     /// <param name="language">Language code</param>
@@ -203,7 +211,9 @@ public sealed class PublishedProductBuilder(
             .Select(x => x.ComponentProductId)
             .Distinct()
             .ToList();
-        var components = await productReadService.ListVariantsAsync(variantIds, ct);
+        var components = await productReadService.ListVariantsAsync(
+            variantIds,
+            ct);
         var products = await productReadService.ListByIdsAsync(productIds, ct);
         var names = products.ToDictionary(
             x => x.Id,
@@ -222,7 +232,7 @@ public sealed class PublishedProductBuilder(
     }
 
     /// <summary>
-    /// Reads the choices and the values the product offers.
+    /// Reads the choices and the values the product offers
     /// </summary>
     /// <param name="product">Product</param>
     /// <param name="language">Language code</param>
@@ -235,7 +245,9 @@ public sealed class PublishedProductBuilder(
         var ids = product.Options
             .Select(x => x.OptionDefinitionId)
             .ToList();
-        var definitions = await catalogStore.ListByIdsAsync<OptionDefinition>(ids, ct);
+        var definitions = await catalogStore.ListByIdsAsync<OptionDefinition>(
+            ids,
+            ct);
         var byId = definitions.ToDictionary(x => x.Id);
 
         var choices = product.Options
@@ -251,7 +263,7 @@ public sealed class PublishedProductBuilder(
     }
 
     /// <summary>
-    /// Reads the described properties with their names and groups.
+    /// Reads the described properties with their names and groups
     /// </summary>
     /// <param name="product">Product</param>
     /// <param name="language">Language code</param>
@@ -264,21 +276,26 @@ public sealed class PublishedProductBuilder(
         var ids = product.Specifications
             .Select(x => x.DefinitionId)
             .ToList();
-        var definitions = await catalogStore.ListByIdsAsync<SpecificationDefinition>(ids, ct);
+        var definitions = await catalogStore.ListByIdsAsync<SpecificationDefinition>(
+            ids,
+            ct);
         var byId = definitions.ToDictionary(x => x.Id);
 
         var groupIds = definitions
             .Select(x => x.GroupId)
             .Distinct()
             .ToList();
-        var groups = await catalogStore.ListByIdsAsync<SpecificationGroup>(groupIds, ct);
+        var groups = await catalogStore.ListByIdsAsync<SpecificationGroup>(
+            groupIds,
+            ct);
         var groupNames = groups.ToDictionary(x => x.Id, x => Name(x, language));
 
         var specifications = product.Specifications
             .OrderBy(x => x.SortOrder)
             .Where(x => byId.ContainsKey(x.DefinitionId))
             .Select(x => new PublishedSpecificationDto(
-                groupNames.GetValueOrDefault(byId[x.DefinitionId].GroupId) ?? string.Empty,
+                groupNames.GetValueOrDefault(
+                    byId[x.DefinitionId].GroupId) ?? string.Empty,
                 Name(byId[x.DefinitionId], language),
                 x.Value,
                 byId[x.DefinitionId].Unit))
@@ -288,7 +305,7 @@ public sealed class PublishedProductBuilder(
     }
 
     /// <summary>
-    /// Reads the linked products that are on sale.
+    /// Reads the linked products that are on sale
     /// </summary>
     /// <param name="product">Product</param>
     /// <param name="language">Language code</param>
@@ -315,7 +332,7 @@ public sealed class PublishedProductBuilder(
     }
 
     /// <summary>
-    /// Picks the name in the language asked for.
+    /// Picks the name in the language asked for
     /// </summary>
     /// <param name="entry">Entry</param>
     /// <param name="language">Language</param>
@@ -330,7 +347,7 @@ public sealed class PublishedProductBuilder(
             x => x.Name);
 
     /// <summary>
-    /// Shapes a warranty for shoppers.
+    /// Shapes a warranty for shoppers
     /// </summary>
     /// <param name="policy">Policy</param>
     /// <param name="language">Language</param>
@@ -350,7 +367,7 @@ public sealed class PublishedProductBuilder(
             policy.DurationUnit);
 
     /// <summary>
-    /// Shapes a chosen value for shoppers.
+    /// Shapes a chosen value for shoppers
     /// </summary>
     /// <param name="definition">Definition</param>
     /// <param name="offered">Offered</param>
@@ -375,7 +392,7 @@ public sealed class PublishedProductBuilder(
                         t => t.Name)))]);
 
     /// <summary>
-    /// Names a part of a bundle.
+    /// Names a part of a bundle
     /// </summary>
     /// <param name="productName">Product name</param>
     /// <param name="variant">Variant</param>
@@ -398,7 +415,7 @@ public sealed class PublishedProductBuilder(
     }
 
     /// <summary>
-    /// Shapes the parts of a bundle for shoppers.
+    /// Shapes the parts of a bundle for shoppers
     /// </summary>
     /// <param name="variant">Variant</param>
     /// <param name="names">Names</param>

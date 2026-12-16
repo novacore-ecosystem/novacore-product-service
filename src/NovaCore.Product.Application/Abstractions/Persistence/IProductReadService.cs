@@ -4,7 +4,7 @@ namespace NovaCore.Product.Application.Abstractions.Persistence;
 public interface IProductReadService
 {
     /// <summary>
-    /// Reads a product with everything it has.
+    /// Reads a product with everything it has
     /// </summary>
     /// <param name="id">Product id</param>
     /// <returns>The product, or null</returns>
@@ -13,7 +13,7 @@ public interface IProductReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Reads a product by its address.
+    /// Reads a product by its address
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <returns>The product, or null</returns>
@@ -22,7 +22,7 @@ public interface IProductReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists products with their variants and pictures.
+    /// Lists products with their variants and pictures
     /// </summary>
     /// <param name="filter">Filter</param>
     /// <returns>One page of products</returns>
@@ -31,7 +31,7 @@ public interface IProductReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists products with their variants and pictures, in the order of the ids.
+    /// Lists products with their variants and pictures, in the order of the ids
     /// </summary>
     /// <param name="ids">Product ids</param>
     /// <returns>A collection of products</returns>
@@ -40,7 +40,7 @@ public interface IProductReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists the ids of every product, a page at a time.
+    /// Lists the ids of every product, a page at a time
     /// </summary>
     /// <param name="afterId">Last id of the previous page</param>
     /// <param name="limit">Page size</param>
@@ -51,7 +51,7 @@ public interface IProductReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Whether another product uses the address.
+    /// Whether another product uses the address
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="exceptProductId">Product allowed to use it</param>
@@ -62,7 +62,7 @@ public interface IProductReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists the SKUs that other products already use.
+    /// Lists the SKUs that other products already use
     /// </summary>
     /// <param name="skus">SKUs</param>
     /// <param name="exceptProductId">Product allowed to use them</param>
@@ -73,7 +73,7 @@ public interface IProductReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists variants with what they consist of.
+    /// Lists variants with what they consist of
     /// </summary>
     /// <param name="variantIds">Variant ids</param>
     /// <returns>A collection of variants of products still there</returns>
@@ -82,7 +82,7 @@ public interface IProductReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Whether a bundle of another product contains one of the variants.
+    /// Whether a bundle of another product contains one of the variants
     /// </summary>
     /// <param name="variantIds">Variant ids</param>
     /// <returns>True when contained</returns>

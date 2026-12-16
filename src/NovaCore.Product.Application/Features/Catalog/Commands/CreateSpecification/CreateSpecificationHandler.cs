@@ -9,7 +9,9 @@ public sealed class CreateSpecificationHandler(
         CreateSpecificationCommand request,
         CancellationToken ct = default)
     {
-        var group = await catalogStore.FindAsync<SpecificationGroup>(request.GroupId, ct)
+        var group = await catalogStore.FindAsync<SpecificationGroup>(
+            request.GroupId,
+            ct)
             ?? throw new NotFoundException(nameof(SpecificationGroup), request.GroupId);
 
         var code = Domain.ValueObjects.Code.Create(request.Code);

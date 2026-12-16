@@ -12,7 +12,7 @@ public sealed record PublishedProductListItemDto(
     PriceSummary Pricing)
 {
     /// <summary>
-    /// Maps a product for the storefront list.
+    /// Maps a product for the storefront list
     /// </summary>
     /// <param name="product">Product</param>
     /// <param name="language">Language code</param>
