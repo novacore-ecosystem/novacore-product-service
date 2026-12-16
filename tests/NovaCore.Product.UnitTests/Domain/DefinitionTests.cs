@@ -48,7 +48,10 @@ public class DefinitionTests
     public void Translations_are_limited_to_supported_languages()
     {
         var category = Category.Create(Slug.Create("hair"), "Hair");
-        var translations = new Dictionary<string, Translation> { ["xx"] = new("Tóc") };
+        var translations = new Dictionary<string, Translation>
+        {
+            ["xx"] = new("Tóc"),
+        };
 
         Should.Throw<InvalidArgumentException>(() => category.Translate(translations));
     }

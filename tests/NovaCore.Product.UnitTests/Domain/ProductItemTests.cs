@@ -17,7 +17,10 @@ public class ProductItemTests
         var variant = product.Variants.Single();
         product.SetBundleItems(
             variant.Id,
-            [new BundleItemData(Guid.NewGuid(), Guid.NewGuid(), 1)]);
+            [new BundleItemData(
+                Guid.NewGuid(),
+                Guid.NewGuid(),
+                1)]);
 
         product.MarkDeleted();
 
@@ -48,7 +51,10 @@ public class ProductItemTests
         var product = ProductItem.Create(
             Slug.Create("consulting"),
             new ProductData("Consulting", ProductKind.Service),
-            new VariantData("Consulting", new Pricing(Price: null, "USD"), TracksStock: false));
+            new VariantData(
+                "Consulting",
+                new Pricing(Price: null, "USD"),
+                TracksStock: false));
 
         product.Variants.Single().Price.ShouldBeNull();
     }
@@ -58,7 +64,8 @@ public class ProductItemTests
     {
         var product = CreateProduct();
 
-        Should.Throw<InvalidStateException>(() => product.RemoveVariant(product.Variants.Single().Id));
+        Should.Throw<InvalidStateException>(() => product.RemoveVariant(
+            product.Variants.Single().Id));
     }
 
     [Fact]
@@ -79,7 +86,8 @@ public class ProductItemTests
         var product = CreateProduct();
         product.AddVariant(Variant("Large", "L-1"));
 
-        Should.Throw<BusinessRuleException>(() => product.AddVariant(Variant("Other", "l-1")));
+        Should.Throw<BusinessRuleException>(() => product.AddVariant(
+            Variant("Other", "l-1")));
     }
 
     [Fact]
@@ -88,12 +96,17 @@ public class ProductItemTests
         var product = CreateProduct();
         var red = Guid.CreateVersion7();
         var blue = Guid.CreateVersion7();
-        product.SetOptions([new OptionData(Guid.CreateVersion7(), [red, blue])]);
+        product.SetOptions([new OptionData(
+            Guid.CreateVersion7(),
+            [red, blue])]);
 
-        Should.Throw<InvalidStateException>(() => product.AddVariant(Variant("Green", "G", Guid.CreateVersion7())));
-        Should.Throw<InvalidStateException>(() => product.AddVariant(Variant("Both", "B", red, blue)));
+        Should.Throw<InvalidStateException>(() => product.AddVariant(
+            Variant("Green", "G", Guid.CreateVersion7())));
+        Should.Throw<InvalidStateException>(() => product.AddVariant(
+            Variant("Both", "B", red, blue)));
         product.AddVariant(Variant("Red", "R", red));
-        Should.Throw<BusinessRuleException>(() => product.AddVariant(Variant("Red again", "R2", red)));
+        Should.Throw<BusinessRuleException>(() => product.AddVariant(
+            Variant("Red again", "R2", red)));
     }
 
     [Fact]
@@ -105,8 +118,16 @@ public class ProductItemTests
         product.SetBundleItems(
             variantId,
             [
-                new BundleItemData(Guid.CreateVersion7(), Guid.CreateVersion7(), 1, "Step 1"),
-                new BundleItemData(Guid.CreateVersion7(), Guid.CreateVersion7(), 2, "Step 2"),
+                new BundleItemData(
+                    Guid.CreateVersion7(),
+                    Guid.CreateVersion7(),
+                    1,
+                    "Step 1"),
+                new BundleItemData(
+                    Guid.CreateVersion7(),
+                    Guid.CreateVersion7(),
+                    2,
+                    "Step 2"),
             ]);
 
         var variant = product.GetVariant(variantId);
@@ -122,9 +143,14 @@ public class ProductItemTests
     {
         var product = CreateProduct();
         var variantId = product.Variants.Single().Id;
-        var item = new BundleItemData(product.Id, variantId, 1);
+        var item = new BundleItemData(
+            product.Id,
+            variantId,
+            1);
 
-        Should.Throw<InvalidStateException>(() => product.SetBundleItems(variantId, [item]));
+        Should.Throw<InvalidStateException>(() => product.SetBundleItems(
+            variantId,
+            [item]));
     }
 
     [Fact]
@@ -140,7 +166,10 @@ public class ProductItemTests
         => ProductItem.Create(
             Slug.Create("wax"),
             new ProductData("Wax", ProductKind.Physical),
-            new VariantData("Wax", _pricing, TracksStock: true));
+            new VariantData(
+                "Wax",
+                _pricing,
+                TracksStock: true));
 
     private static VariantData Variant(
         string name,
