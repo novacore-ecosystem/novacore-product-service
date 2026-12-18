@@ -8,14 +8,10 @@ public sealed class WarrantyPolicyConfig : IEntityTypeConfiguration<WarrantyPoli
 
         builder
             .Property(x => x.Type)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
             .Property(x => x.DurationUnit)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
     }
 }

@@ -12,8 +12,6 @@ public sealed class SpecificationDefinitionConfig : IEntityTypeConfiguration<Spe
 
         builder
             .Property(x => x.DataType)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder

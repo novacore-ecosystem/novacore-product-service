@@ -23,14 +23,10 @@ public sealed class ProductItemConfig : IEntityTypeConfiguration<ProductItem>
 
         builder
             .Property(x => x.Kind)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
             .Property(x => x.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder

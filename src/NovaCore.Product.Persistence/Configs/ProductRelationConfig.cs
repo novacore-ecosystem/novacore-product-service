@@ -14,8 +14,6 @@ public sealed class ProductRelationConfig : IEntityTypeConfiguration<ProductRela
 
         builder
             .Property(x => x.Type)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
