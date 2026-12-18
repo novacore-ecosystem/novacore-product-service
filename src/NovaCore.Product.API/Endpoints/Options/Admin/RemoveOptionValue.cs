@@ -4,25 +4,34 @@ namespace NovaCore.Product.API.Endpoints.Options.Admin;
 
 public sealed class RemoveOptionValueEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Remove Option Value API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can remove option value.",
+        "",
+        "## Notes",
+        "- Requires permission `product-catalog:manage`.",
+        "- Route values: `id`, `valueId`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapDelete(
-                "/admin/catalog/options/{id:guid}/values/{valueId:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromRoute] Guid valueId,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new RemoveOptionValueCommand(id, valueId);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Options (Admin)")
-            .RequirePermissions(ProductPermissions.Catalog.Manage)
-            .WithSummary("Product_RemoveOptionValue")
-            .WithDisplayName("Remove Option Value API")
-            .Produces<ApiResponse<bool>>();
+        app.MapDelete("/admin/catalog/options/{id:guid}/values/{valueId:guid}", async (
+            [FromRoute] Guid id,
+            [FromRoute] Guid valueId,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new RemoveOptionValueCommand(id, valueId);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Options (Admin)")
+        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .WithSummary("Product_RemoveOptionValue")
+        .WithDisplayName("Remove Option Value API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

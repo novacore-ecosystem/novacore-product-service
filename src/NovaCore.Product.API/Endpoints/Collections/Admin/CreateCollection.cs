@@ -14,32 +14,40 @@ public sealed record CreateCollectionRequest(
 
 public sealed class CreateCollectionEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Create Collection API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can create collection.",
+        "",
+        "## Notes",
+        "- Requires permission `product-catalog:manage`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/admin/catalog/collections",
-                async (
-                    [FromBody] CreateCollectionRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new CreateCollectionCommand(
-                        request.Name,
-                        request.Slug,
-                        request.Description,
-                        request.BannerUrl,
-                        request.StartAt,
-                        request.EndAt,
-                        request.SortOrder,
-                        request.Translations);
-                    var id = await sender.Send(command, ct);
-                    return ApiResponse<Guid>.Ok(id);
-                })
-            .WithTags("Collections (Admin)")
-            .RequirePermissions(ProductPermissions.Catalog.Manage)
-            .WithSummary("Product_CreateCollection")
-            .WithDisplayName("Create Collection API")
-            .Produces<ApiResponse<Guid>>();
+        app.MapPost("/admin/catalog/collections", async (
+            [FromBody] CreateCollectionRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new CreateCollectionCommand(
+                request.Name,
+                request.Slug,
+                request.Description,
+                request.BannerUrl,
+                request.StartAt,
+                request.EndAt,
+                request.SortOrder,
+                request.Translations);
+            var id = await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("Collections (Admin)")
+        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .WithSummary("Product_CreateCollection")
+        .WithDisplayName("Create Collection API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<Guid>>();
     }
 }

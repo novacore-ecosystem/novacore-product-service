@@ -12,30 +12,38 @@ public sealed record CreateTagRequest(
 
 public sealed class CreateTagEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Create Tag API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can create tag.",
+        "",
+        "## Notes",
+        "- Requires permission `product-catalog:manage`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/admin/catalog/tags",
-                async (
-                    [FromBody] CreateTagRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new CreateTagCommand(
-                        request.Name,
-                        request.Slug,
-                        request.Description,
-                        request.Color,
-                        request.SortOrder,
-                        request.Translations);
-                    var id = await sender.Send(command, ct);
-                    return ApiResponse<Guid>.Ok(id);
-                })
-            .WithTags("Tags (Admin)")
-            .RequirePermissions(ProductPermissions.Catalog.Manage)
-            .WithSummary("Product_CreateTag")
-            .WithDisplayName("Create Tag API")
-            .Produces<ApiResponse<Guid>>();
+        app.MapPost("/admin/catalog/tags", async (
+            [FromBody] CreateTagRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new CreateTagCommand(
+                request.Name,
+                request.Slug,
+                request.Description,
+                request.Color,
+                request.SortOrder,
+                request.Translations);
+            var id = await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("Tags (Admin)")
+        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .WithSummary("Product_CreateTag")
+        .WithDisplayName("Create Tag API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<Guid>>();
     }
 }

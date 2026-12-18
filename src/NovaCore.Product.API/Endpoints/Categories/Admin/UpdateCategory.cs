@@ -13,33 +13,42 @@ public sealed record UpdateCategoryRequest(
 
 public sealed class UpdateCategoryEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Update Category API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can update category.",
+        "",
+        "## Notes",
+        "- Requires permission `product-catalog:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/catalog/categories/{id:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] UpdateCategoryRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new UpdateCategoryCommand(
-                        id,
-                        request.Name,
-                        request.Slug,
-                        request.Description,
-                        request.ParentId,
-                        request.ImageUrl,
-                        request.SortOrder,
-                        request.Translations);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Categories (Admin)")
-            .RequirePermissions(ProductPermissions.Catalog.Manage)
-            .WithSummary("Product_UpdateCategory")
-            .WithDisplayName("Update Category API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/catalog/categories/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromBody] UpdateCategoryRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new UpdateCategoryCommand(
+                id,
+                request.Name,
+                request.Slug,
+                request.Description,
+                request.ParentId,
+                request.ImageUrl,
+                request.SortOrder,
+                request.Translations);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Categories (Admin)")
+        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .WithSummary("Product_UpdateCategory")
+        .WithDisplayName("Update Category API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

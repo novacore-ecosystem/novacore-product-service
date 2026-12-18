@@ -9,31 +9,40 @@ public sealed record UpdateOptionValueRequest(
 
 public sealed class UpdateOptionValueEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Update Option Value API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can update option value.",
+        "",
+        "## Notes",
+        "- Requires permission `product-catalog:manage`.",
+        "- Route values: `id`, `valueId`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/catalog/options/{id:guid}/values/{valueId:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromRoute] Guid valueId,
-                    [FromBody] UpdateOptionValueRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new UpdateOptionValueCommand(
-                        id,
-                        valueId,
-                        request.Name,
-                        request.SortOrder,
-                        request.Translations);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Options (Admin)")
-            .RequirePermissions(ProductPermissions.Catalog.Manage)
-            .WithSummary("Product_UpdateOptionValue")
-            .WithDisplayName("Update Option Value API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/catalog/options/{id:guid}/values/{valueId:guid}", async (
+            [FromRoute] Guid id,
+            [FromRoute] Guid valueId,
+            [FromBody] UpdateOptionValueRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new UpdateOptionValueCommand(
+                id,
+                valueId,
+                request.Name,
+                request.SortOrder,
+                request.Translations);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Options (Admin)")
+        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .WithSummary("Product_UpdateOptionValue")
+        .WithDisplayName("Update Option Value API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

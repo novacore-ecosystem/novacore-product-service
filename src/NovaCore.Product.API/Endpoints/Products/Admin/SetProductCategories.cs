@@ -7,27 +7,36 @@ public sealed record SetProductCategoriesRequest(
 
 public sealed class SetProductCategoriesEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Set Product Categories API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can set product categories.",
+        "",
+        "## Notes",
+        "- Requires permission `product:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/products/{id:guid}/categories",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] SetProductCategoriesRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new SetProductCategoriesCommand(
-                        id,
-                        request.CategoryIds ?? []);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Products (Admin)")
-            .RequirePermissions(ProductPermissions.Product.Manage)
-            .WithSummary("Product_SetProductCategories")
-            .WithDisplayName("Set Product Categories API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/products/{id:guid}/categories", async (
+            [FromRoute] Guid id,
+            [FromBody] SetProductCategoriesRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new SetProductCategoriesCommand(
+                id,
+                request.CategoryIds ?? []);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Products (Admin)")
+        .RequirePermissions(ProductPermissions.Product.Manage)
+        .WithSummary("Product_SetProductCategories")
+        .WithDisplayName("Set Product Categories API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

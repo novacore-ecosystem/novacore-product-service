@@ -15,35 +15,44 @@ public sealed record UpdateBrandRequest(
 
 public sealed class UpdateBrandEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Update Brand API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can update brand.",
+        "",
+        "## Notes",
+        "- Requires permission `product-catalog:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/catalog/brands/{id:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] UpdateBrandRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new UpdateBrandCommand(
-                        id,
-                        request.Name,
-                        request.Slug,
-                        request.Description,
-                        request.LogoUrl,
-                        request.Website,
-                        request.Country,
-                        request.IsFeatured,
-                        request.SortOrder,
-                        request.Translations);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Brands (Admin)")
-            .RequirePermissions(ProductPermissions.Catalog.Manage)
-            .WithSummary("Product_UpdateBrand")
-            .WithDisplayName("Update Brand API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/catalog/brands/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromBody] UpdateBrandRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new UpdateBrandCommand(
+                id,
+                request.Name,
+                request.Slug,
+                request.Description,
+                request.LogoUrl,
+                request.Website,
+                request.Country,
+                request.IsFeatured,
+                request.SortOrder,
+                request.Translations);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Brands (Admin)")
+        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .WithSummary("Product_UpdateBrand")
+        .WithDisplayName("Update Brand API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

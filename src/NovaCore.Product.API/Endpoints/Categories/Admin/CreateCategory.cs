@@ -13,31 +13,39 @@ public sealed record CreateCategoryRequest(
 
 public sealed class CreateCategoryEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Create Category API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can create category.",
+        "",
+        "## Notes",
+        "- Requires permission `product-catalog:manage`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/admin/catalog/categories",
-                async (
-                    [FromBody] CreateCategoryRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new CreateCategoryCommand(
-                        request.Name,
-                        request.Slug,
-                        request.Description,
-                        request.ParentId,
-                        request.ImageUrl,
-                        request.SortOrder,
-                        request.Translations);
-                    var id = await sender.Send(command, ct);
-                    return ApiResponse<Guid>.Ok(id);
-                })
-            .WithTags("Categories (Admin)")
-            .RequirePermissions(ProductPermissions.Catalog.Manage)
-            .WithSummary("Product_CreateCategory")
-            .WithDisplayName("Create Category API")
-            .Produces<ApiResponse<Guid>>();
+        app.MapPost("/admin/catalog/categories", async (
+            [FromBody] CreateCategoryRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new CreateCategoryCommand(
+                request.Name,
+                request.Slug,
+                request.Description,
+                request.ParentId,
+                request.ImageUrl,
+                request.SortOrder,
+                request.Translations);
+            var id = await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("Categories (Admin)")
+        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .WithSummary("Product_CreateCategory")
+        .WithDisplayName("Create Category API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<Guid>>();
     }
 }

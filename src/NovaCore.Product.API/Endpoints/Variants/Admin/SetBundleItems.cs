@@ -7,29 +7,38 @@ public sealed record SetBundleItemsRequest(
 
 public sealed class SetBundleItemsEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Set Bundle Items API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can set bundle items.",
+        "",
+        "## Notes",
+        "- Requires permission `product:manage`.",
+        "- Route values: `id`, `variantId`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/products/{id:guid}/variants/{variantId:guid}/bundle",
-                async (
-                    [FromRoute] Guid id,
-                    [FromRoute] Guid variantId,
-                    [FromBody] SetBundleItemsRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new SetBundleItemsCommand(
-                        id,
-                        variantId,
-                        request.Items ?? []);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Variants (Admin)")
-            .RequirePermissions(ProductPermissions.Product.Manage)
-            .WithSummary("Product_SetBundleItems")
-            .WithDisplayName("Set Bundle Items API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/products/{id:guid}/variants/{variantId:guid}/bundle", async (
+            [FromRoute] Guid id,
+            [FromRoute] Guid variantId,
+            [FromBody] SetBundleItemsRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new SetBundleItemsCommand(
+                id,
+                variantId,
+                request.Items ?? []);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Variants (Admin)")
+        .RequirePermissions(ProductPermissions.Product.Manage)
+        .WithSummary("Product_SetBundleItems")
+        .WithDisplayName("Set Bundle Items API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

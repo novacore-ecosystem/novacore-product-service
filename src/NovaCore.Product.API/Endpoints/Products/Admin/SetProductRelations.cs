@@ -8,27 +8,36 @@ public sealed record SetProductRelationsRequest(
 
 public sealed class SetProductRelationsEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Set Product Relations API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can set product relations.",
+        "",
+        "## Notes",
+        "- Requires permission `product:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/products/{id:guid}/relations",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] SetProductRelationsRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new SetProductRelationsCommand(
-                        id,
-                        request.Relations ?? []);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Products (Admin)")
-            .RequirePermissions(ProductPermissions.Product.Manage)
-            .WithSummary("Product_SetProductRelations")
-            .WithDisplayName("Set Product Relations API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/products/{id:guid}/relations", async (
+            [FromRoute] Guid id,
+            [FromBody] SetProductRelationsRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new SetProductRelationsCommand(
+                id,
+                request.Relations ?? []);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Products (Admin)")
+        .RequirePermissions(ProductPermissions.Product.Manage)
+        .WithSummary("Product_SetProductRelations")
+        .WithDisplayName("Set Product Relations API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

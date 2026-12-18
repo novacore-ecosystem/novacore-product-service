@@ -5,23 +5,31 @@ namespace NovaCore.Product.API.Endpoints.Options.Admin;
 
 public sealed class ListOptionsEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# List Options API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can list options.",
+        "",
+        "## Notes",
+        "- Requires permission `product-catalog:view`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapGet(
-                "/admin/catalog/options",
-                async (
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var query = new ListOptionsQuery(ActiveOnly: false);
-                    var result = await sender.Send(query, ct);
-                    return ApiResponse<IReadOnlyList<OptionDto>>.Ok(result);
-                })
-            .WithTags("Options (Admin)")
-            .RequirePermissions(ProductPermissions.Catalog.View)
-            .WithSummary("Product_ListOptions")
-            .WithDisplayName("List Options API")
-            .Produces<ApiResponse<IReadOnlyList<OptionDto>>>();
+        app.MapGet("/admin/catalog/options", async (
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var query = new ListOptionsQuery(ActiveOnly: false);
+            var result = await sender.Send(query, ct);
+            return ApiResponse<IReadOnlyList<OptionDto>>.Ok(result);
+        })
+        .WithTags("Options (Admin)")
+        .RequirePermissions(ProductPermissions.Catalog.View)
+        .WithSummary("Product_ListOptions")
+        .WithDisplayName("List Options API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<IReadOnlyList<OptionDto>>>();
     }
 }

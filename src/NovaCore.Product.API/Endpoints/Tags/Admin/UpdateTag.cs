@@ -12,32 +12,41 @@ public sealed record UpdateTagRequest(
 
 public sealed class UpdateTagEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Update Tag API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can update tag.",
+        "",
+        "## Notes",
+        "- Requires permission `product-catalog:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/catalog/tags/{id:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] UpdateTagRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new UpdateTagCommand(
-                        id,
-                        request.Name,
-                        request.Slug,
-                        request.Description,
-                        request.Color,
-                        request.SortOrder,
-                        request.Translations);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Tags (Admin)")
-            .RequirePermissions(ProductPermissions.Catalog.Manage)
-            .WithSummary("Product_UpdateTag")
-            .WithDisplayName("Update Tag API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/catalog/tags/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromBody] UpdateTagRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new UpdateTagCommand(
+                id,
+                request.Name,
+                request.Slug,
+                request.Description,
+                request.Color,
+                request.SortOrder,
+                request.Translations);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Tags (Admin)")
+        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .WithSummary("Product_UpdateTag")
+        .WithDisplayName("Update Tag API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

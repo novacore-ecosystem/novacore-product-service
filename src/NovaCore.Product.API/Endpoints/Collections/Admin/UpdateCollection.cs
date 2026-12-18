@@ -14,34 +14,43 @@ public sealed record UpdateCollectionRequest(
 
 public sealed class UpdateCollectionEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Update Collection API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can update collection.",
+        "",
+        "## Notes",
+        "- Requires permission `product-catalog:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/catalog/collections/{id:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] UpdateCollectionRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new UpdateCollectionCommand(
-                        id,
-                        request.Name,
-                        request.Slug,
-                        request.Description,
-                        request.BannerUrl,
-                        request.StartAt,
-                        request.EndAt,
-                        request.SortOrder,
-                        request.Translations);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Collections (Admin)")
-            .RequirePermissions(ProductPermissions.Catalog.Manage)
-            .WithSummary("Product_UpdateCollection")
-            .WithDisplayName("Update Collection API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/catalog/collections/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromBody] UpdateCollectionRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new UpdateCollectionCommand(
+                id,
+                request.Name,
+                request.Slug,
+                request.Description,
+                request.BannerUrl,
+                request.StartAt,
+                request.EndAt,
+                request.SortOrder,
+                request.Translations);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Collections (Admin)")
+        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .WithSummary("Product_UpdateCollection")
+        .WithDisplayName("Update Collection API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

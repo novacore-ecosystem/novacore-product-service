@@ -10,30 +10,39 @@ public sealed record UpdateOptionRequest(
 
 public sealed class UpdateOptionEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Update Option API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can update option.",
+        "",
+        "## Notes",
+        "- Requires permission `product-catalog:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/catalog/options/{id:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] UpdateOptionRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new UpdateOptionCommand(
-                        id,
-                        request.Name,
-                        request.Description,
-                        request.SortOrder,
-                        request.Translations);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Options (Admin)")
-            .RequirePermissions(ProductPermissions.Catalog.Manage)
-            .WithSummary("Product_UpdateOption")
-            .WithDisplayName("Update Option API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/catalog/options/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromBody] UpdateOptionRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new UpdateOptionCommand(
+                id,
+                request.Name,
+                request.Description,
+                request.SortOrder,
+                request.Translations);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Options (Admin)")
+        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .WithSummary("Product_UpdateOption")
+        .WithDisplayName("Update Option API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

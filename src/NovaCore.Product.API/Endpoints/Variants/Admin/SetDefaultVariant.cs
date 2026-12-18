@@ -4,25 +4,34 @@ namespace NovaCore.Product.API.Endpoints.Variants.Admin;
 
 public sealed class SetDefaultVariantEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Set Default Variant API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can set default variant.",
+        "",
+        "## Notes",
+        "- Requires permission `product:manage`.",
+        "- Route values: `id`, `variantId`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/admin/products/{id:guid}/variants/{variantId:guid}/default",
-                async (
-                    [FromRoute] Guid id,
-                    [FromRoute] Guid variantId,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new SetDefaultVariantCommand(id, variantId);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Variants (Admin)")
-            .RequirePermissions(ProductPermissions.Product.Manage)
-            .WithSummary("Product_SetDefaultVariant")
-            .WithDisplayName("Set Default Variant API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPost("/admin/products/{id:guid}/variants/{variantId:guid}/default", async (
+            [FromRoute] Guid id,
+            [FromRoute] Guid variantId,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new SetDefaultVariantCommand(id, variantId);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Variants (Admin)")
+        .RequirePermissions(ProductPermissions.Product.Manage)
+        .WithSummary("Product_SetDefaultVariant")
+        .WithDisplayName("Set Default Variant API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }
