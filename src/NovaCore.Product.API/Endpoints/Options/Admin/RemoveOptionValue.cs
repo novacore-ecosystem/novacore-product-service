@@ -8,11 +8,12 @@ public sealed class RemoveOptionValueEndpoint : ICarterModule
         "# Remove Option Value API",
         "",
         "## User story",
-        "As a user with the right permission, I can remove option value.",
+        "As a catalog manager, I remove a value from an option.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",
         "- Route values: `id`, `valueId`.",
+        "- A value that a product offers returns 409.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

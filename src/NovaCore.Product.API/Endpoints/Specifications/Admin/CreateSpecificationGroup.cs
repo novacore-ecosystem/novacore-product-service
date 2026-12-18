@@ -15,10 +15,11 @@ public sealed class CreateSpecificationGroupEndpoint : ICarterModule
         "# Create Specification Group API",
         "",
         "## User story",
-        "As a user with the right permission, I can create specification group.",
+        "As a catalog manager, I create a group that organizes specifications.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",
+        "- `code` is unique (409 when used).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

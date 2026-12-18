@@ -11,11 +11,12 @@ public sealed class SetProductCollectionsEndpoint : ICarterModule
         "# Set Product Collections API",
         "",
         "## User story",
-        "As a user with the right permission, I can set product collections.",
+        "As a catalog manager, I replace the collections of a product.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
         "- Route values: `id`.",
+        "- Send the full list of collection ids.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

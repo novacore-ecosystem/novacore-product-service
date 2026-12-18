@@ -8,7 +8,7 @@ public sealed class DeleteProductEndpoint : ICarterModule
         "# Delete Product API",
         "",
         "## User story",
-        "As a user with the right permission, I can delete product.",
+        "As a catalog manager, I delete a product.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",

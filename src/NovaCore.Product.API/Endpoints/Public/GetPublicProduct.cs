@@ -9,11 +9,12 @@ public sealed class GetPublicProductEndpoint : ICarterModule
         "# Get Public Product API",
         "",
         "## User story",
-        "As a user with the right permission, I can get public product.",
+        "As a customer, I open a product page by its slug.",
         "",
         "## Notes",
         "- Public endpoint.",
         "- Route values: `slug`.",
+        "- Only published products are returned; others return 404. `language` selects the translation.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

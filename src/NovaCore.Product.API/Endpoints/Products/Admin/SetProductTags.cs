@@ -10,11 +10,12 @@ public sealed class SetProductTagsEndpoint : ICarterModule
         "# Set Product Tags API",
         "",
         "## User story",
-        "As a user with the right permission, I can set product tags.",
+        "As a catalog manager, I replace the tags of a product.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
         "- Route values: `id`.",
+        "- Send the full list of tag ids.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

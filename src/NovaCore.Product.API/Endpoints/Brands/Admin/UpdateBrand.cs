@@ -19,11 +19,12 @@ public sealed class UpdateBrandEndpoint : ICarterModule
         "# Update Brand API",
         "",
         "## User story",
-        "As a user with the right permission, I can update brand.",
+        "As a catalog manager, I change a brand.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",
         "- Route values: `id`.",
+        "- A slug used by another brand returns 409.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -8,11 +8,12 @@ public sealed class PublishProductEndpoint : ICarterModule
         "# Publish Product API",
         "",
         "## User story",
-        "As a user with the right permission, I can publish product.",
+        "As a catalog manager, I publish a product so customers can see it.",
         "",
         "## Notes",
         "- Requires permission `product:publish`.",
         "- Route values: `id`.",
+        "- The product needs at least one active variant, and an archived product cannot be published.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

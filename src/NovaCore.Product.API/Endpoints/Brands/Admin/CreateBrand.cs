@@ -19,10 +19,11 @@ public sealed class CreateBrandEndpoint : ICarterModule
         "# Create Brand API",
         "",
         "## User story",
-        "As a user with the right permission, I can create brand.",
+        "As a catalog manager, I add a brand.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",
+        "- `slug` is optional and generated from `name` when empty; a slug already used returns 409.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

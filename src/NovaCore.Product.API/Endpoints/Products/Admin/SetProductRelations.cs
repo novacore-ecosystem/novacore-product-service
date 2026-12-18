@@ -12,11 +12,12 @@ public sealed class SetProductRelationsEndpoint : ICarterModule
         "# Set Product Relations API",
         "",
         "## User story",
-        "As a user with the right permission, I can set product relations.",
+        "As a catalog manager, I link related products such as accessories or alternatives.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
         "- Route values: `id`.",
+        "- Send the full list. A related product that does not exist returns 404.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

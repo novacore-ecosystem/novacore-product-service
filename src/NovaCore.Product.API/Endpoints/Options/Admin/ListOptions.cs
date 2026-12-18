@@ -9,7 +9,7 @@ public sealed class ListOptionsEndpoint : ICarterModule
         "# List Options API",
         "",
         "## User story",
-        "As a user with the right permission, I can list options.",
+        "As a catalog manager, I list the options with their values.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:view`.",

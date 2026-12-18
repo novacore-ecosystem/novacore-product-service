@@ -9,7 +9,7 @@ public sealed class ListWarrantiesEndpoint : ICarterModule
         "# List Warranties API",
         "",
         "## User story",
-        "As a user with the right permission, I can list warranties.",
+        "As a catalog manager, I list the warranty policies.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:view`.",

@@ -9,7 +9,7 @@ public sealed class ListCollectionsEndpoint : ICarterModule
         "# List Collections API",
         "",
         "## User story",
-        "As a user with the right permission, I can list collections.",
+        "As a catalog manager, I list the collections.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:view`.",

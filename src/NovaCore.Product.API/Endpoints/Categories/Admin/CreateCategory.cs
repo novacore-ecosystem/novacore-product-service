@@ -17,10 +17,11 @@ public sealed class CreateCategoryEndpoint : ICarterModule
         "# Create Category API",
         "",
         "## User story",
-        "As a user with the right permission, I can create category.",
+        "As a catalog manager, I add a category, optionally under a parent.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",
+        "- `slug` is optional and generated from `name` when empty. `translations` is keyed by language code.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

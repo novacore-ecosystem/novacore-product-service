@@ -16,10 +16,11 @@ public sealed class CreateOptionEndpoint : ICarterModule
         "# Create Option API",
         "",
         "## User story",
-        "As a user with the right permission, I can create option.",
+        "As a catalog manager, I define a product option that variants can use.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",
+        "- `code` is unique (409 when used). Values can be sent with the option or added later.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -9,7 +9,7 @@ public sealed class ListPublicCategoriesEndpoint : ICarterModule
         "# List Public Categories API",
         "",
         "## User story",
-        "As a user with the right permission, I can list public categories.",
+        "As a customer, I browse the active categories.",
         "",
         "## Notes",
         "- Public endpoint.",

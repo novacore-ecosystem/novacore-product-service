@@ -14,11 +14,12 @@ public sealed class UpdateOptionEndpoint : ICarterModule
         "# Update Option API",
         "",
         "## User story",
-        "As a user with the right permission, I can update option.",
+        "As a catalog manager, I rename or reorder an option.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",
         "- Route values: `id`.",
+        "- The option code cannot change.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

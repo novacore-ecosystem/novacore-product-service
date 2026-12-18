@@ -9,7 +9,7 @@ public sealed class ListPublicTagsEndpoint : ICarterModule
         "# List Public Tags API",
         "",
         "## User story",
-        "As a user with the right permission, I can list public tags.",
+        "As a customer, I see the active tags.",
         "",
         "## Notes",
         "- Public endpoint.",

@@ -9,7 +9,7 @@ public sealed class ListPublicBrandsEndpoint : ICarterModule
         "# List Public Brands API",
         "",
         "## User story",
-        "As a user with the right permission, I can list public brands.",
+        "As a customer, I see the active brands.",
         "",
         "## Notes",
         "- Public endpoint.",

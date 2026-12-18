@@ -12,11 +12,12 @@ public sealed class SetProductSpecificationsEndpoint : ICarterModule
         "# Set Product Specifications API",
         "",
         "## User story",
-        "As a user with the right permission, I can set product specifications.",
+        "As a catalog manager, I replace the specification values of a product.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
         "- Route values: `id`.",
+        "- Send the full list of specification entries.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

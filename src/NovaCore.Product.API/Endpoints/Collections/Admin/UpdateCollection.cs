@@ -18,11 +18,12 @@ public sealed class UpdateCollectionEndpoint : ICarterModule
         "# Update Collection API",
         "",
         "## User story",
-        "As a user with the right permission, I can update collection.",
+        "As a catalog manager, I change a collection.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",
         "- Route values: `id`.",
+        "- A slug used by another collection returns 409.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

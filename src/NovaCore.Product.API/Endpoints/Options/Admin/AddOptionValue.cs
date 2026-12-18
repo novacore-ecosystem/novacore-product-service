@@ -9,7 +9,7 @@ public sealed class AddOptionValueEndpoint : ICarterModule
         "# Add Option Value API",
         "",
         "## User story",
-        "As a user with the right permission, I can add option value.",
+        "As a catalog manager, I add a value to a product option such as a color or size.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",

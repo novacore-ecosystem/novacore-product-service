@@ -13,7 +13,7 @@ public sealed class UpdateOptionValueEndpoint : ICarterModule
         "# Update Option Value API",
         "",
         "## User story",
-        "As a user with the right permission, I can update option value.",
+        "As a catalog manager, I rename or reorder one option value.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",

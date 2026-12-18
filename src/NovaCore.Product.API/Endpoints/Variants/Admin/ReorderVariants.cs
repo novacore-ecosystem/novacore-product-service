@@ -10,11 +10,12 @@ public sealed class ReorderVariantsEndpoint : ICarterModule
         "# Reorder Variants API",
         "",
         "## User story",
-        "As a user with the right permission, I can reorder variants.",
+        "As a catalog manager, I set the display order of a product's variants.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
         "- Route values: `id`.",
+        "- Send the variant ids in the order you want.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

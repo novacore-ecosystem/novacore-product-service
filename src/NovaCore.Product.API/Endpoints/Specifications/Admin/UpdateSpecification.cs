@@ -16,11 +16,12 @@ public sealed class UpdateSpecificationEndpoint : ICarterModule
         "# Update Specification API",
         "",
         "## User story",
-        "As a user with the right permission, I can update specification.",
+        "As a catalog manager, I change a specification's name, unit, group or order.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",
         "- Route values: `id`.",
+        "- The code and data type cannot change.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

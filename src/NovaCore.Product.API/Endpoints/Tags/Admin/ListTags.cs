@@ -9,7 +9,7 @@ public sealed class ListTagsEndpoint : ICarterModule
         "# List Tags API",
         "",
         "## User story",
-        "As a user with the right permission, I can list tags.",
+        "As a catalog manager, I list the tags.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:view`.",

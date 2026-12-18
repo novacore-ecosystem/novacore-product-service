@@ -17,7 +17,7 @@ public sealed class UpdateCategoryEndpoint : ICarterModule
         "# Update Category API",
         "",
         "## User story",
-        "As a user with the right permission, I can update category.",
+        "As a catalog manager, I change a category or move it under another parent.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",

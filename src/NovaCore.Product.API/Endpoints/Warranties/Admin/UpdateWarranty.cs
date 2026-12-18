@@ -18,7 +18,7 @@ public sealed class UpdateWarrantyEndpoint : ICarterModule
         "# Update Warranty API",
         "",
         "## User story",
-        "As a user with the right permission, I can update warranty.",
+        "As a catalog manager, I change a warranty policy.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",

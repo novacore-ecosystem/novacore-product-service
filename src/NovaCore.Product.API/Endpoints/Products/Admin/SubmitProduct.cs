@@ -8,11 +8,12 @@ public sealed class SubmitProductEndpoint : ICarterModule
         "# Submit Product API",
         "",
         "## User story",
-        "As a user with the right permission, I can submit product.",
+        "As a catalog manager, I send a draft product for approval.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
         "- Route values: `id`.",
+        "- Only a draft can be submitted.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

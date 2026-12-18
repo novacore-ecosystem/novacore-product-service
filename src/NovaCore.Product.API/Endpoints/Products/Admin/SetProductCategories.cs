@@ -11,11 +11,12 @@ public sealed class SetProductCategoriesEndpoint : ICarterModule
         "# Set Product Categories API",
         "",
         "## User story",
-        "As a user with the right permission, I can set product categories.",
+        "As a catalog manager, I replace the categories of a product.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
         "- Route values: `id`.",
+        "- Send the full list of category ids; categories not listed are removed.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

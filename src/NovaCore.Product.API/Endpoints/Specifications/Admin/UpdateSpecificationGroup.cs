@@ -14,7 +14,7 @@ public sealed class UpdateSpecificationGroupEndpoint : ICarterModule
         "# Update Specification Group API",
         "",
         "## User story",
-        "As a user with the right permission, I can update specification group.",
+        "As a catalog manager, I change a specification group.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",

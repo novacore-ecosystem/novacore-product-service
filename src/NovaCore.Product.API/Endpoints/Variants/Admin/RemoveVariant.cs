@@ -8,7 +8,7 @@ public sealed class RemoveVariantEndpoint : ICarterModule
         "# Remove Variant API",
         "",
         "## User story",
-        "As a user with the right permission, I can remove variant.",
+        "As a catalog manager, I remove a variant from a product.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",

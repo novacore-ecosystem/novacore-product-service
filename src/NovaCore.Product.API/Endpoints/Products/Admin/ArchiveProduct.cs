@@ -8,11 +8,12 @@ public sealed class ArchiveProductEndpoint : ICarterModule
         "# Archive Product API",
         "",
         "## User story",
-        "As a user with the right permission, I can archive product.",
+        "As a catalog manager, I archive a product so it leaves the storefront and lists.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
         "- Route values: `id`.",
+        "- Use restore to bring an archived product back as a draft.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

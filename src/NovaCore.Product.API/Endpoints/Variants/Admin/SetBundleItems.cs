@@ -11,11 +11,12 @@ public sealed class SetBundleItemsEndpoint : ICarterModule
         "# Set Bundle Items API",
         "",
         "## User story",
-        "As a user with the right permission, I can set bundle items.",
+        "As a catalog manager, I define which variants make up a bundle variant.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
         "- Route values: `id`, `variantId`.",
+        "- A bundle cannot contain another bundle (400). A listed variant that does not exist returns 404.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

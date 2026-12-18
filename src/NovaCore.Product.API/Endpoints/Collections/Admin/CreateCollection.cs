@@ -18,10 +18,11 @@ public sealed class CreateCollectionEndpoint : ICarterModule
         "# Create Collection API",
         "",
         "## User story",
-        "As a user with the right permission, I can create collection.",
+        "As a catalog manager, I add a collection, optionally limited to a time window.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",
+        "- `startAt` and `endAt` are UTC date-times. A slug already used returns 409.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

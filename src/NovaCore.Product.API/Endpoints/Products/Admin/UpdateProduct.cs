@@ -14,11 +14,12 @@ public sealed class UpdateProductEndpoint : ICarterModule
         "# Update Product API",
         "",
         "## User story",
-        "As a user with the right permission, I can update product.",
+        "As a catalog manager, I change a product's data, slug and featured flag.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
         "- Route values: `id`.",
+        "- A slug used by another product returns 409.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

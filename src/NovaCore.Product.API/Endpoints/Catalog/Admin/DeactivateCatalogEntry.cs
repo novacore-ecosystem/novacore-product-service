@@ -8,11 +8,12 @@ public sealed class DeactivateCatalogEntryEndpoint : ICarterModule
         "# Deactivate Catalog Entry API",
         "",
         "## User story",
-        "As a user with the right permission, I can deactivate catalog entry.",
+        "As a catalog manager, I hide a catalog entry without deleting it.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",
         "- Route values: `kind`, `id`.",
+        "- `kind` is the catalog name in the route, case insensitive: `categories`, `brands`, `tags`, `collections`, `options`, `specificationgroups`, `specifications`, `warranties`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

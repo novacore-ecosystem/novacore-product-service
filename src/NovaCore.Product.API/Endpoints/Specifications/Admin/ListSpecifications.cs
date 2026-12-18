@@ -9,7 +9,7 @@ public sealed class ListSpecificationsEndpoint : ICarterModule
         "# List Specifications API",
         "",
         "## User story",
-        "As a user with the right permission, I can list specifications.",
+        "As a catalog manager, I list the specifications.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:view`.",

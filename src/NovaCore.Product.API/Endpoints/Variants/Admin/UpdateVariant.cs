@@ -9,11 +9,12 @@ public sealed class UpdateVariantEndpoint : ICarterModule
         "# Update Variant API",
         "",
         "## User story",
-        "As a user with the right permission, I can update variant.",
+        "As a catalog manager, I change a variant, including its pricing.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
         "- Route values: `id`, `variantId`.",
+        "- `variant` and its `pricing` are required.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

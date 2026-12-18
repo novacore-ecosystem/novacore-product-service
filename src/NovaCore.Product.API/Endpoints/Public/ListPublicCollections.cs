@@ -9,7 +9,7 @@ public sealed class ListPublicCollectionsEndpoint : ICarterModule
         "# List Public Collections API",
         "",
         "## User story",
-        "As a user with the right permission, I can list public collections.",
+        "As a customer, I browse the active collections.",
         "",
         "## Notes",
         "- Public endpoint.",

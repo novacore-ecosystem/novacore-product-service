@@ -8,7 +8,7 @@ public sealed class SetDefaultVariantEndpoint : ICarterModule
         "# Set Default Variant API",
         "",
         "## User story",
-        "As a user with the right permission, I can set default variant.",
+        "As a catalog manager, I choose the variant shown by default for a product.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",

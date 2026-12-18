@@ -12,11 +12,12 @@ public sealed class SetProductOptionsEndpoint : ICarterModule
         "# Set Product Options API",
         "",
         "## User story",
-        "As a user with the right permission, I can set product options.",
+        "As a catalog manager, I choose which options and values a product offers.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
         "- Route values: `id`.",
+        "- Send the full list of options and values.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -9,7 +9,7 @@ public sealed class GetProductEndpoint : ICarterModule
         "# Get Product API",
         "",
         "## User story",
-        "As a user with the right permission, I can get product.",
+        "As a catalog manager, I read a product with variants, media, options, specifications and relations.",
         "",
         "## Notes",
         "- Requires permission `product:view`.",

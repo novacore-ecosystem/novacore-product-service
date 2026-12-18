@@ -16,10 +16,11 @@ public sealed class CreateTagEndpoint : ICarterModule
         "# Create Tag API",
         "",
         "## User story",
-        "As a user with the right permission, I can create tag.",
+        "As a catalog manager, I add a tag.",
         "",
         "## Notes",
         "- Requires permission `product-catalog:manage`.",
+        "- `slug` is optional and generated from `name`; `color` is a display color. A slug already used returns 409.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

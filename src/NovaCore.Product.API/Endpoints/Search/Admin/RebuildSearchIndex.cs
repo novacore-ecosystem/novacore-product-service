@@ -8,10 +8,11 @@ public sealed class RebuildSearchIndexEndpoint : ICarterModule
         "# Rebuild Search Index API",
         "",
         "## User story",
-        "As a user with the right permission, I can rebuild search index.",
+        "As a platform operator, I rebuild the product search index from the database.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
+        "- Use it after bulk changes or when search results look stale. The response is the number of products indexed.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

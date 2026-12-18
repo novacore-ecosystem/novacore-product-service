@@ -8,11 +8,12 @@ public sealed class RestoreProductEndpoint : ICarterModule
         "# Restore Product API",
         "",
         "## User story",
-        "As a user with the right permission, I can restore product.",
+        "As a catalog manager, I restore an archived product as a draft.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
         "- Route values: `id`.",
+        "- Only an archived product can be restored.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -9,11 +9,12 @@ public sealed class AddVariantEndpoint : ICarterModule
         "# Add Variant API",
         "",
         "## User story",
-        "As a user with the right permission, I can add variant.",
+        "As a catalog manager, I add a sellable variant to a product.",
         "",
         "## Notes",
         "- Requires permission `product:manage`.",
         "- Route values: `id`.",
+        "- `variant` and its `pricing` are required.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)
