@@ -2,20 +2,20 @@ namespace NovaCore.Product.Application.Features.Catalog.Common;
 
 public enum CatalogKind
 {
-    /// <summary>Category.</summary>
+    /// <summary>Category</summary>
     Categories = 1,
-    /// <summary>Brand.</summary>
+    /// <summary>Brand</summary>
     Brands,
-    /// <summary>Tag.</summary>
+    /// <summary>Tag</summary>
     Tags,
-    /// <summary>Collection.</summary>
+    /// <summary>Collection</summary>
     Collections,
-    /// <summary>Choice variants differ in.</summary>
+    /// <summary>Choice variants differ in</summary>
     Options,
-    /// <summary>Group of properties.</summary>
+    /// <summary>Group of properties</summary>
     SpecificationGroups,
-    /// <summary>Property of a product.</summary>
+    /// <summary>Property of a product</summary>
     Specifications,
-    /// <summary>Warranty terms.</summary>
+    /// <summary>Warranty terms</summary>
     Warranties,
 }

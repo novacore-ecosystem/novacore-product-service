@@ -9,7 +9,7 @@ public sealed record PriceSummary(
     string ImageUrl)
 {
     /// <summary>
-    /// Summarizes what a list shows of a product.
+    /// Summarizes what a list shows of a product
     /// </summary>
     /// <param name="product">Product</param>
     /// <returns>Price of the default variant, the range of the active ones and the picture</returns>
@@ -34,14 +34,18 @@ public sealed record PriceSummary(
             shown?.Currency ?? string.Empty,
             prices.Count == 0 ? null : prices.Min(),
             prices.Count == 0 ? null : prices.Max(),
-            picture is null ? string.Empty : ToThumbnail(picture));
+            picture is null
+                ? string.Empty
+                : ToThumbnail(picture));
     }
 
     /// <summary>
-    /// Picks the picture shown in lists.
+    /// Picks the picture shown in lists
     /// </summary>
     /// <param name="media">Media</param>
     /// <returns>Its address, or empty</returns>
     private static string ToThumbnail(ProductMedia media)
-        => media.ThumbnailUrl.Length > 0 ? media.ThumbnailUrl : media.Url;
+        => media.ThumbnailUrl.Length > 0
+            ? media.ThumbnailUrl
+            : media.Url;
 }

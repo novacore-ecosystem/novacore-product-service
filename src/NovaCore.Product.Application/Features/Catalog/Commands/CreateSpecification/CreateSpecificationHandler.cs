@@ -1,5 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
-
 namespace NovaCore.Product.Application.Features.Catalog.Commands.CreateSpecification;
 
 public sealed class CreateSpecificationHandler(
@@ -9,10 +7,12 @@ public sealed class CreateSpecificationHandler(
         CreateSpecificationCommand request,
         CancellationToken ct = default)
     {
-        var group = await catalogStore.FindAsync<SpecificationGroup>(request.GroupId, ct)
+        var group = await catalogStore.FindAsync<SpecificationGroup>(
+            request.GroupId,
+            ct)
             ?? throw new NotFoundException(nameof(SpecificationGroup), request.GroupId);
 
-        var code = Domain.ValueObjects.Code.Create(request.Code);
+        var code = Code.Create(request.Code);
         var specifications = await catalogStore.ListAsync<SpecificationDefinition>(ct);
         if (specifications.Any(x => x.Code == code))
             throw new ConflictException($"The code '{code.Value}' is already used.");

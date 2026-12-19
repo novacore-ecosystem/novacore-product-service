@@ -1,6 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
-using NovaCore.Product.Application.Common;
-
 namespace NovaCore.Product.Application.Features.Catalog.Commands.CreateCollection;
 
 public sealed class CreateCollectionHandler(
@@ -10,7 +7,7 @@ public sealed class CreateCollectionHandler(
         CreateCollectionCommand request,
         CancellationToken ct = default)
     {
-        var slug = SlugText.Choose(request.Slug, request.Name);
+        var slug = CatalogSlug.Create(SlugText.Choose(request.Slug, request.Name));
         var collections = await catalogStore.ListAsync<Collection>(ct);
         if (collections.Any(x => x.Slug == slug))
             throw new ConflictException($"The slug '{slug.Value}' is already used.");

@@ -11,7 +11,7 @@ public sealed record TagDto(
     IReadOnlyDictionary<string, Translation> Translations)
 {
     /// <summary>
-    /// Maps an entry.
+    /// Maps an entry
     /// </summary>
     /// <param name="tag">Entry</param>
     /// <returns>The DTO</returns>

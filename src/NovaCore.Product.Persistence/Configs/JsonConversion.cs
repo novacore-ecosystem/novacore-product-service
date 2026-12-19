@@ -7,11 +7,12 @@ namespace NovaCore.Product.Persistence.Configs;
 internal static class JsonConversion
 {
     /// <summary>
-    /// Stores a value as a JSON column, compared by its JSON text.
+    /// Stores a value as a JSON column, compared by its JSON text
     /// </summary>
     /// <param name="property">Property</param>
     /// <returns>The same property</returns>
-    internal static PropertyBuilder<TValue> HasJsonColumn<TValue>(this PropertyBuilder<TValue> property)
+    internal static PropertyBuilder<TValue> HasJsonColumn<TValue>(
+        this PropertyBuilder<TValue> property)
     {
         var comparer = new ValueComparer<TValue>(
             (left, right) => Write(left) == Write(right),
@@ -28,16 +29,18 @@ internal static class JsonConversion
     }
 
     /// <summary>
-    /// Turns a value into JSON.
+    /// Turns a value into JSON
     /// </summary>
     /// <param name="value">Value</param>
     /// <returns>The text</returns>
-    private static string Write<TValue>(TValue value) => JsonSerializer.Serialize(value);
+    private static string Write<TValue>(
+        TValue value) => JsonSerializer.Serialize(value);
 
     /// <summary>
-    /// Reads a value from JSON.
+    /// Reads a value from JSON
     /// </summary>
     /// <param name="json">Json</param>
     /// <returns>The value</returns>
-    private static TValue Read<TValue>(string json) => JsonSerializer.Deserialize<TValue>(json)!;
+    private static TValue Read<TValue>(
+        string json) => JsonSerializer.Deserialize<TValue>(json)!;
 }

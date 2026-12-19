@@ -7,16 +7,16 @@ namespace NovaCore.Product.Domain.Definitions;
 
 public sealed class SpecificationDefinition : CatalogEntry
 {
-    /// <summary>Longest unit.</summary>
+    /// <summary>Longest unit</summary>
     public const int MaxUnitLength = 30;
 
-    /// <summary>Group it is listed under.</summary>
+    /// <summary>Group it is listed under</summary>
     public Guid GroupId { get; private set; }
-    /// <summary>Stable key of the specification.</summary>
+    /// <summary>Stable key of the specification</summary>
     public Code Code { get; private set; } = null!;
-    /// <summary>Kind of value it takes.</summary>
+    /// <summary>Kind of value it takes</summary>
     public AttributeDataType DataType { get; private set; }
-    /// <summary>Unit shown after values.</summary>
+    /// <summary>Unit shown after values</summary>
     public string Unit { get; private set; } = string.Empty;
 
     private SpecificationDefinition()
@@ -25,10 +25,10 @@ public sealed class SpecificationDefinition : CatalogEntry
 
     #region Definition
 
-    // What can be said about a product and which values are accepted.
+    // What can be said about a product and which values are accepted
 
     /// <summary>
-    /// Creates an active specification.
+    /// Creates an active specification
     /// </summary>
     /// <param name="groupId">Group id</param>
     /// <param name="code">Code</param>
@@ -61,7 +61,7 @@ public sealed class SpecificationDefinition : CatalogEntry
     }
 
     /// <summary>
-    /// Changes the group and unit.
+    /// Changes the group and unit
     /// </summary>
     /// <param name="groupId">Group id</param>
     /// <param name="unit">Unit</param>
@@ -77,7 +77,7 @@ public sealed class SpecificationDefinition : CatalogEntry
     }
 
     /// <summary>
-    /// Whether a value fits the data type.
+    /// Whether a value fits the data type
     /// </summary>
     /// <param name="value">Value</param>
     /// <returns>True when accepted</returns>
@@ -88,10 +88,21 @@ public sealed class SpecificationDefinition : CatalogEntry
 
         return DataType switch
         {
-            AttributeDataType.Number => long.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out _),
-            AttributeDataType.Decimal => decimal.TryParse(value, NumberStyles.Number, CultureInfo.InvariantCulture, out _),
+            AttributeDataType.Number => long.TryParse(
+                value,
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture,
+                out _),
+            AttributeDataType.Decimal => decimal.TryParse(
+                value,
+                NumberStyles.Number,
+                CultureInfo.InvariantCulture,
+                out _),
             AttributeDataType.Boolean => bool.TryParse(value, out _),
-            AttributeDataType.Date => DateOnly.TryParseExact(value, "yyyy-MM-dd", out _),
+            AttributeDataType.Date => DateOnly.TryParseExact(
+                value,
+                "yyyy-MM-dd",
+                out _),
             _ => true,
         };
     }

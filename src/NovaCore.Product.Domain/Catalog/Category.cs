@@ -2,11 +2,11 @@ namespace NovaCore.Product.Domain.Catalog;
 
 public sealed class Category : CatalogEntry
 {
-    /// <summary>Address of the category.</summary>
-    public Slug Slug { get; private set; } = null!;
-    /// <summary>Category above, null at the top.</summary>
+    /// <summary>Address of the category</summary>
+    public CatalogSlug Slug { get; private set; } = null!;
+    /// <summary>Category above, null at the top</summary>
     public Guid? ParentId { get; private set; }
-    /// <summary>Picture of the category.</summary>
+    /// <summary>Picture of the category</summary>
     public string ImageUrl { get; private set; } = string.Empty;
 
     private Category()
@@ -15,10 +15,10 @@ public sealed class Category : CatalogEntry
 
     #region Definition
 
-    // Address, place in the tree and picture.
+    // Address, place in the tree and picture
 
     /// <summary>
-    /// Creates an active category.
+    /// Creates an active category
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="name">Name</param>
@@ -26,7 +26,7 @@ public sealed class Category : CatalogEntry
     /// <param name="sortOrder">Position</param>
     /// <returns>The category</returns>
     public static Category Create(
-        Slug slug,
+        CatalogSlug slug,
         string name,
         string? description = null,
         int sortOrder = 0)
@@ -45,12 +45,12 @@ public sealed class Category : CatalogEntry
     }
 
     /// <summary>
-    /// Changes the address and picture.
+    /// Changes the address and picture
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="imageUrl">Image url</param>
     public void Present(
-        Slug slug,
+        CatalogSlug slug,
         string? imageUrl)
     {
         Slug = slug;
@@ -58,7 +58,7 @@ public sealed class Category : CatalogEntry
     }
 
     /// <summary>
-    /// Puts the category under another one.
+    /// Puts the category under another one
     /// </summary>
     /// <param name="parentId">Category above</param>
     public void MoveTo(Guid? parentId)

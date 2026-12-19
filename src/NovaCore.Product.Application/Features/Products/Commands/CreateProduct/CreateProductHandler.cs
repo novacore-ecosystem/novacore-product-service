@@ -1,6 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
-using NovaCore.Product.Application.Common;
-
 using Microsoft.Extensions.Options;
 
 namespace NovaCore.Product.Application.Features.Products.Commands.CreateProduct;
@@ -16,13 +13,16 @@ public sealed class CreateProductHandler(
         CreateProductCommand request,
         CancellationToken ct = default)
     {
-        var slug = SlugText.Choose(request.Slug, request.Product.Name);
-        if (await productReadService.IsSlugTakenAsync(slug, ct: ct))
+        var slug = ProductSlug.Create(SlugText.Choose(request.Slug, request.Product.Name));
+        var isSlugTaken = await productReadService.IsSlugTakenAsync(
+            slug,
+            ct: ct);
+        if (isSlugTaken)
         {
             if (!string.IsNullOrWhiteSpace(request.Slug))
                 throw new ConflictException($"The slug '{slug.Value}' is already used.");
 
-            slug = SlugText.Vary(slug);
+            slug = ProductSlug.Create(SlugText.Vary(slug.Value));
         }
 
         var variant = request.Variant ?? ToOnlyVariant(request);
@@ -32,7 +32,9 @@ public sealed class CreateProductHandler(
             productId: null,
             ct);
         if (variant.WarrantyPolicyId is not null)
-            await references.EnsureEntriesAsync<WarrantyPolicy>([variant.WarrantyPolicyId.Value], ct);
+            await references.EnsureEntriesAsync<WarrantyPolicy>(
+                [variant.WarrantyPolicyId.Value],
+                ct);
 
         var product = ProductItem.Create(
             slug,
@@ -45,13 +47,15 @@ public sealed class CreateProductHandler(
     }
 
     /// <summary>
-    /// Builds the single variant of a product sold one way only.
+    /// Builds the single variant of a product sold one way only
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>The variant</returns>
     private VariantData ToOnlyVariant(CreateProductCommand request)
     {
-        var pricing = new Pricing(request.Price, request.Currency ?? settings.Value.DefaultCurrency);
+        var pricing = new Pricing(
+            request.Price,
+            request.Currency ?? settings.Value.DefaultCurrency);
         var tracksStock = request.TracksStock ?? request.Product.Kind == ProductKind.Physical;
 
         return new VariantData(

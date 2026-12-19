@@ -6,40 +6,43 @@ namespace NovaCore.Product.Application.Common;
 internal static class SlugText
 {
     private const int _suffixLength = 6;
+    private const int _maxLength = 200;
 
     /// <summary>
-    /// Takes the given slug, or makes one out of the name.
+    /// Takes the given slug, or makes one out of the name
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <param name="name">Name</param>
     /// <returns>The slug</returns>
-    internal static Slug Choose(
+    internal static string Choose(
         string? slug,
         string? name)
     {
-        var text = string.IsNullOrWhiteSpace(slug) ? FromName(name) : slug;
+        var text = string.IsNullOrWhiteSpace(slug)
+            ? FromName(name)
+            : slug;
 
-        return Slug.Create(text);
+        return text;
     }
 
     /// <summary>
-    /// Makes a slug different from the one already taken.
+    /// Makes a slug different from the one already taken
     /// </summary>
     /// <param name="slug">Slug</param>
     /// <returns>The slug</returns>
-    internal static Slug Vary(Slug slug)
+    internal static string Vary(string slug)
     {
         var suffix = Guid.NewGuid().ToString("N")[.._suffixLength];
-        var room = Slug.MaxLength - _suffixLength - 1;
-        var head = slug.Value.Length > room
-            ? slug.Value[..room].TrimEnd('-')
-            : slug.Value;
+        var room = _maxLength - _suffixLength - 1;
+        var head = slug.Length > room
+            ? slug[..room].TrimEnd('-')
+            : slug;
 
-        return Slug.Create($"{head}-{suffix}");
+        return $"{head}-{suffix}";
     }
 
     /// <summary>
-    /// Writes a name with plain letters, digits and hyphens.
+    /// Writes a name with plain letters, digits and hyphens
     /// </summary>
     /// <param name="name">Name</param>
     /// <returns>The text</returns>
@@ -67,8 +70,8 @@ internal static class SlugText
         if (text.Length == 0)
             return "item";
 
-        return text.Length > Slug.MaxLength
-            ? text[..Slug.MaxLength].TrimEnd('-')
+        return text.Length > _maxLength
+            ? text[.._maxLength].TrimEnd('-')
             : text;
     }
 }

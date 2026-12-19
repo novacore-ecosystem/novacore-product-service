@@ -2,10 +2,10 @@ namespace NovaCore.Product.Domain.Products.Enums;
 
 public enum MediaType : byte
 {
-    /// <summary>Picture.</summary>
+    /// <summary>Picture</summary>
     Image = 1,
-    /// <summary>Video.</summary>
+    /// <summary>Video</summary>
     Video = 2,
-    /// <summary>Downloadable document.</summary>
+    /// <summary>Downloadable document</summary>
     Document = 3,
 }

@@ -1,6 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
-using NovaCore.Product.Application.Common;
-
 namespace NovaCore.Product.Application.Features.Catalog.Commands.UpdateBrand;
 
 public sealed class UpdateBrandHandler(
@@ -13,7 +10,7 @@ public sealed class UpdateBrandHandler(
         var brand = await catalogStore.FindAsync<Brand>(request.Id, ct)
             ?? throw new NotFoundException(nameof(Brand), request.Id);
 
-        var slug = SlugText.Choose(request.Slug, request.Name);
+        var slug = CatalogSlug.Create(SlugText.Choose(request.Slug, request.Name));
         var brands = await catalogStore.ListAsync<Brand>(ct);
         if (brands.Any(x => x.Slug == slug && x.Id != brand.Id))
             throw new ConflictException($"The slug '{slug.Value}' is already used.");

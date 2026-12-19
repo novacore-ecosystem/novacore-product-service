@@ -6,18 +6,22 @@ public sealed class OptionDefinitionConfig : IEntityTypeConfiguration<OptionDefi
     {
         builder.ConfigureEntry("option_definitions");
 
-        builder.Property(x => x.Code)
+        builder
+            .Property(x => x.Code)
             .HasCodeColumn();
 
-        builder.HasMany(x => x.Values)
+        builder
+            .HasMany(x => x.Values)
             .WithOne()
             .HasForeignKey(x => x.OptionDefinitionId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.Navigation(x => x.Values)
+        builder
+            .Navigation(x => x.Values)
             .AutoInclude();
 
-        builder.HasIndex(x => x.Code)
+        builder
+            .HasIndex(x => x.Code)
             .IsUnique();
     }
 }

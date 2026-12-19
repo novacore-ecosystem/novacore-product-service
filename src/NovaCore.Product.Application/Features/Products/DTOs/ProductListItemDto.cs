@@ -11,7 +11,7 @@ public sealed record ProductListItemDto(
     PriceSummary Pricing)
 {
     /// <summary>
-    /// Maps a product for the management list.
+    /// Maps a product for the management list
     /// </summary>
     /// <param name="product">Product</param>
     /// <returns>The DTO</returns>

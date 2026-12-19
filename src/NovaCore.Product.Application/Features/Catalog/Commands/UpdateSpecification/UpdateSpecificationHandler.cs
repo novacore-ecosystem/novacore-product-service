@@ -1,5 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
-
 namespace NovaCore.Product.Application.Features.Catalog.Commands.UpdateSpecification;
 
 public sealed class UpdateSpecificationHandler(
@@ -9,9 +7,13 @@ public sealed class UpdateSpecificationHandler(
         UpdateSpecificationCommand request,
         CancellationToken ct = default)
     {
-        var specification = await catalogStore.FindAsync<SpecificationDefinition>(request.Id, ct)
+        var specification = await catalogStore.FindAsync<SpecificationDefinition>(
+            request.Id,
+            ct)
             ?? throw new NotFoundException(nameof(SpecificationDefinition), request.Id);
-        var group = await catalogStore.FindAsync<SpecificationGroup>(request.GroupId, ct)
+        var group = await catalogStore.FindAsync<SpecificationGroup>(
+            request.GroupId,
+            ct)
             ?? throw new NotFoundException(nameof(SpecificationGroup), request.GroupId);
 
         specification.Describe(

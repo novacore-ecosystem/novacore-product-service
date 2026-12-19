@@ -7,6 +7,20 @@ namespace NovaCore.Product.API.Endpoints.Public;
 
 public sealed class SearchPublicProductsEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Search Public Products API",
+        "",
+        "## User story",
+        "As a customer, I search the published products.",
+        "",
+        "## Notes",
+        "- Public endpoint.",
+        "- Filter by `text`, `kind`, `brandId`, `categoryId`, `collectionId`, `tagId` and `isFeatured`; `language` selects translations. `page` starts at 1.",
+        "",
+        "## Values",
+        "- `kind`: `Physical` | `Digital` | `Service` | `Subscription`",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapGet("/public/products", async (
@@ -33,7 +47,9 @@ public sealed class SearchPublicProductsEndpoint : ICarterModule
                 IsFeatured: isFeatured,
                 Page: page ?? 1,
                 PageSize: pageSize ?? 20);
-            var query = new SearchPublishedProductsQuery(filter, language);
+            var query = new SearchPublishedProductsQuery(
+                filter,
+                language);
             var result = await sender.Send(query, ct);
             return ApiResponse<PaginatedResult<PublishedProductListItemDto>>.Ok(result);
         })
@@ -41,6 +57,7 @@ public sealed class SearchPublicProductsEndpoint : ICarterModule
         .AllowAnonymous()
         .WithSummary("Product_SearchPublicProducts")
         .WithDisplayName("Search Public Products API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<PaginatedResult<PublishedProductListItemDto>>>();
     }
 }

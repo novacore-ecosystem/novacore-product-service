@@ -19,7 +19,7 @@ public sealed record ProductSearchDocument(
     int SortOrder)
 {
     /// <summary>
-    /// Copies what a product is searched by.
+    /// Copies what a product is searched by
     /// </summary>
     /// <param name="product">Product</param>
     /// <returns>The document</returns>

@@ -8,19 +8,23 @@ public sealed class ProductSpecificationConfig : IEntityTypeConfiguration<Produc
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Value)
+        builder
+            .Property(x => x.Value)
             .HasMaxLength(ProductSpecification.MaxValueLength)
             .IsRequired();
 
-        builder.HasOne<SpecificationDefinition>()
+        builder
+            .HasOne<SpecificationDefinition>()
             .WithMany()
             .HasForeignKey(x => x.DefinitionId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => new { x.ProductId, x.DefinitionId })
+        builder
+            .HasIndex(x => new { x.ProductId, x.DefinitionId })
             .IsUnique();
 
         builder.ConfigureCommonFields();

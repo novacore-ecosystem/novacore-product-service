@@ -2,13 +2,13 @@ namespace NovaCore.Product.Domain.Products;
 
 public sealed class ProductOption : BaseEntity<Guid>, IAuditable
 {
-    /// <summary>Product that offers the choice.</summary>
+    /// <summary>Product that offers the choice</summary>
     public Guid ProductId { get; private set; }
-    /// <summary>Choice being offered.</summary>
+    /// <summary>Choice being offered</summary>
     public Guid OptionDefinitionId { get; private set; }
-    /// <summary>Values offered for it.</summary>
+    /// <summary>Values offered for it</summary>
     public List<Guid> ValueIds { get; private set; } = [];
-    /// <summary>Order of the choices.</summary>
+    /// <summary>Order of the choices</summary>
     public int SortOrder { get; private set; }
 
     private ProductOption()
@@ -16,7 +16,7 @@ public sealed class ProductOption : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Creates an option of a product.
+    /// Creates an option of a product
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <param name="optionDefinitionId">Option definition id</param>

@@ -1,5 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
-
 namespace NovaCore.Product.Application.Features.Catalog.Commands.UpdateWarranty;
 
 public sealed class UpdateWarrantyHandler(
@@ -9,7 +7,9 @@ public sealed class UpdateWarrantyHandler(
         UpdateWarrantyCommand request,
         CancellationToken ct = default)
     {
-        var warranty = await catalogStore.FindAsync<WarrantyPolicy>(request.Id, ct)
+        var warranty = await catalogStore.FindAsync<WarrantyPolicy>(
+            request.Id,
+            ct)
             ?? throw new NotFoundException(nameof(WarrantyPolicy), request.Id);
 
         warranty.Describe(

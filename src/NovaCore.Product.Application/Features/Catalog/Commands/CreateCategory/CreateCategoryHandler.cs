@@ -1,5 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
-using NovaCore.Product.Application.Common;
 using NovaCore.Product.Application.Features.Catalog.Common;
 
 namespace NovaCore.Product.Application.Features.Catalog.Commands.CreateCategory;
@@ -11,7 +9,7 @@ public sealed class CreateCategoryHandler(
         CreateCategoryCommand request,
         CancellationToken ct = default)
     {
-        var slug = SlugText.Choose(request.Slug, request.Name);
+        var slug = CatalogSlug.Create(SlugText.Choose(request.Slug, request.Name));
         var categories = await catalogStore.ListAsync<Category>(ct);
         CategoryRules.EnsureSlugFree(
             categories,

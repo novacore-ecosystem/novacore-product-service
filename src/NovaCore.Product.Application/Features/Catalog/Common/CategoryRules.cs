@@ -3,14 +3,14 @@ namespace NovaCore.Product.Application.Features.Catalog.Common;
 internal static class CategoryRules
 {
     /// <summary>
-    /// Stops two categories at one address.
+    /// Stops two categories at one address
     /// </summary>
     /// <param name="categories">Every category</param>
     /// <param name="slug">Slug</param>
     /// <param name="exceptId">Category that may keep it</param>
     internal static void EnsureSlugFree(
         IReadOnlyList<Category> categories,
-        Slug slug,
+        CatalogSlug slug,
         Guid? exceptId)
     {
         if (categories.Any(x => x.Slug == slug && x.Id != exceptId))
@@ -18,7 +18,7 @@ internal static class CategoryRules
     }
 
     /// <summary>
-    /// Stops an unknown parent and a tree that loops.
+    /// Stops an unknown parent and a tree that loops
     /// </summary>
     /// <param name="categories">Every category</param>
     /// <param name="parentId">Wanted parent</param>

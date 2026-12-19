@@ -19,7 +19,8 @@ public sealed class SetBundleItemsHandlerTests
             .ReturnsForAnyArgs(true);
         var command = Command(new BundleLineInput(Guid.NewGuid(), 1));
 
-        await Should.ThrowAsync<ConflictException>(() => Handler().Handle(command));
+        await Should.ThrowAsync<ConflictException>(() => Handler()
+            .Handle(command));
     }
 
     [Fact]
@@ -30,7 +31,8 @@ public sealed class SetBundleItemsHandlerTests
             .ReturnsForAnyArgs([]);
         var command = Command(new BundleLineInput(Guid.NewGuid(), 1));
 
-        await Should.ThrowAsync<NotFoundException>(() => Handler().Handle(command));
+        await Should.ThrowAsync<NotFoundException>(() => Handler()
+            .Handle(command));
     }
 
     private static SetBundleItemsCommand Command(BundleLineInput line)
@@ -41,8 +43,12 @@ public sealed class SetBundleItemsHandlerTests
 
     private SetBundleItemsHandler Handler()
     {
-        var references = new ProductReferences(Substitute.For<ICatalogStore>(), _readService);
-        var publisher = new ProductChangePublisher(_readService, Substitute.For<IEventOutbox>());
+        var references = new ProductReferences(
+            Substitute.For<ICatalogStore>(),
+            _readService);
+        var publisher = new ProductChangePublisher(
+            _readService,
+            Substitute.For<IEventOutbox>());
 
         return new SetBundleItemsHandler(
             _readService,

@@ -1,6 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
-using NovaCore.Product.Application.Common;
-
 namespace NovaCore.Product.Application.Features.Catalog.Commands.UpdateTag;
 
 public sealed class UpdateTagHandler(
@@ -13,7 +10,7 @@ public sealed class UpdateTagHandler(
         var tag = await catalogStore.FindAsync<Tag>(request.Id, ct)
             ?? throw new NotFoundException(nameof(Tag), request.Id);
 
-        var slug = SlugText.Choose(request.Slug, request.Name);
+        var slug = CatalogSlug.Create(SlugText.Choose(request.Slug, request.Name));
         var tags = await catalogStore.ListAsync<Tag>(ct);
         if (tags.Any(x => x.Slug == slug && x.Id != tag.Id))
             throw new ConflictException($"The slug '{slug.Value}' is already used.");

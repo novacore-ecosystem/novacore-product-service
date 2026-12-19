@@ -1,5 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
-
 namespace NovaCore.Product.Application.Features.Catalog.Commands.UpdateOptionValue;
 
 public sealed class UpdateOptionValueHandler(
@@ -9,7 +7,9 @@ public sealed class UpdateOptionValueHandler(
         UpdateOptionValueCommand request,
         CancellationToken ct = default)
     {
-        var option = await catalogStore.FindAsync<OptionDefinition>(request.OptionId, ct)
+        var option = await catalogStore.FindAsync<OptionDefinition>(
+            request.OptionId,
+            ct)
             ?? throw new NotFoundException(nameof(OptionDefinition), request.OptionId);
 
         option.ChangeValue(

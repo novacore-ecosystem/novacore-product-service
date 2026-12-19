@@ -1,6 +1,3 @@
-using NovaCore.Product.Application.Abstractions.Persistence;
-using NovaCore.Product.Application.Common;
-
 namespace NovaCore.Product.Application.Features.Products.Commands.UpdateProduct;
 
 public sealed class UpdateProductHandler(
@@ -18,7 +15,7 @@ public sealed class UpdateProductHandler(
 
         var slug = string.IsNullOrWhiteSpace(request.Slug)
             ? product.Slug
-            : Domain.ValueObjects.Slug.Create(request.Slug);
+            : ProductSlug.Create(request.Slug);
         var taken = await productReadService.IsSlugTakenAsync(
             slug,
             product.Id,

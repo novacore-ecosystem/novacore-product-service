@@ -7,7 +7,7 @@ namespace NovaCore.Product.Infrastructure.Search;
 public static class SearchExtensions
 {
     /// <summary>
-    /// Registers how products are searched.
+    /// Registers how products are searched
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -41,7 +41,7 @@ public static class SearchExtensions
     }
 
     /// <summary>
-    /// Whether Elasticsearch is in use.
+    /// Whether Elasticsearch is in use
     /// </summary>
     /// <param name="configuration">Configuration</param>
     /// <returns>True when enabled</returns>

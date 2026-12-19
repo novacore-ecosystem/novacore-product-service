@@ -19,7 +19,7 @@ public sealed class ProductWriteService(
 
     public async Task UpdateDetailsAsync(
         Guid id,
-        Slug slug,
+        ProductSlug slug,
         ProductData data,
         bool isFeatured,
         CancellationToken ct = default)

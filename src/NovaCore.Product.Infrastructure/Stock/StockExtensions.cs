@@ -7,7 +7,7 @@ namespace NovaCore.Product.Infrastructure.Stock;
 public static class StockExtensions
 {
     /// <summary>
-    /// Registers how stock is read.
+    /// Registers how stock is read
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -28,14 +28,15 @@ public static class StockExtensions
             throw new InvalidOperationException("Inventory needs an http or https Address and a ServiceKey, or Inventory:Enabled set to false.");
 
         services.Configure<StockSettings>(section);
-        services.AddGrpcClient<InventoryGrpcService.InventoryGrpcServiceClient>(new Uri(settings.Address));
+        services.AddGrpcClient<InventoryGrpcService.InventoryGrpcServiceClient>(
+            new Uri(settings.Address));
         services.AddScoped<IStockReader, InventoryStockReader>();
 
         return services;
     }
 
     /// <summary>
-    /// Whether the enabled lookup can reach the inventory service.
+    /// Whether the enabled lookup can reach the inventory service
     /// </summary>
     /// <param name="settings">Settings</param>
     /// <returns>True when complete</returns>
@@ -44,11 +45,14 @@ public static class StockExtensions
             && !string.IsNullOrWhiteSpace(settings.ServiceKey);
 
     /// <summary>
-    /// Whether an address is an HTTP URL.
+    /// Whether an address is an HTTP URL
     /// </summary>
     /// <param name="address">Address</param>
     /// <returns>True for http and https</returns>
     private static bool IsHttpUrl(string address)
-        => Uri.TryCreate(address, UriKind.Absolute, out var uri)
+        => Uri.TryCreate(
+            address,
+            UriKind.Absolute,
+            out var uri)
             && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
 }

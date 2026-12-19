@@ -6,18 +6,22 @@ public sealed class CategoryConfig : IEntityTypeConfiguration<Category>
     {
         builder.ConfigureEntry("categories");
 
-        builder.Property(x => x.Slug)
+        builder
+            .Property(x => x.Slug)
             .HasSlugColumn();
 
-        builder.Property(x => x.ImageUrl)
+        builder
+            .Property(x => x.ImageUrl)
             .HasMaxLength(2000);
 
-        builder.HasOne<Category>()
+        builder
+            .HasOne<Category>()
             .WithMany()
             .HasForeignKey(x => x.ParentId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => x.Slug)
+        builder
+            .HasIndex(x => x.Slug)
             .IsUnique();
     }
 }

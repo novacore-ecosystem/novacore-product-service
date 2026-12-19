@@ -3,7 +3,7 @@ namespace NovaCore.Product.Persistence.Configs;
 internal static class CatalogEntryConfig
 {
     /// <summary>
-    /// Maps what every catalog entry has.
+    /// Maps what every catalog entry has
     /// </summary>
     /// <param name="builder">Builder</param>
     /// <param name="table">Table name</param>
@@ -16,45 +16,69 @@ internal static class CatalogEntryConfig
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Name)
+        builder
+            .Property(x => x.Name)
             .HasMaxLength(CatalogEntry.MaxNameLength)
             .IsRequired();
 
-        builder.Property(x => x.Description)
+        builder
+            .Property(x => x.Description)
             .HasMaxLength(CatalogEntry.MaxDescriptionLength);
 
-        builder.Property(x => x.Translations)
+        builder
+            .Property(x => x.Translations)
             .HasJsonColumn();
 
         builder.ConfigureCommonFields();
     }
 
     /// <summary>
-    /// Maps a unique address.
+    /// Maps a unique address
     /// </summary>
     /// <param name="property">Property</param>
     /// <returns>The same property</returns>
-    internal static PropertyBuilder<Slug> HasSlugColumn(this PropertyBuilder<Slug> property)
+    internal static PropertyBuilder<CatalogSlug> HasSlugColumn(
+        this PropertyBuilder<CatalogSlug> property)
     {
         property
             .HasConversion(
                 x => x.Value,
-                x => Slug.Create(x))
-            .HasMaxLength(Slug.MaxLength)
+                x => CatalogSlug.Create(x))
+            .HasMaxLength(CatalogSlug.MaxLength)
             .IsRequired();
 
         return property;
     }
 
     /// <summary>
-    /// Maps a stable key.
+    /// Maps a unique address
     /// </summary>
     /// <param name="property">Property</param>
     /// <returns>The same property</returns>
-    internal static PropertyBuilder<Code> HasCodeColumn(this PropertyBuilder<Code> property)
+    internal static PropertyBuilder<ProductSlug> HasSlugColumn(
+        this PropertyBuilder<ProductSlug> property)
+    {
+        property
+            .HasConversion(
+                x => x.Value,
+                x => ProductSlug.Create(x))
+            .HasMaxLength(ProductSlug.MaxLength)
+            .IsRequired();
+
+        return property;
+    }
+
+    /// <summary>
+    /// Maps a stable key
+    /// </summary>
+    /// <param name="property">Property</param>
+    /// <returns>The same property</returns>
+    internal static PropertyBuilder<Code> HasCodeColumn(
+        this PropertyBuilder<Code> property)
     {
         property
             .HasConversion(

@@ -14,7 +14,7 @@ public sealed record BrandDto(
     IReadOnlyDictionary<string, Translation> Translations)
 {
     /// <summary>
-    /// Maps an entry.
+    /// Maps an entry
     /// </summary>
     /// <param name="brand">Entry</param>
     /// <returns>The DTO</returns>

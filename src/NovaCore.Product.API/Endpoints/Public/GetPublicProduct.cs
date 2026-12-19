@@ -5,6 +5,18 @@ namespace NovaCore.Product.API.Endpoints.Public;
 
 public sealed class GetPublicProductEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Get Public Product API",
+        "",
+        "## User story",
+        "As a customer, I open a product page by its slug.",
+        "",
+        "## Notes",
+        "- Public endpoint.",
+        "- Route values: `slug`.",
+        "- Only published products are returned; others return 404. `language` selects the translation.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapGet("/public/products/{slug}", async (
@@ -21,6 +33,7 @@ public sealed class GetPublicProductEndpoint : ICarterModule
         .AllowAnonymous()
         .WithSummary("Product_GetPublicProduct")
         .WithDisplayName("Get Public Product API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<PublishedProductDto>>();
     }
 }

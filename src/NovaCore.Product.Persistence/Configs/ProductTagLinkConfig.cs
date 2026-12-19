@@ -8,15 +8,18 @@ public sealed class ProductTagLinkConfig : IEntityTypeConfiguration<ProductTagLi
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.HasOne<Tag>()
+        builder
+            .HasOne<Tag>()
             .WithMany()
             .HasForeignKey(x => x.TagId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => new { x.ProductId, x.TagId })
+        builder
+            .HasIndex(x => new { x.ProductId, x.TagId })
             .IsUnique();
     }
 }

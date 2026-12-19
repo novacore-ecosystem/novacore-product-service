@@ -4,17 +4,17 @@ namespace NovaCore.Product.Domain.Products;
 
 public sealed class ProductBundleItem : BaseEntity<Guid>, IAuditable
 {
-    /// <summary>Variant that is the bundle.</summary>
+    /// <summary>Variant that is the bundle</summary>
     public Guid VariantId { get; private set; }
-    /// <summary>Product of the part.</summary>
+    /// <summary>Product of the part</summary>
     public Guid ComponentProductId { get; private set; }
-    /// <summary>Variant of the part.</summary>
+    /// <summary>Variant of the part</summary>
     public Guid ComponentVariantId { get; private set; }
-    /// <summary>How many of the part.</summary>
+    /// <summary>How many of the part</summary>
     public int Quantity { get; private set; }
-    /// <summary>What the part is for, such as a step.</summary>
+    /// <summary>What the part is for, such as a step</summary>
     public string Note { get; private set; } = string.Empty;
-    /// <summary>Order of the parts.</summary>
+    /// <summary>Order of the parts</summary>
     public int SortOrder { get; private set; }
 
     private ProductBundleItem()
@@ -22,7 +22,7 @@ public sealed class ProductBundleItem : BaseEntity<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Creates a part of a bundle.
+    /// Creates a part of a bundle
     /// </summary>
     /// <param name="variantId">Bundle variant id</param>
     /// <param name="data">Data</param>

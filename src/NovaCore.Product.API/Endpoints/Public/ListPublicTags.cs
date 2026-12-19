@@ -5,6 +5,16 @@ namespace NovaCore.Product.API.Endpoints.Public;
 
 public sealed class ListPublicTagsEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# List Public Tags API",
+        "",
+        "## User story",
+        "As a customer, I see the active tags.",
+        "",
+        "## Notes",
+        "- Public endpoint.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapGet("/public/tags", async (
@@ -19,6 +29,7 @@ public sealed class ListPublicTagsEndpoint : ICarterModule
         .AllowAnonymous()
         .WithSummary("Product_ListPublicTags")
         .WithDisplayName("List Public Tags API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<IReadOnlyList<TagDto>>>();
     }
 }

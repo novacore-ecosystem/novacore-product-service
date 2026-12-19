@@ -8,25 +8,29 @@ public sealed class ProductMediaConfig : IEntityTypeConfiguration<ProductMedia>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Type)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+        builder
+            .Property(x => x.Type)
             .IsRequired();
 
-        builder.Property(x => x.Url)
+        builder
+            .Property(x => x.Url)
             .HasMaxLength(2000)
             .IsRequired();
 
-        builder.Property(x => x.ThumbnailUrl)
+        builder
+            .Property(x => x.ThumbnailUrl)
             .HasMaxLength(2000);
 
-        builder.Property(x => x.Alt)
+        builder
+            .Property(x => x.Alt)
             .HasMaxLength(ProductMedia.MaxTextLength);
 
-        builder.Property(x => x.Title)
+        builder
+            .Property(x => x.Title)
             .HasMaxLength(ProductMedia.MaxTextLength);
 
         builder.HasIndex(x => x.ProductId);

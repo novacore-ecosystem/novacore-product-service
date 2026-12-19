@@ -7,8 +7,8 @@ using NovaCore.Product.DbMigrator.Hosting;
 using NovaCore.Product.Infrastructure.Tenancy;
 using NovaCore.Product.Persistence.Engine;
 
-var environmentName = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT") ?? "Production";
-var configuration = await ConfigurationEngine.BuildConfigurationAsync(environmentName);
+var environmentName = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT") ?? "Development";
+var configuration = ConfigurationEngine.BuildConfiguration(environmentName);
 var services = ConfigurationEngine.BuildServices(configuration);
 services.AddMigration(
     new ConfigurationMigrationSettings(configuration),
@@ -23,7 +23,10 @@ services.AddMigration(
                 tenantId,
                 async (scope, token) =>
                 {
-                    await scope.GetRequiredService<ProductDbContext>().Database.MigrateAsync(token);
+                    await scope
+                        .GetRequiredService<ProductDbContext>()
+                        .Database
+                        .MigrateAsync(token);
                 },
                 ct);
         }
@@ -32,7 +35,8 @@ services.AddMigration(
 
 await using var provider = services.BuildServiceProvider();
 var logger = provider.GetRequiredService<ILogger<Program>>();
-logger.LogInformation("Product.DbMigrator starting (environment: {Environment})", environmentName);
+logger.LogInformation("Product.DbMigrator starting (environment: {Environment})",
+    environmentName);
 
 if (!await provider.RunMigrationsAsync())
 {

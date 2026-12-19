@@ -10,7 +10,7 @@ public sealed record SpecificationGroupDto(
     IReadOnlyDictionary<string, Translation> Translations)
 {
     /// <summary>
-    /// Maps an entry.
+    /// Maps an entry
     /// </summary>
     /// <param name="group">Entry</param>
     /// <returns>The DTO</returns>

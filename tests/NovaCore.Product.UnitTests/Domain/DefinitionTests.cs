@@ -2,7 +2,10 @@ using NovaCore.BuildingBlock.Domain.Exceptions;
 using NovaCore.Product.Domain.Catalog;
 using NovaCore.Product.Domain.Definitions;
 using NovaCore.Product.Domain.Definitions.Enums;
-using NovaCore.Product.Domain.ValueObjects;
+using NovaCore.Product.Domain.Catalog.ValueObjects;
+using NovaCore.Product.Domain.Common;
+using NovaCore.Product.Domain.Definitions.ValueObjects;
+using NovaCore.Product.Domain.Products.ValueObjects;
 
 namespace NovaCore.Product.UnitTests.Domain;
 
@@ -47,8 +50,11 @@ public class DefinitionTests
     [Fact]
     public void Translations_are_limited_to_supported_languages()
     {
-        var category = Category.Create(Slug.Create("hair"), "Hair");
-        var translations = new Dictionary<string, Translation> { ["xx"] = new("Tóc") };
+        var category = Category.Create(CatalogSlug.Create("hair"), "Hair");
+        var translations = new Dictionary<string, Translation>
+        {
+            ["xx"] = new("Tóc"),
+        };
 
         Should.Throw<InvalidArgumentException>(() => category.Translate(translations));
     }

@@ -8,7 +8,7 @@ public sealed record OptionValueDto(
     IReadOnlyDictionary<string, Translation> Translations)
 {
     /// <summary>
-    /// Maps a value.
+    /// Maps a value
     /// </summary>
     /// <param name="value">Value</param>
     /// <returns>The DTO</returns>
@@ -32,7 +32,7 @@ public sealed record OptionDto(
     IReadOnlyDictionary<string, Translation> Translations)
 {
     /// <summary>
-    /// Maps a choice with its values.
+    /// Maps a choice with its values
     /// </summary>
     /// <param name="option">Choice</param>
     /// <returns>The DTO</returns>

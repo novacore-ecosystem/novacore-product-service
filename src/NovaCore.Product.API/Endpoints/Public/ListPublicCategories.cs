@@ -5,6 +5,16 @@ namespace NovaCore.Product.API.Endpoints.Public;
 
 public sealed class ListPublicCategoriesEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# List Public Categories API",
+        "",
+        "## User story",
+        "As a customer, I browse the active categories.",
+        "",
+        "## Notes",
+        "- Public endpoint.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapGet("/public/categories", async (
@@ -19,6 +29,7 @@ public sealed class ListPublicCategoriesEndpoint : ICarterModule
         .AllowAnonymous()
         .WithSummary("Product_ListPublicCategories")
         .WithDisplayName("List Public Categories API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<IReadOnlyList<CategoryDto>>>();
     }
 }

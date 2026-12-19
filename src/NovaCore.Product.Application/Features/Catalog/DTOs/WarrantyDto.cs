@@ -12,7 +12,7 @@ public sealed record WarrantyDto(
     IReadOnlyDictionary<string, Translation> Translations)
 {
     /// <summary>
-    /// Maps an entry.
+    /// Maps an entry
     /// </summary>
     /// <param name="warranty">Entry</param>
     /// <returns>The DTO</returns>

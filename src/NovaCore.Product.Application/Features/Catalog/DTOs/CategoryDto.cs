@@ -12,7 +12,7 @@ public sealed record CategoryDto(
     IReadOnlyDictionary<string, Translation> Translations)
 {
     /// <summary>
-    /// Maps an entry.
+    /// Maps an entry
     /// </summary>
     /// <param name="category">Entry</param>
     /// <returns>The DTO</returns>

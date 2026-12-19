@@ -13,7 +13,7 @@ public sealed record CollectionDto(
     IReadOnlyDictionary<string, Translation> Translations)
 {
     /// <summary>
-    /// Maps an entry.
+    /// Maps an entry
     /// </summary>
     /// <param name="collection">Entry</param>
     /// <returns>The DTO</returns>

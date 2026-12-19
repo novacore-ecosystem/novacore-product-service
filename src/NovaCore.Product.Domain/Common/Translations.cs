@@ -5,13 +5,15 @@ namespace NovaCore.Product.Domain.Common;
 internal static class Translations
 {
     /// <summary>
-    /// Checks the languages and names of translations.
+    /// Checks the languages and names of translations
     /// </summary>
     /// <param name="values">Translations by language</param>
     /// <returns>The translations with lowercase languages</returns>
-    internal static Dictionary<string, Translation> Normalize(IReadOnlyDictionary<string, Translation>? values)
+    internal static Dictionary<string, Translation> Normalize(
+        IReadOnlyDictionary<string, Translation>? values)
     {
-        var result = new Dictionary<string, Translation>(StringComparer.Ordinal);
+        var result = new Dictionary<string, Translation>(
+            StringComparer.Ordinal);
         foreach (var (language, translation) in values ?? new Dictionary<string, Translation>())
         {
             var code = language.Trim().ToLowerInvariant();

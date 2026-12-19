@@ -7,7 +7,7 @@ public sealed record StockDto(
     int? Quantity)
 {
     /// <summary>
-    /// Describes what is known about the stock of a variant.
+    /// Describes what is known about the stock of a variant
     /// </summary>
     /// <param name="variant">Variant</param>
     /// <param name="levels">Levels by variant id</param>
@@ -20,6 +20,10 @@ public sealed record StockDto(
         if (level is null)
             return new(variant.TracksStock || variant.IsBundle, null);
 
-        return new(level.IsTracked, level.IsTracked ? level.Quantity : null);
+        return new(
+            level.IsTracked,
+            level.IsTracked
+                ? level.Quantity
+                : null);
     }
 }

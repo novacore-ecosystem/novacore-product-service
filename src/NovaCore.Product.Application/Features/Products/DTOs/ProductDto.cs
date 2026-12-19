@@ -31,7 +31,7 @@ public sealed record VariantDto(
     StockDto Stock)
 {
     /// <summary>
-    /// Maps a variant.
+    /// Maps a variant
     /// </summary>
     /// <param name="variant">Variant</param>
     /// <param name="levels">Levels by variant id</param>
@@ -83,7 +83,7 @@ public sealed record MediaDto(
     bool IsPrimary)
 {
     /// <summary>
-    /// Maps a gallery entry.
+    /// Maps a gallery entry
     /// </summary>
     /// <param name="media">Media</param>
     /// <returns>The DTO</returns>
@@ -123,7 +123,7 @@ public sealed record ProductDto(
     IReadOnlyList<RelationData> Relations)
 {
     /// <summary>
-    /// Maps a product with everything it has.
+    /// Maps a product with everything it has
     /// </summary>
     /// <param name="product">Product</param>
     /// <param name="levels">Levels by variant id</param>

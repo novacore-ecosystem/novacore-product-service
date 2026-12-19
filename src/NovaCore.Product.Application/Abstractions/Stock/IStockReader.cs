@@ -7,7 +7,7 @@ public sealed record StockLevel(
 public interface IStockReader
 {
     /// <summary>
-    /// Reads what is available per variant.
+    /// Reads what is available per variant
     /// </summary>
     /// <param name="variantIds">Variant ids</param>
     /// <returns>Levels by variant id; empty when stock cannot be read</returns>

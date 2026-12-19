@@ -6,23 +6,26 @@ public sealed class SpecificationDefinitionConfig : IEntityTypeConfiguration<Spe
     {
         builder.ConfigureEntry("specification_definitions");
 
-        builder.Property(x => x.Code)
+        builder
+            .Property(x => x.Code)
             .HasCodeColumn();
 
-        builder.Property(x => x.DataType)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+        builder
+            .Property(x => x.DataType)
             .IsRequired();
 
-        builder.Property(x => x.Unit)
+        builder
+            .Property(x => x.Unit)
             .HasMaxLength(SpecificationDefinition.MaxUnitLength);
 
-        builder.HasOne<SpecificationGroup>()
+        builder
+            .HasOne<SpecificationGroup>()
             .WithMany()
             .HasForeignKey(x => x.GroupId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => x.Code)
+        builder
+            .HasIndex(x => x.Code)
             .IsUnique();
     }
 }

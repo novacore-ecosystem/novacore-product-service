@@ -6,13 +6,16 @@ public sealed class CollectionConfig : IEntityTypeConfiguration<Collection>
     {
         builder.ConfigureEntry("collections");
 
-        builder.Property(x => x.Slug)
+        builder
+            .Property(x => x.Slug)
             .HasSlugColumn();
 
-        builder.Property(x => x.BannerUrl)
+        builder
+            .Property(x => x.BannerUrl)
             .HasMaxLength(2000);
 
-        builder.HasIndex(x => x.Slug)
+        builder
+            .HasIndex(x => x.Slug)
             .IsUnique();
     }
 }
