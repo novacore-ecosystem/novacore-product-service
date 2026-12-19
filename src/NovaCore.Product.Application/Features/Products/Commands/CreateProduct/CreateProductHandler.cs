@@ -13,7 +13,7 @@ public sealed class CreateProductHandler(
         CreateProductCommand request,
         CancellationToken ct = default)
     {
-        var slug = SlugText.Choose(request.Slug, request.Product.Name);
+        var slug = ProductSlug.Create(SlugText.Choose(request.Slug, request.Product.Name));
         var isSlugTaken = await productReadService.IsSlugTakenAsync(
             slug,
             ct: ct);
@@ -22,7 +22,7 @@ public sealed class CreateProductHandler(
             if (!string.IsNullOrWhiteSpace(request.Slug))
                 throw new ConflictException($"The slug '{slug.Value}' is already used.");
 
-            slug = SlugText.Vary(slug);
+            slug = ProductSlug.Create(SlugText.Vary(slug.Value));
         }
 
         var variant = request.Variant ?? ToOnlyVariant(request);

@@ -18,7 +18,7 @@ public interface IProductReadService
     /// <param name="slug">Slug</param>
     /// <returns>The product, or null</returns>
     Task<ProductItem?> FindBySlugAsync(
-        Slug slug,
+        ProductSlug slug,
         CancellationToken ct = default);
 
     /// <summary>
@@ -57,7 +57,7 @@ public interface IProductReadService
     /// <param name="exceptProductId">Product allowed to use it</param>
     /// <returns>True when taken</returns>
     Task<bool> IsSlugTakenAsync(
-        Slug slug,
+        ProductSlug slug,
         Guid? exceptProductId = null,
         CancellationToken ct = default);
 

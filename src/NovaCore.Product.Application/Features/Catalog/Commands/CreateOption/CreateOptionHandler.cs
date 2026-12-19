@@ -7,7 +7,7 @@ public sealed class CreateOptionHandler(
         CreateOptionCommand request,
         CancellationToken ct = default)
     {
-        var code = Domain.ValueObjects.Code.Create(request.Code);
+        var code = Code.Create(request.Code);
         var options = await catalogStore.ListAsync<OptionDefinition>(ct);
         if (options.Any(x => x.Code == code))
             throw new ConflictException($"The code '{code.Value}' is already used.");
@@ -20,7 +20,7 @@ public sealed class CreateOptionHandler(
         option.Translate(request.Translations);
         foreach (var value in request.Values ?? [])
         {
-            var valueCode = Domain.ValueObjects.Code.Create(value.Code);
+            var valueCode = Code.Create(value.Code);
             option.AddValue(
                 valueCode,
                 value.Name,

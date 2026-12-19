@@ -3,7 +3,7 @@ namespace NovaCore.Product.Domain.Catalog;
 public sealed class Collection : CatalogEntry
 {
     /// <summary>Address of the collection</summary>
-    public Slug Slug { get; private set; } = null!;
+    public CatalogSlug Slug { get; private set; } = null!;
     /// <summary>Banner picture</summary>
     public string BannerUrl { get; private set; } = string.Empty;
     /// <summary>When it starts to show</summary>
@@ -28,7 +28,7 @@ public sealed class Collection : CatalogEntry
     /// <param name="sortOrder">Position</param>
     /// <returns>The collection</returns>
     public static Collection Create(
-        Slug slug,
+        CatalogSlug slug,
         string name,
         string? description = null,
         int sortOrder = 0)
@@ -54,7 +54,7 @@ public sealed class Collection : CatalogEntry
     /// <param name="startAt">Start time</param>
     /// <param name="endAt">End time</param>
     public void Present(
-        Slug slug,
+        CatalogSlug slug,
         string? bannerUrl,
         DateTime? startAt,
         DateTime? endAt)

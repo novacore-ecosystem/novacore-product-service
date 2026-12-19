@@ -9,7 +9,9 @@ using NovaCore.Product.Application.Features.Products.Commands.CreateProduct;
 using NovaCore.Product.Domain.Products;
 using NovaCore.Product.Domain.Products.Enums;
 using NovaCore.Product.Domain.Products.ValueObjects;
-using NovaCore.Product.Domain.ValueObjects;
+using NovaCore.Product.Domain.Catalog.ValueObjects;
+using NovaCore.Product.Domain.Common;
+using NovaCore.Product.Domain.Definitions.ValueObjects;
 
 namespace NovaCore.Product.UnitTests.Application;
 
@@ -81,7 +83,7 @@ public sealed class CreateProductHandlerTests
     {
         _readService
             .IsSlugTakenAsync(
-                Arg.Any<Slug>(),
+                Arg.Any<ProductSlug>(),
                 Arg.Any<Guid?>(),
                 Arg.Any<CancellationToken>())
             .Returns(true);

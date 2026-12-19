@@ -11,7 +11,7 @@ public sealed class GetPublishedProductHandler(
         GetPublishedProductQuery request,
         CancellationToken ct = default)
     {
-        var slug = Domain.ValueObjects.Slug.Create(request.Slug);
+        var slug = ProductSlug.Create(request.Slug);
         var product = await productReadService.FindBySlugAsync(slug, ct);
         if (product?.Status != ProductStatus.Published)
             throw new NotFoundException(nameof(ProductItem), request.Slug);

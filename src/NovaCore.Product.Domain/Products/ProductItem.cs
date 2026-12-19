@@ -24,7 +24,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     /// <summary>Name in the default language</summary>
     public string Name { get; private set; } = string.Empty;
     /// <summary>Address of the product</summary>
-    public Slug Slug { get; private set; } = null!;
+    public ProductSlug Slug { get; private set; } = null!;
     /// <summary>What kind of thing is offered</summary>
     public ProductKind Kind { get; private set; }
     /// <summary>Where it is in its life</summary>
@@ -84,7 +84,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     /// <param name="firstVariant">First variant</param>
     /// <returns>The product</returns>
     public static ProductItem Create(
-        Slug slug,
+        ProductSlug slug,
         ProductData data,
         VariantData firstVariant)
     {
@@ -136,7 +136,7 @@ public sealed class ProductItem : AggregateRoot<Guid>, IAuditable, ISoftDeleteEn
     /// Moves the product to another address
     /// </summary>
     /// <param name="slug">Slug</param>
-    public void ChangeSlug(Slug slug) => Slug = slug;
+    public void ChangeSlug(ProductSlug slug) => Slug = slug;
 
     /// <summary>
     /// Highlights the product or stops doing so

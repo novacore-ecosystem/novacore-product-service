@@ -12,7 +12,7 @@ public sealed class AddOptionValueHandler(
             ct)
             ?? throw new NotFoundException(nameof(OptionDefinition), request.OptionId);
 
-        var code = Domain.ValueObjects.Code.Create(request.Value.Code);
+        var code = Code.Create(request.Value.Code);
         var value = option.AddValue(
             code,
             request.Value.Name,

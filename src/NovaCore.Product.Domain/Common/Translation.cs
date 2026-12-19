@@ -1,4 +1,4 @@
-namespace NovaCore.Product.Domain.ValueObjects;
+namespace NovaCore.Product.Domain.Common;
 
 public sealed record Translation(
     string Name,

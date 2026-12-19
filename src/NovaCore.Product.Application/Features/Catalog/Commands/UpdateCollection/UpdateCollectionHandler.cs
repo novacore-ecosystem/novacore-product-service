@@ -12,7 +12,7 @@ public sealed class UpdateCollectionHandler(
             ct)
             ?? throw new NotFoundException(nameof(Collection), request.Id);
 
-        var slug = SlugText.Choose(request.Slug, request.Name);
+        var slug = CatalogSlug.Create(SlugText.Choose(request.Slug, request.Name));
         var collections = await catalogStore.ListAsync<Collection>(ct);
         if (collections.Any(x => x.Slug == slug && x.Id != collection.Id))
             throw new ConflictException($"The slug '{slug.Value}' is already used.");

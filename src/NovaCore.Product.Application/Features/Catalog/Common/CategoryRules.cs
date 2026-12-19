@@ -10,7 +10,7 @@ internal static class CategoryRules
     /// <param name="exceptId">Category that may keep it</param>
     internal static void EnsureSlugFree(
         IReadOnlyList<Category> categories,
-        Slug slug,
+        CatalogSlug slug,
         Guid? exceptId)
     {
         if (categories.Any(x => x.Slug == slug && x.Id != exceptId))

@@ -12,4 +12,6 @@ global using NovaCore.Product.Domain.Definitions.Enums;
 global using NovaCore.Product.Domain.Products;
 global using NovaCore.Product.Domain.Products.Enums;
 global using NovaCore.Product.Domain.Products.ValueObjects;
-global using NovaCore.Product.Domain.ValueObjects;
+global using NovaCore.Product.Domain.Catalog.ValueObjects;
+global using NovaCore.Product.Domain.Definitions.ValueObjects;
+global using NovaCore.Product.Domain.Common;

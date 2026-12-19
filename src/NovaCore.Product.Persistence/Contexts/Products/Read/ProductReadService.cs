@@ -17,7 +17,7 @@ public sealed class ProductReadService(
     }
 
     public async Task<ProductItem?> FindBySlugAsync(
-        Slug slug,
+        ProductSlug slug,
         CancellationToken ct = default)
     {
         return await context.Products
@@ -103,7 +103,7 @@ public sealed class ProductReadService(
     }
 
     public async Task<bool> IsSlugTakenAsync(
-        Slug slug,
+        ProductSlug slug,
         Guid? exceptProductId = null,
         CancellationToken ct = default)
     {

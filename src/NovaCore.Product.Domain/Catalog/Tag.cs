@@ -6,7 +6,7 @@ public sealed class Tag : CatalogEntry
     public const int MaxColorLength = 20;
 
     /// <summary>Address of the tag</summary>
-    public Slug Slug { get; private set; } = null!;
+    public CatalogSlug Slug { get; private set; } = null!;
     /// <summary>Color of the label</summary>
     public string Color { get; private set; } = string.Empty;
 
@@ -27,7 +27,7 @@ public sealed class Tag : CatalogEntry
     /// <param name="sortOrder">Position</param>
     /// <returns>The tag</returns>
     public static Tag Create(
-        Slug slug,
+        CatalogSlug slug,
         string name,
         string? description = null,
         int sortOrder = 0)
@@ -51,7 +51,7 @@ public sealed class Tag : CatalogEntry
     /// <param name="slug">Slug</param>
     /// <param name="color">Color</param>
     public void Present(
-        Slug slug,
+        CatalogSlug slug,
         string? color)
     {
         Slug = slug;

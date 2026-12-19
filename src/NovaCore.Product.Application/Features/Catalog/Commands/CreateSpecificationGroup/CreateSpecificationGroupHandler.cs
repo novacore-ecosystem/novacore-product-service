@@ -7,7 +7,7 @@ public sealed class CreateSpecificationGroupHandler(
         CreateSpecificationGroupCommand request,
         CancellationToken ct = default)
     {
-        var code = Domain.ValueObjects.Code.Create(request.Code);
+        var code = Code.Create(request.Code);
         var groups = await catalogStore.ListAsync<SpecificationGroup>(ct);
         if (groups.Any(x => x.Code == code))
             throw new ConflictException($"The code '{code.Value}' is already used.");

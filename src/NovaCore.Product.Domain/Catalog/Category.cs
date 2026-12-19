@@ -3,7 +3,7 @@ namespace NovaCore.Product.Domain.Catalog;
 public sealed class Category : CatalogEntry
 {
     /// <summary>Address of the category</summary>
-    public Slug Slug { get; private set; } = null!;
+    public CatalogSlug Slug { get; private set; } = null!;
     /// <summary>Category above, null at the top</summary>
     public Guid? ParentId { get; private set; }
     /// <summary>Picture of the category</summary>
@@ -26,7 +26,7 @@ public sealed class Category : CatalogEntry
     /// <param name="sortOrder">Position</param>
     /// <returns>The category</returns>
     public static Category Create(
-        Slug slug,
+        CatalogSlug slug,
         string name,
         string? description = null,
         int sortOrder = 0)
@@ -50,7 +50,7 @@ public sealed class Category : CatalogEntry
     /// <param name="slug">Slug</param>
     /// <param name="imageUrl">Image url</param>
     public void Present(
-        Slug slug,
+        CatalogSlug slug,
         string? imageUrl)
     {
         Slug = slug;

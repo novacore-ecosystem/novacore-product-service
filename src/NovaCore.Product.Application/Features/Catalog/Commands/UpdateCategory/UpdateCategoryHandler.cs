@@ -12,7 +12,7 @@ public sealed class UpdateCategoryHandler(
         var category = await catalogStore.FindAsync<Category>(request.Id, ct)
             ?? throw new NotFoundException(nameof(Category), request.Id);
 
-        var slug = SlugText.Choose(request.Slug, request.Name);
+        var slug = CatalogSlug.Create(SlugText.Choose(request.Slug, request.Name));
         var categories = await catalogStore.ListAsync<Category>(ct);
         CategoryRules.EnsureSlugFree(
             categories,

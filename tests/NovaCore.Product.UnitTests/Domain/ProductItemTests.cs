@@ -2,7 +2,9 @@ using NovaCore.BuildingBlock.Domain.Exceptions;
 using NovaCore.Product.Domain.Products;
 using NovaCore.Product.Domain.Products.Enums;
 using NovaCore.Product.Domain.Products.ValueObjects;
-using NovaCore.Product.Domain.ValueObjects;
+using NovaCore.Product.Domain.Catalog.ValueObjects;
+using NovaCore.Product.Domain.Common;
+using NovaCore.Product.Domain.Definitions.ValueObjects;
 
 namespace NovaCore.Product.UnitTests.Domain;
 
@@ -49,7 +51,7 @@ public class ProductItemTests
     public void A_price_can_be_left_open()
     {
         var product = ProductItem.Create(
-            Slug.Create("consulting"),
+            ProductSlug.Create("consulting"),
             new ProductData("Consulting", ProductKind.Service),
             new VariantData(
                 "Consulting",
@@ -164,7 +166,7 @@ public class ProductItemTests
 
     private static ProductItem CreateProduct()
         => ProductItem.Create(
-            Slug.Create("wax"),
+            ProductSlug.Create("wax"),
             new ProductData("Wax", ProductKind.Physical),
             new VariantData(
                 "Wax",

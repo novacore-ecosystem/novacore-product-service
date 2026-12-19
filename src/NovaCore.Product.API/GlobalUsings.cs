@@ -5,4 +5,7 @@ global using NovaCore.BuildingBlock.Application.Abstractions.Common;
 global using NovaCore.BuildingBlock.SharedKernel.Extensions;
 global using NovaCore.BuildingBlock.Web.Authorization;
 global using NovaCore.Product.Application.Common.Permissions;
-global using NovaCore.Product.Domain.ValueObjects;
+global using NovaCore.Product.Domain.Catalog.ValueObjects;
+global using NovaCore.Product.Domain.Definitions.ValueObjects;
+global using NovaCore.Product.Domain.Products.ValueObjects;
+global using NovaCore.Product.Domain.Common;

@@ -12,7 +12,7 @@ public sealed class CreateSpecificationHandler(
             ct)
             ?? throw new NotFoundException(nameof(SpecificationGroup), request.GroupId);
 
-        var code = Domain.ValueObjects.Code.Create(request.Code);
+        var code = Code.Create(request.Code);
         var specifications = await catalogStore.ListAsync<SpecificationDefinition>(ct);
         if (specifications.Any(x => x.Code == code))
             throw new ConflictException($"The code '{code.Value}' is already used.");

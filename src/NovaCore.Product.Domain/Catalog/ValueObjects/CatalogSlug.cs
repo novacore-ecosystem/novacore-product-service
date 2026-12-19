@@ -1,13 +1,13 @@
-using NovaCore.Product.Domain.RegexPatterns;
+using System.Text.RegularExpressions;
 
-namespace NovaCore.Product.Domain.ValueObjects;
+namespace NovaCore.Product.Domain.Catalog.ValueObjects;
 
-public sealed class Slug : StringValueObject
+public sealed partial class CatalogSlug : StringValueObject
 {
     /// <summary>Longest slug</summary>
     public const int MaxLength = 200;
 
-    private Slug(string value) : base(value)
+    private CatalogSlug(string value) : base(value)
     {
     }
 
@@ -16,12 +16,12 @@ public sealed class Slug : StringValueObject
     /// </summary>
     /// <param name="value">Text</param>
     /// <returns>The slug</returns>
-    public static Slug Create(string? value)
+    public static CatalogSlug Create(string? value)
     {
         if (!IsValid(value))
             throw ExceptionFactory.InvalidFormat($"Slug must be lowercase kebab-case of at most {MaxLength} characters.");
 
-        return new Slug(Normalize(value!));
+        return new CatalogSlug(Normalize(value!));
     }
 
     /// <summary>
@@ -36,7 +36,7 @@ public sealed class Slug : StringValueObject
 
         var normalized = Normalize(value);
 
-        return normalized.Length <= MaxLength && SlugPattern.Value()
+        return normalized.Length <= MaxLength && Pattern()
             .IsMatch(normalized);
     }
 
@@ -47,4 +47,10 @@ public sealed class Slug : StringValueObject
     /// <returns>The normalized text</returns>
     private static string Normalize(
         string value) => value.Trim().ToLowerInvariant();
+
+    [GeneratedRegex(
+        "^[a-z0-9]+(-[a-z0-9]+)*$",
+        RegexOptions.CultureInvariant,
+        matchTimeoutMilliseconds: 250)]
+    private static partial Regex Pattern();
 }

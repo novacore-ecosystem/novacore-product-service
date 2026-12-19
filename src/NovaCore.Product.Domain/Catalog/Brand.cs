@@ -6,7 +6,7 @@ public sealed class Brand : CatalogEntry
     public const int MaxCountryLength = 100;
 
     /// <summary>Address of the brand</summary>
-    public Slug Slug { get; private set; } = null!;
+    public CatalogSlug Slug { get; private set; } = null!;
     /// <summary>Logo picture</summary>
     public string LogoUrl { get; private set; } = string.Empty;
     /// <summary>Home page of the brand</summary>
@@ -33,7 +33,7 @@ public sealed class Brand : CatalogEntry
     /// <param name="sortOrder">Position</param>
     /// <returns>The brand</returns>
     public static Brand Create(
-        Slug slug,
+        CatalogSlug slug,
         string name,
         string? description = null,
         int sortOrder = 0)
@@ -60,7 +60,7 @@ public sealed class Brand : CatalogEntry
     /// <param name="country">Country</param>
     /// <param name="isFeatured">Is featured</param>
     public void Present(
-        Slug slug,
+        CatalogSlug slug,
         string? logoUrl,
         string? website,
         string? country,

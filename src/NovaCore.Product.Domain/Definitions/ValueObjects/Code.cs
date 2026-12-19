@@ -1,8 +1,8 @@
-using NovaCore.Product.Domain.RegexPatterns;
+using System.Text.RegularExpressions;
 
-namespace NovaCore.Product.Domain.ValueObjects;
+namespace NovaCore.Product.Domain.Definitions.ValueObjects;
 
-public sealed class Code : StringValueObject
+public sealed partial class Code : StringValueObject
 {
     /// <summary>Longest code</summary>
     public const int MaxLength = 100;
@@ -36,7 +36,7 @@ public sealed class Code : StringValueObject
 
         var normalized = Normalize(value);
 
-        return normalized.Length <= MaxLength && CodePattern.Value()
+        return normalized.Length <= MaxLength && Pattern()
             .IsMatch(normalized);
     }
 
@@ -47,4 +47,10 @@ public sealed class Code : StringValueObject
     /// <returns>The normalized text</returns>
     private static string Normalize(
         string value) => value.Trim().ToLowerInvariant();
+
+    [GeneratedRegex(
+        "^[a-z0-9]+([._-][a-z0-9]+)*$",
+        RegexOptions.CultureInvariant,
+        matchTimeoutMilliseconds: 250)]
+    private static partial Regex Pattern();
 }

@@ -41,14 +41,32 @@ internal static class CatalogEntryConfig
     /// </summary>
     /// <param name="property">Property</param>
     /// <returns>The same property</returns>
-    internal static PropertyBuilder<Slug> HasSlugColumn(
-        this PropertyBuilder<Slug> property)
+    internal static PropertyBuilder<CatalogSlug> HasSlugColumn(
+        this PropertyBuilder<CatalogSlug> property)
     {
         property
             .HasConversion(
                 x => x.Value,
-                x => Slug.Create(x))
-            .HasMaxLength(Slug.MaxLength)
+                x => CatalogSlug.Create(x))
+            .HasMaxLength(CatalogSlug.MaxLength)
+            .IsRequired();
+
+        return property;
+    }
+
+    /// <summary>
+    /// Maps a unique address
+    /// </summary>
+    /// <param name="property">Property</param>
+    /// <returns>The same property</returns>
+    internal static PropertyBuilder<ProductSlug> HasSlugColumn(
+        this PropertyBuilder<ProductSlug> property)
+    {
+        property
+            .HasConversion(
+                x => x.Value,
+                x => ProductSlug.Create(x))
+            .HasMaxLength(ProductSlug.MaxLength)
             .IsRequired();
 
         return property;

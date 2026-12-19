@@ -20,7 +20,7 @@ public interface IProductWriteService
     /// <param name="isFeatured">Is featured</param>
     Task UpdateDetailsAsync(
         Guid id,
-        Slug slug,
+        ProductSlug slug,
         ProductData data,
         bool isFeatured,
         CancellationToken ct = default);
