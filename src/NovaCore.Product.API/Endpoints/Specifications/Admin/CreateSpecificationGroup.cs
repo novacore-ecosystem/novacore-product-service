@@ -18,7 +18,7 @@ public sealed class CreateSpecificationGroupEndpoint : ICarterModule
         "As a catalog manager, I create a group that organizes specifications.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- `code` is unique (409 when used).",
     ];
 

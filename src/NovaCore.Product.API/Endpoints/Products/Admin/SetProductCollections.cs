@@ -14,7 +14,7 @@ public sealed class SetProductCollectionsEndpoint : ICarterModule
         "As a catalog manager, I replace the collections of a product.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Route values: `id`.",
         "- Send the full list of collection ids.",
     ];

@@ -22,7 +22,7 @@ public sealed class CreateSpecificationEndpoint : ICarterModule
         "As a catalog manager, I define a specification that products can fill, such as weight or color.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- `code` is unique (409 when used). `dataType` fixes how its values are read.",
         "",
         "## Values",

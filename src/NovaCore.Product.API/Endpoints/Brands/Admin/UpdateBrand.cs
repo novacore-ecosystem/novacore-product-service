@@ -22,7 +22,7 @@ public sealed class UpdateBrandEndpoint : ICarterModule
         "As a catalog manager, I change a brand.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- Route values: `id`.",
         "- A slug used by another brand returns 409.",
     ];

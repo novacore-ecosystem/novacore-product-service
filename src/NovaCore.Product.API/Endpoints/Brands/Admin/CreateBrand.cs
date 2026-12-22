@@ -22,7 +22,7 @@ public sealed class CreateBrandEndpoint : ICarterModule
         "As a catalog manager, I add a brand.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- `slug` is optional and generated from `name` when empty; a slug already used returns 409.",
     ];
 

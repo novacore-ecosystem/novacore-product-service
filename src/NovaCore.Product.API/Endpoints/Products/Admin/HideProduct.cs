@@ -11,7 +11,7 @@ public sealed class HideProductEndpoint : ICarterModule
         "As a catalog manager, I hide a published product from the storefront.",
         "",
         "## Notes",
-        "- Requires permission `product:publish`.",
+        "- Requires permission `product-service:products:publish`.",
         "- Route values: `id`.",
     ];
 

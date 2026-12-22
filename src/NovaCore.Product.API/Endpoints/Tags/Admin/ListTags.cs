@@ -12,7 +12,7 @@ public sealed class ListTagsEndpoint : ICarterModule
         "As a catalog manager, I list the tags.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:view`.",
+        "- Requires permission `product-service:catalogs:view`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

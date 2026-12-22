@@ -11,7 +11,7 @@ public sealed class DeleteProductEndpoint : ICarterModule
         "As a catalog manager, I delete a product.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Route values: `id`.",
     ];
 

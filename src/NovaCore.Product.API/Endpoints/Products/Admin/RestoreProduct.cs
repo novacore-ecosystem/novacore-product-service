@@ -11,7 +11,7 @@ public sealed class RestoreProductEndpoint : ICarterModule
         "As a catalog manager, I restore an archived product as a draft.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Route values: `id`.",
         "- Only an archived product can be restored.",
     ];

@@ -17,7 +17,7 @@ public sealed class UpdateOptionEndpoint : ICarterModule
         "As a catalog manager, I rename or reorder an option.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- Route values: `id`.",
         "- The option code cannot change.",
     ];

@@ -11,7 +11,7 @@ public sealed class ArchiveProductEndpoint : ICarterModule
         "As a catalog manager, I archive a product so it leaves the storefront and lists.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Route values: `id`.",
         "- Use restore to bring an archived product back as a draft.",
     ];

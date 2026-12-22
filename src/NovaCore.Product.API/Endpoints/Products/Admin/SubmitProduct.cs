@@ -11,7 +11,7 @@ public sealed class SubmitProductEndpoint : ICarterModule
         "As a catalog manager, I send a draft product for approval.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Route values: `id`.",
         "- Only a draft can be submitted.",
     ];

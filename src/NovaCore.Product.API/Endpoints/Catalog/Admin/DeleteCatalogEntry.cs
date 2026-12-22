@@ -11,7 +11,7 @@ public sealed class DeleteCatalogEntryEndpoint : ICarterModule
         "As a catalog manager, I delete a catalog entry that nothing uses.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- Route values: `kind`, `id`.",
         "- An entry that products still use returns 409; deactivate it instead.",
         "- `kind` is the catalog name in the route, case insensitive: `categories`, `brands`, `tags`, `collections`, `options`, `specificationgroups`, `specifications`, `warranties`.",

@@ -14,7 +14,7 @@ public sealed class SetProductMediaEndpoint : ICarterModule
         "As a catalog manager, I replace the images, videos and documents of a product.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Route values: `id`.",
         "- Send the full media list in display order.",
     ];

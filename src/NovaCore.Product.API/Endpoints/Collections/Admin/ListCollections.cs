@@ -12,7 +12,7 @@ public sealed class ListCollectionsEndpoint : ICarterModule
         "As a catalog manager, I list the collections.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:view`.",
+        "- Requires permission `product-service:catalogs:view`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -16,7 +16,7 @@ public sealed class UpdateOptionValueEndpoint : ICarterModule
         "As a catalog manager, I rename or reorder one option value.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- Route values: `id`, `valueId`.",
     ];
 

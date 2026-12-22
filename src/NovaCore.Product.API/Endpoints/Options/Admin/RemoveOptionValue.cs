@@ -11,7 +11,7 @@ public sealed class RemoveOptionValueEndpoint : ICarterModule
         "As a catalog manager, I remove a value from an option.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- Route values: `id`, `valueId`.",
         "- A value that a product offers returns 409.",
     ];

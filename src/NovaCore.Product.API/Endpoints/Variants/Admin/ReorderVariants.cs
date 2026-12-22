@@ -13,7 +13,7 @@ public sealed class ReorderVariantsEndpoint : ICarterModule
         "As a catalog manager, I set the display order of a product's variants.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Route values: `id`.",
         "- Send the variant ids in the order you want.",
     ];

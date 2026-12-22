@@ -11,7 +11,7 @@ public sealed class DeactivateCatalogEntryEndpoint : ICarterModule
         "As a catalog manager, I hide a catalog entry without deleting it.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- Route values: `kind`, `id`.",
         "- `kind` is the catalog name in the route, case insensitive: `categories`, `brands`, `tags`, `collections`, `options`, `specificationgroups`, `specifications`, `warranties`.",
     ];

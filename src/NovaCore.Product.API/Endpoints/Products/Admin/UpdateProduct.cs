@@ -17,7 +17,7 @@ public sealed class UpdateProductEndpoint : ICarterModule
         "As a catalog manager, I change a product's data, slug and featured flag.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Route values: `id`.",
         "- A slug used by another product returns 409.",
     ];

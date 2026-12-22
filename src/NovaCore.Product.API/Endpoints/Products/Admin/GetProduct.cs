@@ -12,7 +12,7 @@ public sealed class GetProductEndpoint : ICarterModule
         "As a catalog manager, I read a product with variants, media, options, specifications and relations.",
         "",
         "## Notes",
-        "- Requires permission `product:view`.",
+        "- Requires permission `product-service:products:view`.",
         "- Route values: `id`.",
     ];
 

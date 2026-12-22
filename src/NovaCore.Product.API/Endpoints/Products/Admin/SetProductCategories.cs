@@ -14,7 +14,7 @@ public sealed class SetProductCategoriesEndpoint : ICarterModule
         "As a catalog manager, I replace the categories of a product.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Route values: `id`.",
         "- Send the full list of category ids; categories not listed are removed.",
     ];

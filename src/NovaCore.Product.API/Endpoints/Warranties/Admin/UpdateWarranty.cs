@@ -21,7 +21,7 @@ public sealed class UpdateWarrantyEndpoint : ICarterModule
         "As a catalog manager, I change a warranty policy.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- Route values: `id`.",
         "",
         "## Values",

@@ -19,7 +19,7 @@ public sealed class CreateOptionEndpoint : ICarterModule
         "As a catalog manager, I define a product option that variants can use.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- `code` is unique (409 when used). Values can be sent with the option or added later.",
     ];
 

@@ -19,7 +19,7 @@ public sealed class UpdateTagEndpoint : ICarterModule
         "As a catalog manager, I change a tag.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- Route values: `id`.",
         "- A slug used by another tag returns 409.",
     ];
