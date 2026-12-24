@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace NovaCore.Product.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class InitSchema : Migration
+    public partial class InitialSchema : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -153,9 +153,9 @@ namespace NovaCore.Product.Persistence.Migrations
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
-                    type = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    type = table.Column<byte>(type: "smallint", nullable: false),
                     duration = table.Column<int>(type: "integer", nullable: false),
-                    duration_unit = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    duration_unit = table.Column<byte>(type: "smallint", nullable: false),
                     xmin = table.Column<uint>(type: "xid", rowVersion: true, nullable: false),
                     created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "now()"),
                     updated_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "now()"),
@@ -177,8 +177,8 @@ namespace NovaCore.Product.Persistence.Migrations
                     id = table.Column<Guid>(type: "uuid", nullable: false),
                     name = table.Column<string>(type: "character varying(300)", maxLength: 300, nullable: false),
                     slug = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
-                    kind = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
-                    status = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    kind = table.Column<byte>(type: "smallint", nullable: false),
+                    status = table.Column<byte>(type: "smallint", nullable: false),
                     summary = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: false),
                     description = table.Column<string>(type: "character varying(50000)", maxLength: 50000, nullable: false),
                     brand_id = table.Column<Guid>(type: "uuid", nullable: true),
@@ -237,7 +237,7 @@ namespace NovaCore.Product.Persistence.Migrations
                     id = table.Column<Guid>(type: "uuid", nullable: false),
                     group_id = table.Column<Guid>(type: "uuid", nullable: false),
                     code = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    data_type = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    data_type = table.Column<byte>(type: "smallint", nullable: false),
                     unit = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
                     xmin = table.Column<uint>(type: "xid", rowVersion: true, nullable: false),
                     created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "now()"),
@@ -320,7 +320,7 @@ namespace NovaCore.Product.Persistence.Migrations
                     id = table.Column<Guid>(type: "uuid", nullable: false),
                     product_id = table.Column<Guid>(type: "uuid", nullable: false),
                     variant_id = table.Column<Guid>(type: "uuid", nullable: true),
-                    type = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    type = table.Column<byte>(type: "smallint", nullable: false),
                     url = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: false),
                     thumbnail_url = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: false),
                     alt = table.Column<string>(type: "character varying(300)", maxLength: 300, nullable: false),
@@ -379,7 +379,7 @@ namespace NovaCore.Product.Persistence.Migrations
                     id = table.Column<Guid>(type: "uuid", nullable: false),
                     product_id = table.Column<Guid>(type: "uuid", nullable: false),
                     target_product_id = table.Column<Guid>(type: "uuid", nullable: false),
-                    type = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
+                    type = table.Column<byte>(type: "smallint", nullable: false),
                     priority = table.Column<int>(type: "integer", nullable: false),
                     xmin = table.Column<uint>(type: "xid", rowVersion: true, nullable: false),
                     created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "now()"),
