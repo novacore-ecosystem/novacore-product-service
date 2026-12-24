@@ -12,7 +12,7 @@ public sealed class ListWarrantiesEndpoint : ICarterModule
         "As a catalog manager, I list the warranty policies.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:view`.",
+        "- Requires permission `product-service:catalogs:view`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -21,7 +21,7 @@ public sealed class CreateCollectionEndpoint : ICarterModule
         "As a catalog manager, I add a collection, optionally limited to a time window.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- `startAt` and `endAt` are UTC date-times. A slug already used returns 409.",
     ];
 

@@ -20,7 +20,7 @@ public sealed class CreateProductEndpoint : ICarterModule
         "As a catalog manager, I create a product, optionally with its first variant.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- `product` holds name, kind, summary, description, brand, sort order, SEO and translations. `slug` is optional (409 when used).",
         "- Send `variant` for a full first variant, or `price`, `currency` and `tracksStock` for a simple one. The product starts as a draft.",
     ];

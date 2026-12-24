@@ -20,7 +20,7 @@ public sealed class UpdateCategoryEndpoint : ICarterModule
         "As a catalog manager, I change a category or move it under another parent.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- Route values: `id`.",
     ];
 

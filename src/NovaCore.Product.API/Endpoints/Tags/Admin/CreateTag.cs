@@ -19,7 +19,7 @@ public sealed class CreateTagEndpoint : ICarterModule
         "As a catalog manager, I add a tag.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- `slug` is optional and generated from `name`; `color` is a display color. A slug already used returns 409.",
     ];
 

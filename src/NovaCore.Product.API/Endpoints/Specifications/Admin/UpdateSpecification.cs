@@ -19,7 +19,7 @@ public sealed class UpdateSpecificationEndpoint : ICarterModule
         "As a catalog manager, I change a specification's name, unit, group or order.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- Route values: `id`.",
         "- The code and data type cannot change.",
     ];

@@ -11,7 +11,7 @@ public sealed class PublishProductEndpoint : ICarterModule
         "As a catalog manager, I publish a product so customers can see it.",
         "",
         "## Notes",
-        "- Requires permission `product:publish`.",
+        "- Requires permission `product-service:products:publish`.",
         "- Route values: `id`.",
         "- The product needs at least one active variant, and an archived product cannot be published.",
     ];

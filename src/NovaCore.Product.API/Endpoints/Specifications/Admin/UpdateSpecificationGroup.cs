@@ -17,7 +17,7 @@ public sealed class UpdateSpecificationGroupEndpoint : ICarterModule
         "As a catalog manager, I change a specification group.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- Route values: `id`.",
     ];
 

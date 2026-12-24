@@ -11,7 +11,7 @@ public sealed class SetDefaultVariantEndpoint : ICarterModule
         "As a catalog manager, I choose the variant shown by default for a product.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Route values: `id`, `variantId`.",
     ];
 

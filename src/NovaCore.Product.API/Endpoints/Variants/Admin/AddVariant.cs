@@ -12,7 +12,7 @@ public sealed class AddVariantEndpoint : ICarterModule
         "As a catalog manager, I add a sellable variant to a product.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Route values: `id`.",
         "- `variant` and its `pricing` are required.",
     ];

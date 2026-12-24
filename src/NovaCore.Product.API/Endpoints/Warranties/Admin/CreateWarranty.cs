@@ -21,7 +21,7 @@ public sealed class CreateWarrantyEndpoint : ICarterModule
         "As a catalog manager, I add a warranty policy.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- `duration` is a number counted in `durationUnit`.",
         "",
         "## Values",

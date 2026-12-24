@@ -20,7 +20,7 @@ public sealed class CreateCategoryEndpoint : ICarterModule
         "As a catalog manager, I add a category, optionally under a parent.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- `slug` is optional and generated from `name` when empty. `translations` is keyed by language code.",
     ];
 

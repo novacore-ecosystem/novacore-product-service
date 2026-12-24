@@ -15,7 +15,7 @@ public sealed class SetProductOptionsEndpoint : ICarterModule
         "As a catalog manager, I choose which options and values a product offers.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Route values: `id`.",
         "- Send the full list of options and values.",
     ];

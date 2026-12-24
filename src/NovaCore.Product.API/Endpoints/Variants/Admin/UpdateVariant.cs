@@ -12,7 +12,7 @@ public sealed class UpdateVariantEndpoint : ICarterModule
         "As a catalog manager, I change a variant, including its pricing.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Route values: `id`, `variantId`.",
         "- `variant` and its `pricing` are required.",
     ];

@@ -15,7 +15,7 @@ public sealed class SetProductRelationsEndpoint : ICarterModule
         "As a catalog manager, I link related products such as accessories or alternatives.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Route values: `id`.",
         "- Send the full list. A related product that does not exist returns 404.",
     ];

@@ -11,7 +11,7 @@ public sealed class ActivateCatalogEntryEndpoint : ICarterModule
         "As a catalog manager, I show a catalog entry again.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- Route values: `kind`, `id`.",
         "- `kind` is the catalog name in the route, case insensitive: `categories`, `brands`, `tags`, `collections`, `options`, `specificationgroups`, `specifications`, `warranties`. Any other value returns 404.",
     ];

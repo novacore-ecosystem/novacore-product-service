@@ -12,7 +12,7 @@ public sealed class AddOptionValueEndpoint : ICarterModule
         "As a catalog manager, I add a value to a product option such as a color or size.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- Route values: `id`.",
     ];
 

@@ -21,7 +21,7 @@ public sealed class UpdateCollectionEndpoint : ICarterModule
         "As a catalog manager, I change a collection.",
         "",
         "## Notes",
-        "- Requires permission `product-catalog:manage`.",
+        "- Requires permission `product-service:catalogs:manage`.",
         "- Route values: `id`.",
         "- A slug used by another collection returns 409.",
     ];

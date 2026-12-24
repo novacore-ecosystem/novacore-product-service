@@ -2,6 +2,11 @@
 
 The NovaCore catalog: goods, services and digital items with variants and bundles, brands, categories, tags, collections, options, specifications, warranties, media and a storefront.
 
+## Place in NovaCore
+**Serves:** `nova-wcm` (basic catalog for display), `nova-oms` (products for sale), storefront and embedded product-list widgets.
+**Does not own:** stock quantities (inventory service), media files (storage service), orders.
+**Used by:** `nova-wcm`, `nova-oms`, the inventory service, customer sites through the delivery API.
+
 Stock is not kept here. Each variant says whether its stock is counted; the inventory service counts it.
 
 ## Run locally

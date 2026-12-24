@@ -14,7 +14,7 @@ public sealed class SearchProductsEndpoint : ICarterModule
         "As a catalog manager, I search products by text, status, kind, brand, category, collection or tag.",
         "",
         "## Notes",
-        "- Requires permission `product:view`.",
+        "- Requires permission `product-service:products:view`.",
         "- `page` starts at 1.",
         "",
         "## Values",

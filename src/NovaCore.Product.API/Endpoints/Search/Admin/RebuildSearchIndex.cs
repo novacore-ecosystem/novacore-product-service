@@ -11,7 +11,7 @@ public sealed class RebuildSearchIndexEndpoint : ICarterModule
         "As a platform operator, I rebuild the product search index from the database.",
         "",
         "## Notes",
-        "- Requires permission `product:manage`.",
+        "- Requires permission `product-service:products:manage`.",
         "- Use it after bulk changes or when search results look stale. The response is the number of products indexed.",
     ];
 
