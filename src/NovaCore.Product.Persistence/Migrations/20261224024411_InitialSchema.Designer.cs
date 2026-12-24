@@ -13,8 +13,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace NovaCore.Product.Persistence.Migrations
 {
     [DbContext(typeof(ProductDbContext))]
-    [Migration("20261215151946_InitSchema")]
-    partial class InitSchema
+    [Migration("20261224024411_InitialSchema")]
+    partial class InitialSchema
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -483,10 +483,8 @@ namespace NovaCore.Product.Persistence.Migrations
                         .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
 
-                    b.Property<string>("DataType")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("DataType")
+                        .HasColumnType("smallint")
                         .HasColumnName("data_type");
 
                     b.Property<string>("Description")
@@ -636,10 +634,8 @@ namespace NovaCore.Product.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("duration");
 
-                    b.Property<string>("DurationUnit")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("DurationUnit")
+                        .HasColumnType("smallint")
                         .HasColumnName("duration_unit");
 
                     b.Property<bool>("IsActive")
@@ -661,10 +657,8 @@ namespace NovaCore.Product.Persistence.Migrations
                         .HasColumnType("jsonb")
                         .HasColumnName("translations");
 
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Type")
+                        .HasColumnType("smallint")
                         .HasColumnName("type");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -852,10 +846,8 @@ namespace NovaCore.Product.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_featured");
 
-                    b.Property<string>("Kind")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Kind")
+                        .HasColumnType("smallint")
                         .HasColumnName("kind");
 
                     b.Property<string>("Name")
@@ -890,10 +882,8 @@ namespace NovaCore.Product.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("sort_order");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint")
                         .HasColumnName("status");
 
                     b.Property<string>("Summary")
@@ -981,10 +971,8 @@ namespace NovaCore.Product.Persistence.Migrations
                         .HasColumnType("character varying(300)")
                         .HasColumnName("title");
 
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Type")
+                        .HasColumnType("smallint")
                         .HasColumnName("type");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -1096,10 +1084,8 @@ namespace NovaCore.Product.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("target_product_id");
 
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<byte>("Type")
+                        .HasColumnType("smallint")
                         .HasColumnName("type");
 
                     b.Property<DateTime>("UpdatedAt")
