@@ -11,7 +11,7 @@ public sealed class SubmitProductEndpoint : ICarterModule
         "As a catalog manager, I send a draft product for approval.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:submit`.",
         "- Route values: `id`.",
         "- Only a draft can be submitted.",
     ];
@@ -28,7 +28,7 @@ public sealed class SubmitProductEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Submit)
         .WithSummary("Product_SubmitProduct")
         .WithDisplayName("Submit Product API")
         .WithDescription(API_DESC.JoinToString("\n"))

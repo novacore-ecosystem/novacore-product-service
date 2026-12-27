@@ -14,7 +14,7 @@ public sealed class SetProductCollectionsEndpoint : ICarterModule
         "As a catalog manager, I replace the collections of a product.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:update`.",
         "- Route values: `id`.",
         "- Send the full list of collection ids.",
     ];
@@ -34,7 +34,7 @@ public sealed class SetProductCollectionsEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Update)
         .WithSummary("Product_SetProductCollections")
         .WithDisplayName("Set Product Collections API")
         .WithDescription(API_DESC.JoinToString("\n"))

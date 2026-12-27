@@ -11,7 +11,7 @@ public sealed class ActivateCatalogEntryEndpoint : ICarterModule
         "As a catalog manager, I show a catalog entry again.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:update`.",
         "- Route values: `kind`, `id`.",
         "- `kind` is the catalog name in the route, case insensitive: `categories`, `brands`, `tags`, `collections`, `options`, `specificationgroups`, `specifications`, `warranties`. Any other value returns 404.",
     ];
@@ -32,7 +32,7 @@ public sealed class ActivateCatalogEntryEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Catalog (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Update)
         .WithSummary("Product_ActivateCatalogEntry")
         .WithDisplayName("Activate Catalog Entry API")
         .WithDescription(API_DESC.JoinToString("\n"))

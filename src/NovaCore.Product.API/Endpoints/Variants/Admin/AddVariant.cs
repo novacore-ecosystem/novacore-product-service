@@ -12,7 +12,7 @@ public sealed class AddVariantEndpoint : ICarterModule
         "As a catalog manager, I add a sellable variant to a product.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:update`.",
         "- Route values: `id`.",
         "- `variant` and its `pricing` are required.",
     ];
@@ -30,7 +30,7 @@ public sealed class AddVariantEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(variantId);
         })
         .WithTags("Variants (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Update)
         .WithSummary("Product_AddVariant")
         .WithDisplayName("Add Variant API")
         .WithDescription(API_DESC.JoinToString("\n"))

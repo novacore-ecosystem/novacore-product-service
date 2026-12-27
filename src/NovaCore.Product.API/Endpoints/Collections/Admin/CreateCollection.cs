@@ -21,7 +21,7 @@ public sealed class CreateCollectionEndpoint : ICarterModule
         "As a catalog manager, I add a collection, optionally limited to a time window.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:create`.",
         "- `startAt` and `endAt` are UTC date-times. A slug already used returns 409.",
     ];
 
@@ -45,7 +45,7 @@ public sealed class CreateCollectionEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Collections (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Create)
         .WithSummary("Product_CreateCollection")
         .WithDisplayName("Create Collection API")
         .WithDescription(API_DESC.JoinToString("\n"))

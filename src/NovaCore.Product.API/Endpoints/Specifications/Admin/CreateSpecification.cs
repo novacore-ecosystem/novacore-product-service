@@ -22,7 +22,7 @@ public sealed class CreateSpecificationEndpoint : ICarterModule
         "As a catalog manager, I define a specification that products can fill, such as weight or color.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:create`.",
         "- `code` is unique (409 when used). `dataType` fixes how its values are read.",
         "",
         "## Values",
@@ -49,7 +49,7 @@ public sealed class CreateSpecificationEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Specifications (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Create)
         .WithSummary("Product_CreateSpecification")
         .WithDisplayName("Create Specification API")
         .WithDescription(API_DESC.JoinToString("\n"))

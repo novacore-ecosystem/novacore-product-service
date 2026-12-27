@@ -18,7 +18,7 @@ public sealed class CreateSpecificationGroupEndpoint : ICarterModule
         "As a catalog manager, I create a group that organizes specifications.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:create`.",
         "- `code` is unique (409 when used).",
     ];
 
@@ -39,7 +39,7 @@ public sealed class CreateSpecificationGroupEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Specifications (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Create)
         .WithSummary("Product_CreateSpecificationGroup")
         .WithDisplayName("Create Specification Group API")
         .WithDescription(API_DESC.JoinToString("\n"))

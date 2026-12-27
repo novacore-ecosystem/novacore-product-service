@@ -11,7 +11,7 @@ public sealed class RebuildSearchIndexEndpoint : ICarterModule
         "As a platform operator, I rebuild the product search index from the database.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:reindex`.",
         "- Use it after bulk changes or when search results look stale. The response is the number of products indexed.",
     ];
 
@@ -26,7 +26,7 @@ public sealed class RebuildSearchIndexEndpoint : ICarterModule
             return ApiResponse<int>.Ok(written);
         })
         .WithTags("Search (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Reindex)
         .WithSummary("Product_RebuildSearchIndex")
         .WithDisplayName("Rebuild Search Index API")
         .WithDescription(API_DESC.JoinToString("\n"))

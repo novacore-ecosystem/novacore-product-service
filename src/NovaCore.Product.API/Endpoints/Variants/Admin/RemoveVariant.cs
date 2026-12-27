@@ -11,7 +11,7 @@ public sealed class RemoveVariantEndpoint : ICarterModule
         "As a catalog manager, I remove a variant from a product.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:update`.",
         "- Route values: `id`, `variantId`.",
     ];
 
@@ -28,7 +28,7 @@ public sealed class RemoveVariantEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Variants (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Update)
         .WithSummary("Product_RemoveVariant")
         .WithDisplayName("Remove Variant API")
         .WithDescription(API_DESC.JoinToString("\n"))

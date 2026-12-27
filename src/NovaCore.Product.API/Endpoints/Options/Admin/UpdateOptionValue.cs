@@ -16,7 +16,7 @@ public sealed class UpdateOptionValueEndpoint : ICarterModule
         "As a catalog manager, I rename or reorder one option value.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:update`.",
         "- Route values: `id`, `valueId`.",
     ];
 
@@ -39,7 +39,7 @@ public sealed class UpdateOptionValueEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Options (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Update)
         .WithSummary("Product_UpdateOptionValue")
         .WithDisplayName("Update Option Value API")
         .WithDescription(API_DESC.JoinToString("\n"))

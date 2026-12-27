@@ -11,7 +11,7 @@ public sealed class RemoveOptionValueEndpoint : ICarterModule
         "As a catalog manager, I remove a value from an option.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:update`.",
         "- Route values: `id`, `valueId`.",
         "- A value that a product offers returns 409.",
     ];
@@ -29,7 +29,7 @@ public sealed class RemoveOptionValueEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Options (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Update)
         .WithSummary("Product_RemoveOptionValue")
         .WithDisplayName("Remove Option Value API")
         .WithDescription(API_DESC.JoinToString("\n"))

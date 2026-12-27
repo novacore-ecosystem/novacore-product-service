@@ -19,7 +19,7 @@ public sealed class UpdateTagEndpoint : ICarterModule
         "As a catalog manager, I change a tag.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:update`.",
         "- Route values: `id`.",
         "- A slug used by another tag returns 409.",
     ];
@@ -44,7 +44,7 @@ public sealed class UpdateTagEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Tags (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Update)
         .WithSummary("Product_UpdateTag")
         .WithDisplayName("Update Tag API")
         .WithDescription(API_DESC.JoinToString("\n"))

@@ -15,7 +15,7 @@ public sealed class SetProductSpecificationsEndpoint : ICarterModule
         "As a catalog manager, I replace the specification values of a product.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:update`.",
         "- Route values: `id`.",
         "- Send the full list of specification entries.",
     ];
@@ -35,7 +35,7 @@ public sealed class SetProductSpecificationsEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Update)
         .WithSummary("Product_SetProductSpecifications")
         .WithDisplayName("Set Product Specifications API")
         .WithDescription(API_DESC.JoinToString("\n"))

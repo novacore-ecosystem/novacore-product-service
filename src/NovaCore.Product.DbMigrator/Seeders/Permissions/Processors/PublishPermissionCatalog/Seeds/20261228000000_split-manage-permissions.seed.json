@@ -1,0 +1,19 @@
+{
+  "added": [
+    { "key": "product-service:catalogs:create", "group": "product-catalog", "providers": ["Role", "User"] },
+    { "key": "product-service:catalogs:update", "group": "product-catalog", "providers": ["Role", "User"] },
+    { "key": "product-service:catalogs:delete", "group": "product-catalog", "providers": ["Role", "User"] },
+    { "key": "product-service:products:create", "group": "product", "providers": ["Role", "User"] },
+    { "key": "product-service:products:update", "group": "product", "providers": ["Role", "User"] },
+    { "key": "product-service:products:delete", "group": "product", "providers": ["Role", "User"] },
+    { "key": "product-service:products:archive", "group": "product", "providers": ["Role", "User"] },
+    { "key": "product-service:products:submit", "group": "product", "providers": ["Role", "User"] },
+    { "key": "product-service:products:reindex", "group": "product", "providers": ["Role", "User"] },
+    { "key": "product-service:dead-letters:retry", "group": "product-dead-letter", "providers": ["Role", "User"] }
+  ],
+  "removed": [
+    "product-service:catalogs:manage",
+    "product-service:products:manage",
+    "product-service:dead-letters:manage"
+  ]
+}

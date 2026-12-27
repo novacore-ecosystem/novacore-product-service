@@ -147,7 +147,7 @@ public static class DependencyInjection
         var retry = new DeadLetterEndpoint
         {
             Protect = builder => builder.RequirePermissions(
-                ProductPermissions.DeadLetter.Manage),
+                ProductPermissions.DeadLetter.Retry),
         };
         var options = new DeadLetterEndpointOptions
         {

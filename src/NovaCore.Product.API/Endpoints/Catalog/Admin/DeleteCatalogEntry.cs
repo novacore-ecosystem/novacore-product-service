@@ -11,7 +11,7 @@ public sealed class DeleteCatalogEntryEndpoint : ICarterModule
         "As a catalog manager, I delete a catalog entry that nothing uses.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:delete`.",
         "- Route values: `kind`, `id`.",
         "- An entry that products still use returns 409; deactivate it instead.",
         "- `kind` is the catalog name in the route, case insensitive: `categories`, `brands`, `tags`, `collections`, `options`, `specificationgroups`, `specifications`, `warranties`.",
@@ -32,7 +32,7 @@ public sealed class DeleteCatalogEntryEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Catalog (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Delete)
         .WithSummary("Product_DeleteCatalogEntry")
         .WithDisplayName("Delete Catalog Entry API")
         .WithDescription(API_DESC.JoinToString("\n"))

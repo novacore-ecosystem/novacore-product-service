@@ -22,7 +22,7 @@ public sealed class CreateBrandEndpoint : ICarterModule
         "As a catalog manager, I add a brand.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:create`.",
         "- `slug` is optional and generated from `name` when empty; a slug already used returns 409.",
     ];
 
@@ -47,7 +47,7 @@ public sealed class CreateBrandEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Brands (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Create)
         .WithSummary("Product_CreateBrand")
         .WithDisplayName("Create Brand API")
         .WithDescription(API_DESC.JoinToString("\n"))

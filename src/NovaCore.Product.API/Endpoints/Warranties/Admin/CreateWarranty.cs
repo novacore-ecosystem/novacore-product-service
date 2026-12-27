@@ -21,7 +21,7 @@ public sealed class CreateWarrantyEndpoint : ICarterModule
         "As a catalog manager, I add a warranty policy.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:create`.",
         "- `duration` is a number counted in `durationUnit`.",
         "",
         "## Values",
@@ -48,7 +48,7 @@ public sealed class CreateWarrantyEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Warranties (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Create)
         .WithSummary("Product_CreateWarranty")
         .WithDisplayName("Create Warranty API")
         .WithDescription(API_DESC.JoinToString("\n"))

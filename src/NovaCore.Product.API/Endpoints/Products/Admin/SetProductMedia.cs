@@ -14,7 +14,7 @@ public sealed class SetProductMediaEndpoint : ICarterModule
         "As a catalog manager, I replace the images, videos and documents of a product.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:update`.",
         "- Route values: `id`.",
         "- Send the full media list in display order.",
     ];
@@ -34,7 +34,7 @@ public sealed class SetProductMediaEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Update)
         .WithSummary("Product_SetProductMedia")
         .WithDisplayName("Set Product Media API")
         .WithDescription(API_DESC.JoinToString("\n"))

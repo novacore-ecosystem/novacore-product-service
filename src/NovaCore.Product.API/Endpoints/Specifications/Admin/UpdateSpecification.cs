@@ -19,7 +19,7 @@ public sealed class UpdateSpecificationEndpoint : ICarterModule
         "As a catalog manager, I change a specification's name, unit, group or order.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:update`.",
         "- Route values: `id`.",
         "- The code and data type cannot change.",
     ];
@@ -44,7 +44,7 @@ public sealed class UpdateSpecificationEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Specifications (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Update)
         .WithSummary("Product_UpdateSpecification")
         .WithDisplayName("Update Specification API")
         .WithDescription(API_DESC.JoinToString("\n"))

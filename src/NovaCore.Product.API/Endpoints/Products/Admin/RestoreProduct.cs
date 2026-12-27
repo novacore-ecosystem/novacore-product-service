@@ -11,7 +11,7 @@ public sealed class RestoreProductEndpoint : ICarterModule
         "As a catalog manager, I restore an archived product as a draft.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:archive`.",
         "- Route values: `id`.",
         "- Only an archived product can be restored.",
     ];
@@ -28,7 +28,7 @@ public sealed class RestoreProductEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Archive)
         .WithSummary("Product_RestoreProduct")
         .WithDisplayName("Restore Product API")
         .WithDescription(API_DESC.JoinToString("\n"))

@@ -19,7 +19,7 @@ public sealed class CreateTagEndpoint : ICarterModule
         "As a catalog manager, I add a tag.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:create`.",
         "- `slug` is optional and generated from `name`; `color` is a display color. A slug already used returns 409.",
     ];
 
@@ -41,7 +41,7 @@ public sealed class CreateTagEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Tags (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Create)
         .WithSummary("Product_CreateTag")
         .WithDisplayName("Create Tag API")
         .WithDescription(API_DESC.JoinToString("\n"))

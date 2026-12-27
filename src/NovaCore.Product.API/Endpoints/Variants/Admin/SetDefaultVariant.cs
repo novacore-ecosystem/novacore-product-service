@@ -11,7 +11,7 @@ public sealed class SetDefaultVariantEndpoint : ICarterModule
         "As a catalog manager, I choose the variant shown by default for a product.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:update`.",
         "- Route values: `id`, `variantId`.",
     ];
 
@@ -28,7 +28,7 @@ public sealed class SetDefaultVariantEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Variants (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Update)
         .WithSummary("Product_SetDefaultVariant")
         .WithDisplayName("Set Default Variant API")
         .WithDescription(API_DESC.JoinToString("\n"))

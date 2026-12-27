@@ -21,7 +21,7 @@ public sealed class UpdateCollectionEndpoint : ICarterModule
         "As a catalog manager, I change a collection.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:update`.",
         "- Route values: `id`.",
         "- A slug used by another collection returns 409.",
     ];
@@ -48,7 +48,7 @@ public sealed class UpdateCollectionEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Collections (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Update)
         .WithSummary("Product_UpdateCollection")
         .WithDisplayName("Update Collection API")
         .WithDescription(API_DESC.JoinToString("\n"))

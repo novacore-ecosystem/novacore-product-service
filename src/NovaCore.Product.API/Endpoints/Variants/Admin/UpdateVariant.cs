@@ -12,7 +12,7 @@ public sealed class UpdateVariantEndpoint : ICarterModule
         "As a catalog manager, I change a variant, including its pricing.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:update`.",
         "- Route values: `id`, `variantId`.",
         "- `variant` and its `pricing` are required.",
     ];
@@ -34,7 +34,7 @@ public sealed class UpdateVariantEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Variants (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Update)
         .WithSummary("Product_UpdateVariant")
         .WithDisplayName("Update Variant API")
         .WithDescription(API_DESC.JoinToString("\n"))

@@ -21,7 +21,7 @@ public sealed class UpdateWarrantyEndpoint : ICarterModule
         "As a catalog manager, I change a warranty policy.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:update`.",
         "- Route values: `id`.",
         "",
         "## Values",
@@ -50,7 +50,7 @@ public sealed class UpdateWarrantyEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Warranties (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Update)
         .WithSummary("Product_UpdateWarranty")
         .WithDisplayName("Update Warranty API")
         .WithDescription(API_DESC.JoinToString("\n"))

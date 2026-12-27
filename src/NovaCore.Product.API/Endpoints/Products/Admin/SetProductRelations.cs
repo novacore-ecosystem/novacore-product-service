@@ -15,7 +15,7 @@ public sealed class SetProductRelationsEndpoint : ICarterModule
         "As a catalog manager, I link related products such as accessories or alternatives.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:update`.",
         "- Route values: `id`.",
         "- Send the full list. A related product that does not exist returns 404.",
     ];
@@ -35,7 +35,7 @@ public sealed class SetProductRelationsEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Update)
         .WithSummary("Product_SetProductRelations")
         .WithDisplayName("Set Product Relations API")
         .WithDescription(API_DESC.JoinToString("\n"))

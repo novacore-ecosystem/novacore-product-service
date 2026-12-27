@@ -17,7 +17,7 @@ public sealed class UpdateProductEndpoint : ICarterModule
         "As a catalog manager, I change a product's data, slug and featured flag.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:update`.",
         "- Route values: `id`.",
         "- A slug used by another product returns 409.",
     ];
@@ -39,7 +39,7 @@ public sealed class UpdateProductEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Update)
         .WithSummary("Product_UpdateProduct")
         .WithDisplayName("Update Product API")
         .WithDescription(API_DESC.JoinToString("\n"))

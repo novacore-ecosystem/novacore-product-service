@@ -19,7 +19,7 @@ public sealed class CreateOptionEndpoint : ICarterModule
         "As a catalog manager, I define a product option that variants can use.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:create`.",
         "- `code` is unique (409 when used). Values can be sent with the option or added later.",
     ];
 
@@ -41,7 +41,7 @@ public sealed class CreateOptionEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Options (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Create)
         .WithSummary("Product_CreateOption")
         .WithDisplayName("Create Option API")
         .WithDescription(API_DESC.JoinToString("\n"))

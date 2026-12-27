@@ -20,7 +20,7 @@ public sealed class UpdateCategoryEndpoint : ICarterModule
         "As a catalog manager, I change a category or move it under another parent.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:update`.",
         "- Route values: `id`.",
     ];
 
@@ -45,7 +45,7 @@ public sealed class UpdateCategoryEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Categories (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Update)
         .WithSummary("Product_UpdateCategory")
         .WithDisplayName("Update Category API")
         .WithDescription(API_DESC.JoinToString("\n"))

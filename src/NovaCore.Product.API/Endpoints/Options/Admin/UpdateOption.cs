@@ -17,7 +17,7 @@ public sealed class UpdateOptionEndpoint : ICarterModule
         "As a catalog manager, I rename or reorder an option.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:update`.",
         "- Route values: `id`.",
         "- The option code cannot change.",
     ];
@@ -40,7 +40,7 @@ public sealed class UpdateOptionEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Options (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Update)
         .WithSummary("Product_UpdateOption")
         .WithDisplayName("Update Option API")
         .WithDescription(API_DESC.JoinToString("\n"))

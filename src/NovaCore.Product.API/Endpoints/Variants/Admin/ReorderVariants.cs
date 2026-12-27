@@ -13,7 +13,7 @@ public sealed class ReorderVariantsEndpoint : ICarterModule
         "As a catalog manager, I set the display order of a product's variants.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:update`.",
         "- Route values: `id`.",
         "- Send the variant ids in the order you want.",
     ];
@@ -33,7 +33,7 @@ public sealed class ReorderVariantsEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Variants (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Update)
         .WithSummary("Product_ReorderVariants")
         .WithDisplayName("Reorder Variants API")
         .WithDescription(API_DESC.JoinToString("\n"))

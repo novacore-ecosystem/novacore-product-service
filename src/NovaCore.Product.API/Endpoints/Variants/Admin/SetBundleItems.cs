@@ -14,7 +14,7 @@ public sealed class SetBundleItemsEndpoint : ICarterModule
         "As a catalog manager, I define which variants make up a bundle variant.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:update`.",
         "- Route values: `id`, `variantId`.",
         "- A bundle cannot contain another bundle (400). A listed variant that does not exist returns 404.",
     ];
@@ -36,7 +36,7 @@ public sealed class SetBundleItemsEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Variants (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Update)
         .WithSummary("Product_SetBundleItems")
         .WithDisplayName("Set Bundle Items API")
         .WithDescription(API_DESC.JoinToString("\n"))

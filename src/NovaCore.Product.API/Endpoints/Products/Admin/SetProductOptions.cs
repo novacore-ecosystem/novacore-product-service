@@ -15,7 +15,7 @@ public sealed class SetProductOptionsEndpoint : ICarterModule
         "As a catalog manager, I choose which options and values a product offers.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:update`.",
         "- Route values: `id`.",
         "- Send the full list of options and values.",
     ];
@@ -35,7 +35,7 @@ public sealed class SetProductOptionsEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Update)
         .WithSummary("Product_SetProductOptions")
         .WithDisplayName("Set Product Options API")
         .WithDescription(API_DESC.JoinToString("\n"))

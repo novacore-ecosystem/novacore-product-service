@@ -11,7 +11,7 @@ public sealed class ArchiveProductEndpoint : ICarterModule
         "As a catalog manager, I archive a product so it leaves the storefront and lists.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:archive`.",
         "- Route values: `id`.",
         "- Use restore to bring an archived product back as a draft.",
     ];
@@ -28,7 +28,7 @@ public sealed class ArchiveProductEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Archive)
         .WithSummary("Product_ArchiveProduct")
         .WithDisplayName("Archive Product API")
         .WithDescription(API_DESC.JoinToString("\n"))

@@ -17,7 +17,7 @@ public sealed class UpdateSpecificationGroupEndpoint : ICarterModule
         "As a catalog manager, I change a specification group.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:update`.",
         "- Route values: `id`.",
     ];
 
@@ -39,7 +39,7 @@ public sealed class UpdateSpecificationGroupEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Specifications (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Update)
         .WithSummary("Product_UpdateSpecificationGroup")
         .WithDisplayName("Update Specification Group API")
         .WithDescription(API_DESC.JoinToString("\n"))

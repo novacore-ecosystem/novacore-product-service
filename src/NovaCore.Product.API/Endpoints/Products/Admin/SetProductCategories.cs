@@ -14,7 +14,7 @@ public sealed class SetProductCategoriesEndpoint : ICarterModule
         "As a catalog manager, I replace the categories of a product.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:update`.",
         "- Route values: `id`.",
         "- Send the full list of category ids; categories not listed are removed.",
     ];
@@ -34,7 +34,7 @@ public sealed class SetProductCategoriesEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Update)
         .WithSummary("Product_SetProductCategories")
         .WithDisplayName("Set Product Categories API")
         .WithDescription(API_DESC.JoinToString("\n"))

@@ -11,7 +11,7 @@ public sealed class DeactivateCatalogEntryEndpoint : ICarterModule
         "As a catalog manager, I hide a catalog entry without deleting it.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:update`.",
         "- Route values: `kind`, `id`.",
         "- `kind` is the catalog name in the route, case insensitive: `categories`, `brands`, `tags`, `collections`, `options`, `specificationgroups`, `specifications`, `warranties`.",
     ];
@@ -32,7 +32,7 @@ public sealed class DeactivateCatalogEntryEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Catalog (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Update)
         .WithSummary("Product_DeactivateCatalogEntry")
         .WithDisplayName("Deactivate Catalog Entry API")
         .WithDescription(API_DESC.JoinToString("\n"))

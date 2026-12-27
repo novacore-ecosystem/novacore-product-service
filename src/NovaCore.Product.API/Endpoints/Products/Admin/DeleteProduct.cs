@@ -11,7 +11,7 @@ public sealed class DeleteProductEndpoint : ICarterModule
         "As a catalog manager, I delete a product.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:delete`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class DeleteProductEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Delete)
         .WithSummary("Product_DeleteProduct")
         .WithDisplayName("Delete Product API")
         .WithDescription(API_DESC.JoinToString("\n"))

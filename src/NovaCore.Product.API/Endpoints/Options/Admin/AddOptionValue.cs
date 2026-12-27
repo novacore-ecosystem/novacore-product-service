@@ -12,7 +12,7 @@ public sealed class AddOptionValueEndpoint : ICarterModule
         "As a catalog manager, I add a value to a product option such as a color or size.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:update`.",
         "- Route values: `id`.",
     ];
 
@@ -29,7 +29,7 @@ public sealed class AddOptionValueEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(valueId);
         })
         .WithTags("Options (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Update)
         .WithSummary("Product_AddOptionValue")
         .WithDisplayName("Add Option Value API")
         .WithDescription(API_DESC.JoinToString("\n"))

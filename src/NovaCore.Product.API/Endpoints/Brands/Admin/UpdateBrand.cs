@@ -22,7 +22,7 @@ public sealed class UpdateBrandEndpoint : ICarterModule
         "As a catalog manager, I change a brand.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:update`.",
         "- Route values: `id`.",
         "- A slug used by another brand returns 409.",
     ];
@@ -50,7 +50,7 @@ public sealed class UpdateBrandEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Brands (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Update)
         .WithSummary("Product_UpdateBrand")
         .WithDisplayName("Update Brand API")
         .WithDescription(API_DESC.JoinToString("\n"))

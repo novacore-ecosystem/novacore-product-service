@@ -13,7 +13,7 @@ public sealed class SetProductTagsEndpoint : ICarterModule
         "As a catalog manager, I replace the tags of a product.",
         "",
         "## Notes",
-        "- Requires permission `product-service:products:manage`.",
+        "- Requires permission `product-service:products:update`.",
         "- Route values: `id`.",
         "- Send the full list of tag ids.",
     ];
@@ -33,7 +33,7 @@ public sealed class SetProductTagsEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Products (Admin)")
-        .RequirePermissions(ProductPermissions.Product.Manage)
+        .RequirePermissions(ProductPermissions.Product.Update)
         .WithSummary("Product_SetProductTags")
         .WithDisplayName("Set Product Tags API")
         .WithDescription(API_DESC.JoinToString("\n"))

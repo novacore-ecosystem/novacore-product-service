@@ -20,7 +20,7 @@ public sealed class CreateCategoryEndpoint : ICarterModule
         "As a catalog manager, I add a category, optionally under a parent.",
         "",
         "## Notes",
-        "- Requires permission `product-service:catalogs:manage`.",
+        "- Requires permission `product-service:catalogs:create`.",
         "- `slug` is optional and generated from `name` when empty. `translations` is keyed by language code.",
     ];
 
@@ -43,7 +43,7 @@ public sealed class CreateCategoryEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Categories (Admin)")
-        .RequirePermissions(ProductPermissions.Catalog.Manage)
+        .RequirePermissions(ProductPermissions.Catalog.Create)
         .WithSummary("Product_CreateCategory")
         .WithDisplayName("Create Category API")
         .WithDescription(API_DESC.JoinToString("\n"))
